@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-11-29 14:36 UTC
+// Zadnje skrapanje: 2026-11-30 17:29 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-11-29T14:36:30.659Z",
+    "zadnje_azuriranje": "2026-11-30T17:29:34.064Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,34 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Od podstanarstva do vlastitog doma na gradskom zemljištu u Šibenskoj ulici",
+      "datum": "22. 02. 2027.",
+      "kratki_opis": "Rješavanje stambenog pitanja jedan je od najvećih životnih izazova s kojima se susreću mlade obitelji. Visoke cijene nekretnina i građevinskih zemljišta nerijetko otežavaju ostvarenje želje za vlastitim domom, a upravo je s ciljem ublažavanja tih financijskih izazova Grad Slavonski Brod još 2017. go",
+      "link": "https://www.slavonski-brod.hr/vijesti/17471-od-podstanarstva-do-vlastitog-doma-na-gradskom-zemljistu-u-sibenskoj-ulici",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/photo-collagepng.png"
+    },
+    {
+      "naslov": "Gradonačelnik primio gimnastičarke GK Sokol i državnu prvakinju Niku Spajić",
+      "datum": "30. 11. 2026.",
+      "kratki_opis": "Uspjesi mladih sportašica Gimnastičkog kluba Sokol bili su povod današnjem prijemu u Velikoj vijećnici Grada Slavonskog Broda, gdje je gradonačelnik Mirko Duspara ugostio predstavnike kluba nakon zapaženih rezultata ostvarenih na Prvenstvu Hrvatske u sportskoj gimnastici, održanom u Zadru. U središt",
+      "link": "https://www.slavonski-brod.hr/vijesti/17495-gradonacelnik-primio-gimnasticarke-gk-sokol-i-drzavnu-prvakinju-niku-spajic",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2704_resize.jpeg"
+    },
+    {
+      "naslov": "NK Željezničar proslavio 80. rođendan uz &quot;Ljubičastu noć&quot;",
+      "datum": "30. 11. 2026.",
+      "kratki_opis": "Ljubav prema brodskom nogometnom klubu Željezničar ponovno je došla do izražaja na tradicionalnoj „Ljubičastoj noći“. Ovogodišnja proslava bila je posebno svečana jer je klub obilježio 80 godina postojanja. Okupili su se brojni članovi, bivši i sadašnji igrači, treneri, prijatelji kluba, sponzori i ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17494-ljubicasta-noc-u-znaku-80-rodendana-nk-zeljeznicara",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/nk_naslovna.jpg"
+    },
+    {
+      "naslov": "Prva adventska svijeća upaljena je na Korzu: Advent iz davnina je počeo",
+      "datum": "30. 11. 2026.",
+      "kratki_opis": "Uz blagdanske lampice i glazbu, u subotu, 28. studenoga, na Trgu Ivane Brlić-Mažuranić upaljena je prva adventska svijeća. Tako je službeno počela ovogodišnja manifestacija Advent iz davnina, a s njom i odbrojavanje do Božića. Svijeća je upaljena na velikom adventskom vijencu oko fontane na središnj",
+      "link": "https://www.slavonski-brod.hr/vijesti/17493-prva-adventska-svijeca-upaljena-je-na-korzu-advent-iz-davnina-je-poceo",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2644_resize.jpeg"
+    },
     {
       "naslov": "Panoramski kotač ponovno na Korzu – prve vožnje od 28. studenoga",
       "datum": "27. 11. 2026.",
@@ -59,34 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "TD Komunalac d.o.o. Slavonski Brod obavještava korisnike svojih usluga o odvozu glomaznog otpada. U ponedjeljak, 30. studenoga 2026. godine, glomazni otpad prikuplja se u mjesnom odboru Ante Starčević. &nbsp; Prikupljanje će se nastaviti i u ostalim mjesnim odborima, a o rasporedu ćemo pravovremeno ",
       "link": "https://www.slavonski-brod.hr/vijesti/17487-obavijest-o-odvozu-glomaznog-otpada-u-mjesnom-odboru-ante-starcevic",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/ZV_09294-scaled.jpg"
-    },
-    {
-      "naslov": "Usvojen proračun Grada Slavonskog Broda za 2027. godinu vrijedan 106.080.800,00 eura",
-      "datum": "26. 11. 2026.",
-      "kratki_opis": "Na današnjoj, 11. sjednici Gradskog vijeća Grada Slavonskog Broda, kojoj je prisustvovalo 18 gradskih vijećnica i vijećnika, usvojen je Proračun Grada Slavonskog Broda za 2027. godinu s projekcijama za 2028. i 2029. godinu. Sjednica je započela Aktualnim satom, tijekom kojega su gradske vijećnice i ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17483-usvojen-proracun-grada-slavonskog-broda-za-2027-godinu-vrijedan-106-080-800-00-eura",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2472_resize.jpeg"
-    },
-    {
-      "naslov": "Javni poziv za pomoćnika u nastavi u Područnoj školi Donja Bebrina",
-      "datum": "26. 11. 2026.",
-      "kratki_opis": "U sklopu projekta „Helping – faza VII”, kojim se učenicima s teškoćama u razvoju u brodskim osnovnim školama osiguravaju pomoćnici u nastavi, objavljen je javni poziv za prijavu kandidata za posao pomoćnika u nastavi. Traži se jedna osoba za rad u Osnovnoj školi „Vladimir Nazor”, Područnoj školi Don",
-      "link": "https://www.slavonski-brod.hr/vijesti/17485-javni-poziv-za-pomocnika-u-nastavi-u-podrucnoj-skoli-donja-bebrina",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/creative-girl-using-highlighter_resize.jpg"
-    },
-    {
-      "naslov": "U subotu 47. međužupanijska izložba malih životinja u Slavonskom Brodu",
-      "datum": "26. 11. 2026.",
-      "kratki_opis": "U subotu i nedjelju, 28. i 29. studenoga, Slavonski Brod bit će domaćin 47. međužupanijske izložbe malih životinja. Izložbu organizira Društvo uzgajivača malih životinja Slavonski Brod, a održava se pod pokroviteljstvom Ministarstva poljoprivrede, šumarstva i ribarstva. Posjetitelji će moći razgleda",
-      "link": "https://www.slavonski-brod.hr/vijesti/17480-u-subotu-47-meduzupanijska-izlozba-malih-zivotinja-u-slavonskom-brodu",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/Male_zivotinje.png"
-    },
-    {
-      "naslov": "Tribinom u Gradskoj knjižnici obilježen Međunarodni dan borbe protiv nasilja nad ženama",
-      "datum": "26. 11. 2026.",
-      "kratki_opis": "Povjerenstvo za ravnopravnost spolova Grada Slavonskog Broda i ove je godine obilježilo Međunarodni dan borbe protiv nasilja nad ženama. Tim povodom u srijedu, 25. studenoga, u Gradskoj knjižnici Slavonski Brod održana je tribina. Ovaj se dan obilježava u spomen na sestre Mirabal: Patriju, Minervu i",
-      "link": "https://www.slavonski-brod.hr/vijesti/17482-tribinom-u-gradskoj-knjiznici-obiljezen-medunarodni-dan-borbe-protiv-nasilja-nad-zenama",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2463.jpeg"
     }
   ],
   "manifestacije_aktualne": [
