@@ -12,6 +12,7 @@
     },
     "dependencies": {
         "@anthropic-ai/sdk": "^0.109.1",
+        "@vercel/blob": "2.9.0",
         "node-html-parser": "^6.1.13"
     }
 }

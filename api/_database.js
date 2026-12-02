@@ -123,21 +123,95 @@ export const db = {
     {
       "naziv": "Muzej Brodskog Posavlja",
       "tip": "Muzej",
-      "opis": "Regionalni muzej s bogatim zbirkama o arheologiji, etnografiji, povijesti i kulturi Brodskog Posavlja. Smješten u baroknoj zgradi franjevačkog samostana. Čuva predmete od prapovijesti do suvremenog doba.",
-      "radno_vrijeme": "Uto–Pet 09:00–16:00 | Sub 09:00–13:00 | Ned i Pon zatvoreno",
-      "ulaznica": "Odrasli 3€ | Djeca/umirovljenici 1,50€",
-      "adresa": "Ante Starčevića 32, 35000 Slavonski Brod",
-      "karta": "https://www.google.com/maps/search/?api=1&query=Muzej+Brodskog+Posavlja",
-      "web": "https://www.mbs.hr"
+      "opis": "Regionalni muzej s arheološkim, povijesnim, etnografskim i tehničkim zbirkama Brodskog Posavlja — od neolitičke keramike i keltskih sjekira do rimskih i vojnih predmeta te tehničkih uređaja 20. stoljeća.",
+      "radno_vrijeme": "Izložbene dvorane: pon, sri, pet 09:00–15:00; uto, čet 09:00–19:00; ned 10:00–13:00 (subota nije navedena)",
+      "ulaznica": "Odrasli 4,00 €; učenici, studenti, umirovljenici 3,00 €; obitelj 8,00 €; grupe (10+ osoba) 3,00 € po osobi; stručno vodstvo (uz najavu) 10,00 €. Ulaznice na blagajni muzeja.",
+      "adresa": "Ulica Ante Starčevića 40, 35000 Slavonski Brod",
+      "telefon": "+385 35 447 415",
+      "web": "https://muzejbp.hr",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Muzej+Brodskog+Posavlja+Ante+Star%C4%8Devi%C4%87a+40+Slavonski+Brod",
+      "izvor": "muzejbp.hr (preuzeto 2. 12. 2026.)",
+      "provjeriti": true,
+      "provjeriti_polja": [
+        "radno_vrijeme",
+        "ulaznica",
+        "email"
+      ]
     },
     {
-      "naziv": "Galerija umjetnina Slavonski Brod",
+      "naziv": "Galerija Ružić",
+      "tip": "Galerija (Galerija umjetnina grada Slavonskog Broda)",
+      "opis": "Galerija u obnovljenoj baroknoj Tvrđavi Brod, otvorena 15. lipnja 2004., s donacijom kipara Branka Ružića i djelima njegovih suvremenika na oko 1.800 m²; u prizemlju stalni postav hrvatskih kipara i slikara.",
+      "radno_vrijeme": "Pon, sri, pet, sub 10–14 h; uto, čet 18–20 h; nedjeljom i blagdanom zatvoreno",
+      "ulaznica": "Pojedinačna 5 €; obiteljska 10 €; grupna (20+ osoba) 3 €; vodstvo na hrvatskom 20 €, na stranom jeziku 30 €. Djeca do 7 godina i osobe s invaliditetom ne plaćaju ulaz.",
+      "adresa": "Tvrđava Brod, Slavonski Brod",
+      "telefon": "+385 35 448 749",
+      "web": "https://www.gugsb.hr/galerija-ruzic",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Galerija+Ru%C5%BEi%C4%87+Slavonski+Brod",
+      "izvor": "gugsb.hr/galerija-ruzic (cijene od 10. 9. 2026., preuzeto 2. 12. 2026.)",
+      "provjeriti": true,
+      "provjeriti_polja": [
+        "radno_vrijeme",
+        "ulaznica",
+        "adresa"
+      ]
+    },
+    {
+      "naziv": "Galerija umjetnina grada Slavonskog Broda",
       "tip": "Galerija",
-      "opis": "Gradska galerija s stalnim postavom i povremenim izložbama hrvatskih i međunarodnih autora. Smještena u centru grada.",
-      "radno_vrijeme": "Uto–Pet 10:00–18:00 | Sub 10:00–14:00 | Ned i Pon zatvoreno",
-      "ulaznica": "Besplatno ili simbolična naknada za posebne izložbe",
-      "adresa": "Ul. Petra Krešimira IV 17, 35000 Slavonski Brod",
-      "karta": "https://www.google.com/maps/search/?api=1&query=Galerija+umjetnina+Slavonski+Brod"
+      "opis": "Gradska ustanova koja čuva i predstavlja likovnu baštinu grada kroz stalni postav, izložbe i muzejske zbirke. Vodi Galeriju Ružić, Kuću tambure, Spomen-dom i Interpretacijski centar; izložbeni prostori i u prizemlju Kuće Brlić.",
+      "radno_vrijeme": "",
+      "ulaznica": "",
+      "adresa": "Ul. Ante Starčevića 8, 35000 Slavonski Brod (sjedište)",
+      "telefon": "+385 35 448 749",
+      "web": "https://www.gugsb.hr",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Galerija+umjetnina+grada+Slavonskog+Broda",
+      "izvor": "gugsb.hr; adresa sjedišta iz izvješća MDC-a 2020.",
+      "provjeriti": true,
+      "provjeriti_polja": [
+        "radno_vrijeme",
+        "ulaznica",
+        "adresa"
+      ]
+    },
+    {
+      "naziv": "Kazališno-koncertna dvorana Ivana Brlić-Mažuranić (KKD)",
+      "tip": "Kazalište i koncertna dvorana",
+      "opis": "Gradska kazališna i koncertna ustanova otvorena u siječnju 1972., s velikom (605 mjesta) i malom dvoranom (140 mjesta); kazališne predstave, koncerti, balet i drugi scenski programi.",
+      "radno_vrijeme": "",
+      "ulaznica": "",
+      "adresa": "Ul. Stjepana Miletića 12, 35000 Slavonski Brod",
+      "telefon": "",
+      "web": "",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Kazali%C5%A1no-koncertna+dvorana+Ivana+Brli%C4%87-Ma%C5%BEurani%C4%87+Slavonski+Brod",
+      "izvor": "tzbpz.hr; adresa iz dokumenta o parkiranju (UZGSO)",
+      "provjeriti": true,
+      "provjeriti_polja": [
+        "radno_vrijeme",
+        "ulaznica",
+        "adresa",
+        "telefon",
+        "web"
+      ]
+    },
+    {
+      "naziv": "Gradska knjižnica Slavonski Brod",
+      "tip": "Knjižnica",
+      "opis": "Gradska narodna knjižnica u centru grada.",
+      "radno_vrijeme": "",
+      "ulaznica": "",
+      "adresa": "Trg Stjepana Miletića, 35000 Slavonski Brod",
+      "telefon": "",
+      "web": "",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Gradska+knji%C5%BEnica+Slavonski+Brod",
+      "izvor": "sudski registar / stručni rad (kućni broj 2 ili 12 — izvori se ne slažu)",
+      "provjeriti": true,
+      "provjeriti_polja": [
+        "radno_vrijeme",
+        "adresa",
+        "telefon",
+        "web"
+      ]
     },
     {
       "naziv": "Franjevački samostan i crkva sv. Trojstva",
@@ -165,9 +239,16 @@ export const db = {
       "tip": "Spomen-kuća / Interpretacijski centar",
       "opis": "Kulturni spomenik na glavnom gradskom trgu. Izgrađena u kasnom 18. st., obnovljena 1885. kao neoklasicistička građevina. Dom obitelji Brlić — Ignjat Alojzije, Andrija Torkvat i Ivana Brlić-Mažuranić (1874.–1938.), autorica 'Priče iz davnine'. Danas je interpretacijski centar s 1.405 m²: prizemlje (galerija, info, suvenirnica), kat (autentični namještaj i multimedija), potkrovlje (književni eventi), podrum (vinski eventi).",
       "napomena": "Projekt sufinanciran EU sredstvima; interaktivne izložbe, hologrami, mobilna aplikacija",
-      "telefon": "+385 35 447 721",
+      "adresa": "Trg Ivane Brlić-Mažuranić 8, 35000 Slavonski Brod",
+      "telefon": "+385 35 256 084",
+      "email": "info@kucabrlic.hr",
+      "radno_vrijeme": "",
+      "ulaznica": "",
+      "provjeriti": true,
+      "provjeriti_polja": ["radno_vrijeme", "ulaznica"],
+      "izvor": "tzbpz.hr (adresa i kontakt)",
       "karta": "https://www.google.com/maps/search/?api=1&query=Kuca+Brlicevih+Slavonski+Brod",
-      "web": "https://www.tzgsb.hr/index.php?page=kuca_brlicevih"
+      "web": "https://www.kucabrlic.hr"
     },
     {
       "naziv": "Muzej tambura",
@@ -341,11 +422,53 @@ export const db = {
       { "naziv": "Apartmani Kolonija **", "adresa": "J. Gotovca 22, 35000 Slavonski Brod", "telefon": "+385 35 491 238", "web": "https://www.apartman-kolonija.hr", "karta": "https://www.google.com/maps/search/?api=1&query=Apartmani+Kolonija+Slavonski+Brod", "opis": "Obiteljski apartmani s dobrim pristupom centru." },
       { "naziv": "Prenoćište Magnus *", "adresa": "Josipa Jurja Strossmayera 46, 35000 Slavonski Brod", "telefon": "+385 35 436 536", "web": "https://www.prenociste-magnus.com", "karta": "https://www.google.com/maps/search/?api=1&query=Prenociste+Magnus+Slavonski+Brod", "opis": "Povoljno prenoćište u stambenom dijelu grada." }
     ],
+    "svojstva": {
+      "izvor": "Službene web stranice objekata (preuzeto 30. 11. 2026., api/_hoteli.js). Za ostale smještajne objekte podatak NIJE upisan.",
+      "objekti": {
+        "Savus": {
+          "parking": "da — osigurano parkiralište za goste",
+          "pristupacnost": "da — pristup invalidskim kolicima, soba prilagođena osobama s invaliditetom",
+          "ljubimci": null,
+          "djeca": null
+        },
+        "Art": {
+          "parking": "da — besplatno parkiralište za goste (do popunjenja)",
+          "pristupacnost": "da — pristup invalidskim kolicima",
+          "ljubimci": null,
+          "djeca": null
+        },
+        "Central": {
+          "parking": "da — besplatan parking u dvorištu ili ispred hotela",
+          "pristupacnost": "da — dizalo; jedna jedinica prilagođena osobama s invaliditetom",
+          "ljubimci": null,
+          "djeca": null
+        },
+        "Smart": {
+          "parking": "da — besplatan parking u dvorištu objekta",
+          "pristupacnost": null,
+          "ljubimci": null,
+          "djeca": null
+        },
+        "Garten": {
+          "parking": "da — besplatno parkiralište",
+          "pristupacnost": null,
+          "ljubimci": "da — „Pet Friendly”, navodi se kao jedini hotel u gradu koji prima kućne ljubimce",
+          "djeca": null
+        },
+        "Antonio": {
+          "parking": "da — sigurno parkiralište do 20 vozila",
+          "pristupacnost": "da — sobe u prizemlju prilagođene osobama s invaliditetom",
+          "ljubimci": null,
+          "djeca": null
+        }
+      }
+    },
     "booking_info": "Za puni popis svih 162 smještajnih kapaciteta (apartmani, sobe, vile, kuće za odmor) posjetite: https://www.tzgsb.hr/index.php?page=smjestaj ili kontaktirajte TZ: +385 35 447 721"
   },
   "dogadanja": [
     {
       "naziv": "Brodsko kolo",
+      "mjeseci": [6],
       "opis": "Najdugovječnija smotra folklora u Republici Hrvatskoj (od 1966. godine). Međunarodna smotra folklornih ansambala iz cijelog svijeta koji se okupljaju u Slavonskom Brodu svake godine u lipnju. Na pozornicama nastupa više od 5.000 folkloraša. Tvrđava Brod postaje pozornica pod zvjezdanim nebom.",
       "datum": "Lipanj (tradicionalno treći vikend u lipnju)",
       "lokacija": "Tvrđava Brod i centar grada",
@@ -353,6 +476,7 @@ export const db = {
     },
     {
       "naziv": "Advent u Slavonskom Brodu (Advent iz davnina)",
+      "mjeseci": [12],
       "opis": "Adventska manifestacija koja oživljava grad u prosincu — Božićni sajam s kućicama, koncerti, program za djecu i blagdanska atmosfera nadahnuta bajkama Ivane Brlić-Mažuranić. Jedno od najljepših adventskih događanja u Slavoniji.",
       "datum": "Prosinac (cijelo adventsko razdoblje)",
       "lokacija": "Trg Ivane Brlić-Mažuranić i Tvrđava Brod",
@@ -360,24 +484,28 @@ export const db = {
     },
     {
       "naziv": "Brodska tvrđava noću — Noć muzeja",
+      "mjeseci": [1],
       "opis": "U sklopu nacionalne manifestacije 'Noć muzeja' Tvrđava Brod i Muzej Brodskog Posavlja otvaraju vrata posjetiteljima besplatno, uz poseban program, vodstva i izložbe.",
       "datum": "Siječanj (nacionalna Noć muzeja)",
       "lokacija": "Tvrđava Brod i Muzej Brodskog Posavlja"
     },
     {
       "naziv": "Dan grada Slavonskog Broda",
+      "mjeseci": [5],
       "opis": "Svečano obilježavanje Dana grada uz svečanu sjednicu, priredbe, dodjelu nagrada zaslužnim građanima i kulturni program. Povodom Dana grada održavaju se i Moto susreti, Regata Slavonski Brod i sajam cvijeća Florafest.",
       "datum": "16. svibnja (blagdan sv. Ivana Nepomuka, zaštitnika grada)",
       "lokacija": "Centar Slavonskog Broda"
     },
     {
       "naziv": "Vinkovo u tvrđavi Brod",
+      "mjeseci": [1],
       "opis": "Vinska manifestacija u čast svetom Vinku, zaštitniku vinara i vinogradara. Obilježava se 22. siječnja i u danima oko blagdana — u vinogradima slavonskobrodskog vinogorja na obroncima Dilj gore te u tvrđavi Brod, uz blagoslov loze, jelo, piće i tradicijsku pjesmu.",
       "datum": "22. siječnja (i dani oko blagdana)",
       "lokacija": "Tvrđava Brod i slavonskobrodsko vinogorje"
     },
     {
       "naziv": "Međunarodni festival harmonike 'Bela pl. Panthy'",
+      "mjeseci": [3, 10],
       "opis": "Jedini festival harmonike takvog tipa u Hrvatskoj, prvi put održan 2010. Dvodnevna zbivanja obuhvaćaju revijalne i natjecateljske nastupe harmonikaških orkestara pod nadzorom međunarodnog žirija.",
       "datum": "Ožujak i listopad",
       "lokacija": "Slavonski Brod",
@@ -385,6 +513,7 @@ export const db = {
     },
     {
       "naziv": "U svijetu bajki Ivane Brlić-Mažuranić",
+      "mjeseci": [4],
       "opis": "Dječja manifestacija koja nastavlja tradiciju susreta od 1970. u spomen na veliku hrvatsku spisateljicu. Dramske, likovne i računalne radionice, kazališne predstave, igraonice, susreti s književnicima, izložbe i glazbeno-scenski programi.",
       "datum": "Travanj",
       "lokacija": "Slavonski Brod",
@@ -392,24 +521,28 @@ export const db = {
     },
     {
       "naziv": "Moto susreti",
+      "mjeseci": [5],
       "opis": "Međunarodni moto susreti povodom Dana grada — moto igre, utrke ubrzanja, moto defile s egzibicijama i rock koncerti. Privlače više tisuća posjetitelja.",
       "datum": "Svibanj (povodom Dana grada)",
       "lokacija": "Sportsko-rekreacijski centar Poloj"
     },
     {
       "naziv": "Regata Slavonski Brod",
+      "mjeseci": [5],
       "opis": "Kajakaška regata uvrštena u kalendar Hrvatskog kajakaškog saveza, održava se povodom Dana grada. Sudjeluje oko 250 natjecatelja iz svih hrvatskih klubova.",
       "datum": "Svibanj (povodom Dana grada)",
       "lokacija": "Rijeka Sava, Slavonski Brod"
     },
     {
       "naziv": "Florafest",
+      "mjeseci": [5],
       "opis": "Sajam cvijeća koji se održava u tvrđavi Brod povodom Dana grada, uz veliki broj izlagača iz svih dijelova Hrvatske i brojne popratne programe.",
       "datum": "Svibanj (povodom Dana grada)",
       "lokacija": "Tvrđava Brod"
     },
     {
       "naziv": "Brodsko glazbeno ljeto",
+      "mjeseci": [6, 7],
       "opis": "Kulturna manifestacija s programima u Kazališno-koncertnoj dvorani (opere, operete, balet) te komornim koncertima u franjevačkoj crkvi.",
       "datum": "Lipanj i srpanj",
       "lokacija": "Kazališno-koncertna dvorana i franjevačka crkva",
@@ -417,60 +550,70 @@ export const db = {
     },
     {
       "naziv": "Fišijada",
+      "mjeseci": [7],
       "opis": "Tradicionalno natjecanje u kuhanju fiš-paprikaša uz sudjelovanje velikog broja natjecatelja iz cijele Slavonije, na obali Save, uz bogat popratni program.",
       "datum": "Srpanj",
       "lokacija": "Sportsko-rekreacijski centar Poloj"
     },
     {
       "naziv": "Čobanijada",
+      "mjeseci": [7],
       "opis": "Natjecanje u kuhanju tradicionalnog slavonskog jela — čobanca, uz brojne popratne zabavne sadržaje.",
       "datum": "Srpanj",
       "lokacija": "Općina Podcrkavlje"
     },
     {
       "naziv": "CMC 200 — Slavonija Fest",
+      "mjeseci": [8],
       "opis": "Glazbeni festival u baroknoj tvrđavi Brod uz slobodan ulaz — pop-rock koncerti uz vrhunsku produkciju, promocije nosača zvuka i gastro prezentacije na središnjem gradskom trgu.",
       "datum": "Kolovoz",
       "lokacija": "Tvrđava Brod"
     },
     {
       "naziv": "Vino u tvrđavi Brod",
+      "mjeseci": [8],
       "opis": "Vinska manifestacija sredinom kolovoza — prezentacija i prodaja vina renomiranih slavonskih i hrvatskih vinara u rustikalnom ambijentu istočne kurtine tvrđave Brod, uz degustacije i popratne kulturne sadržaje.",
       "datum": "Sredina kolovoza",
       "lokacija": "Istočna kurtina tvrđave Brod"
     },
     {
       "naziv": "Street food festival",
+      "mjeseci": [8],
       "opis": "Festival ulične hrane u tvrđavi Brod — najpoznatiji street food majstori regije s ponudom od burgera i meksičkih specijaliteta do azijskih okusa i slavonskih delicija, uz zabavni program.",
       "datum": "Kolovoz",
       "lokacija": "Tvrđava Brod"
     },
     {
       "naziv": "Svila šuška, šlingeraj se širi",
+      "mjeseci": [9],
       "opis": "Folklorna manifestacija u Podvinju u spomen na običaj tkanja svile u podvinjskoj svilani tijekom 19. stoljeća.",
       "datum": "Rujan",
       "lokacija": "Podvinje"
     },
     {
       "naziv": "Pečenkijada",
+      "mjeseci": [10],
       "opis": "Jedinstveno natjecanje u pečenju odojaka koje okuplja više od stotinu natjecatelja iz Hrvatske i inozemstva, uz prigodni zabavni program.",
       "datum": "Listopad",
       "lokacija": "Sportsko-rekreacijski centar Poloj"
     },
     {
       "naziv": "Pivo fest",
+      "mjeseci": [10],
       "opis": "Festival domaćih proizvođača craft piva u istočnoj kurtini tvrđave Brod, uz popratne zabavne programe.",
       "datum": "Listopad",
       "lokacija": "Istočna kurtina tvrđave Brod"
     },
     {
       "naziv": "Pogača fest",
+      "mjeseci": [10],
       "opis": "Gastro manifestacija na središnjem slavonskobrodskom trgu posvećena očuvanju umijeća pripreme slavonske masne pogače — uz degustacije i upoznavanje s tradicijskim običajima.",
       "datum": "Listopad",
       "lokacija": "Trg Ivane Brlić-Mažuranić"
     },
     {
       "naziv": "Katarinski sajam",
+      "mjeseci": [11],
       "opis": "Tradicionalni sajam prvi put održan 1769. godine. Danas se organizira u Sportskoj dvorani Vijuš uz eno i gastro prezentacije, stručna predavanja i koncerte.",
       "datum": "Studeni (oko blagdana sv. Katarine)",
       "lokacija": "Sportska dvorana Vijuš",
@@ -561,11 +704,208 @@ export const db = {
       { "naziv": "Petrol Slavonski Brod", "adresa": "Periferija, Slavonski Brod", "radno_vrijeme": "06:00–22:00" },
       { "naziv": "NIS Petrol", "adresa": "Uz autocestu A3, Slavonski Brod" }
     ],
-    "parkiralista": [
-      { "naziv": "Parkiralište kod Tvrđave", "opis": "Besplatno / Naplata ovisno o zoni", "adresa": "Uz Tvrđavu Brod" },
-      { "naziv": "Trg pobjede — garažno parkiralište", "opis": "Javno parkiralište u centru", "adresa": "Trg pobjede, Slavonski Brod" },
-      { "naziv": "Avenue Mall — besplatno", "opis": "Besplatno parkiranje za posjetitelje malla" }
-    ]
+    "parkiralista_napomena": "Parkiranje — vidi db.parking (zone, cijene, besplatna parkirališta)"
+  },
+  "parking": {
+    "izvor": "Dokument „Parkiranje Slavonski Brod” (UZGSO i Google Maps, 2025.) — dostavio korisnik 2. 12. 2026.",
+    "napomena": "Cijene prema dokumentu: usvojene Odlukom Gradskog vijeća krajem 2025., na snazi od početka 2026. — PROVJERITI s UZGSO prije objave kao konačne.",
+    "upravitelj": {
+      "naziv": "UZGSO — Ustanova za gospodarenje športskim objektima Grada Slavonskog Broda",
+      "adresa": "Vukovarska ul. 1, 35000 Slavonski Brod (kod Tvrđave Brod)",
+      "radno_vrijeme_ureda": "pon–pet 7:00–15:00; sub–ned zatvoreno",
+      "telefon": "+385 35 217 022",
+      "mobitel": "+385 99 497 9188",
+      "kvar_automata": "+385 99 497 9222 (pon–pet 7–20 h, sub 7–16 h)",
+      "email": "parking@uzgso.hr",
+      "web": "https://uzgso.hr/parking-2",
+      "povlastene_karte_kontakt": "parking@slavonski-brod.hr | +385 35 217 022",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Vukovarska+ul.+1%2C+Slavonski+Brod"
+    },
+    "placanje": [
+      "Parkomat uz vozilo (kartica ili gotovina)",
+      "SMS na broj 707046 s registarskom oznakom",
+      "Aplikacija Parkwallet",
+      "Dnevna karta (na automatu ili u aplikaciji)"
+    ],
+    "tolerancija": "10 minuta od dolaska bez kupnje karte",
+    "zone": [
+      {
+        "zona": "0. zona",
+        "cijena_sat": "0,80 €",
+        "naplata": "pon–sub 7–15 h",
+        "namjena": "kratke administrativne posjete (pošta, grad, policija); bez povlaštene karte",
+        "lokacije": [
+          {
+            "naziv": "Parkiralište ispred Pošte",
+            "adresa": "Ul. Ivana Mažuranića (kod zgrade pošte)",
+            "karta": "https://www.google.com/maps/search/?api=1&query=Po%C5%A1ta+Ul.+Ivana+Ma%C5%BEurani%C4%87a%2C+Slavonski+Brod"
+          },
+          {
+            "naziv": "Parkiralište ispred zgrade Grada / HEP-a",
+            "adresa": "Trg pobjede / Šetalište braće Radić",
+            "karta": "https://www.google.com/maps/search/?api=1&query=Trg+pobjede%2C+Slavonski+Brod"
+          },
+          {
+            "naziv": "Parkiralište ispred Policijske uprave",
+            "adresa": "Ul. Ivana Mažuranića 16",
+            "karta": "https://www.google.com/maps/search/?api=1&query=Ul.+Ivana+Ma%C5%BEurani%C4%87a+16%2C+Slavonski+Brod"
+          }
+        ],
+        "provjeriti": true
+      },
+      {
+        "zona": "I. zona (centar)",
+        "cijena_sat": "0,60 €",
+        "naplata": "pon–sub 7–20 h; nedjeljom i blagdanima besplatno",
+        "namjena": "centar grada: Korzo, Starčevićeva, Trg pobjede, okolica Tvrđave; povlaštena mjesečna karta za stanare i tvrtke u zoni",
+        "ulice": [
+          "Ul. Ante Starčevića",
+          "Vukovarska ulica",
+          "Ul. Matije Mesića",
+          "Trg Ivane Brlić-Mažuranić (Korzo)",
+          "Trg Stjepana Miletića",
+          "Trg pobjede",
+          "Šetalište braće Radić",
+          "Ul. Ivana pl. Zajca",
+          "Ul. Petra Preradovića (od Starčevićeve prema Šetalištu)",
+          "Ul. Tome Skalice",
+          "Ul. Augustina Šenoe"
+        ],
+        "karta": "https://www.google.com/maps/search/?api=1&query=Vukovarska+ulica%2C+Slavonski+Brod",
+        "provjeriti": true
+      },
+      {
+        "zona": "II. zona (Mali Pariz)",
+        "cijena_sat": "0,50 €",
+        "naplata": "pon–pet 7–16 h; subotom, nedjeljom i blagdanima besplatno",
+        "namjena": "naselje Mali Pariz; zona uvedena Odlukom GV 2025. (prije I. zona); povlaštena karta",
+        "ulice": [
+          "Ul. Eugena Kumičića",
+          "Ul. 108. brigade ZNG"
+        ],
+        "karta": "https://www.google.com/maps/search/?api=1&query=Ul.+Eugena+Kumi%C4%8Di%C4%87a%2C+Slavonski+Brod",
+        "provjeriti": true
+      }
+    ],
+    "naplatna_parkiralista": [
+      {
+        "naziv": "Zatvoreni parking KKD (Kazališno-koncertna dvorana I. B. Mažuranić)",
+        "adresa": "Ul. Stjepana Miletića 12 (ulaz s Miletićeve)",
+        "cijena": "0,70 €/sat; dnevna karta 7,96 € (samo na ulazu, putem Parkwallet)",
+        "naplata": "pon–pet 7–20 h, sub 7–16 h; nedjeljom i izvan naplatnog vremena besplatno",
+        "placanje": "automatska blagajna pri izlazu (unos reg. oznake), SMS 707046, Parkwallet",
+        "napomena": "naplatna rampa; otvoreno 21. 10. 2024.",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Ul.+Stjepana+Mileti%C4%87a+12%2C+Slavonski+Brod",
+        "provjeriti": true
+      },
+      {
+        "naziv": "Mario parking (privatni)",
+        "adresa": "Ul. Vladimira Nazora 5",
+        "cijena": "",
+        "naplata": "pon–pet 7–15 h",
+        "napomena": "privatni, s naplatom (cijena nije navedena); Google ocjena 4,2",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Ul.+Vladimira+Nazora+5%2C+Slavonski+Brod",
+        "provjeriti": true
+      },
+      {
+        "naziv": "AP Đaković — parkiralište (privatni)",
+        "adresa": "Ul. Eugena Kumičića 155",
+        "cijena": "",
+        "naplata": "po dogovoru",
+        "napomena": "sjeverni dio grada",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Ul.+Eugena+Kumi%C4%8Di%C4%87a+155%2C+Slavonski+Brod",
+        "provjeriti": true
+      }
+    ],
+    "besplatna_parkiralista": [
+      {
+        "naziv": "Parking Borovska ul.",
+        "adresa": "Borovska ul. (uz Dom zdravlja)",
+        "vrijeme": "0–24 h, svaki dan",
+        "napomena": "centar",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Borovska+ulica+Dom+zdravlja%2C+Slavonski+Brod"
+      },
+      {
+        "naziv": "Parking Hotel Savus (Korzo)",
+        "adresa": "Trg I. B. Mažuranić 13Z",
+        "vrijeme": "0–24 h",
+        "napomena": "za goste hotela i javnost; uski pristup",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Trg+Ivane+Brli%C4%87-Ma%C5%BEurani%C4%87+13Z%2C+Slavonski+Brod",
+        "provjeriti": true
+      },
+      {
+        "naziv": "Parking Andrije Štampara 25",
+        "adresa": "Ul. Andrije Štampara 25 (uz Opću bolnicu)",
+        "vrijeme": "0–24 h",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Ul.+Andrije+%C5%A0tampara+25%2C+Slavonski+Brod"
+      },
+      {
+        "naziv": "Parking Supernova Colosseum",
+        "adresa": "Josipa Rimca 7",
+        "vrijeme": "pon–sub 9–21 h",
+        "napomena": "besplatno za kupce; garaža na 2 kata + vanjski",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Supernova+Colosseum+Josipa+Rimca+7%2C+Slavonski+Brod"
+      },
+      {
+        "naziv": "Parking Supernova (Osječka ul.)",
+        "adresa": "Osječka ul. 284",
+        "vrijeme": "pon–sub 9–21 h",
+        "napomena": "besplatno za kupce; veliki parking",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Supernova+Osje%C4%8Dka+ul.+284%2C+Slavonski+Brod"
+      },
+      {
+        "naziv": "Parking Autobusni kolodvor",
+        "adresa": "Trg hrvatskog proljeća (uz terminal)",
+        "vrijeme": "0–24 h",
+        "napomena": "besplatno, kratko parkiranje",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Autobusni+kolodvor%2C+Slavonski+Brod"
+      },
+      {
+        "naziv": "Parking Gradska tržnica",
+        "adresa": "Ul. Ante Starčevića (uz tržnicu)",
+        "vrijeme": "pon–sub 7–14 h",
+        "karta": "https://www.google.com/maps/search/?api=1&query=Gradska+tr%C5%BEnica%2C+Slavonski+Brod"
+      },
+      {
+        "naziv": "Parking Poloj (ŠRC)",
+        "adresa": "uz Sportsko-rekreacijski centar Poloj",
+        "vrijeme": "po radnom vremenu ŠRC-a",
+        "karta": "https://www.google.com/maps/search/?api=1&query=%C5%A0RC+Poloj%2C+Slavonski+Brod"
+      }
+    ],
+    "besplatno_u_zonama": "I. zona nedjeljom i blagdanima; II. zona vikendom i blagdanima; parking KKD nedjeljom i izvan naplatnog vremena",
+    "povlastene_karte": [
+      {
+        "vrsta": "Stanari i tvrtke (I. i II. zona)",
+        "cijena": "povoljnija od punog iznosa (iznos nije naveden)",
+        "uvjeti": "stanari ulica s naplatom i tvrtke sa sjedištem u zoni; zahtjev uz dokumentaciju u uredu UZGSO",
+        "provjeriti": true
+      },
+      {
+        "vrsta": "Osobe s invaliditetom (sve zone)",
+        "cijena": "39,82 € godišnje",
+        "uvjeti": "HR ratni invalidi, civilni invalidi rata i osobe s tjelesnim oštećenjima bez međunarodne oznake; zahtjev + dokumentacija",
+        "provjeriti": true
+      },
+      {
+        "vrsta": "Darivatelji krvi",
+        "cijena": "besplatno",
+        "uvjeti": "muškarci ≥35, žene ≥30 davanja; potvrda + prebivalište u Slavonskom Brodu",
+        "provjeriti": true
+      },
+      {
+        "vrsta": "Rezervacija parkirnog mjesta",
+        "cijena": "po dogovoru / cjeniku",
+        "uvjeti": "do mjesec dana — radovi, manifestacije i sl.; upit UZGSO-u"
+      },
+      {
+        "vrsta": "Dnevna karta (kad nije kupljena karta)",
+        "cijena": "7,96 € (parking KKD); na uličnim parkiralištima iznos varira",
+        "uvjeti": "plaća se bez provizije u uredu UZGSO ili na gradskoj blagajni; kod pogrešno unesenog dijela reg. oznake iznos se može umanjiti za 2/3",
+        "provjeriti": true
+      }
+    ],
+    "provjeriti": true
   },
   "okolica": {
     "opis": "Slavonski Brod odlično je polazište za izlete po Brodsko-posavskoj županiji i susjednim regijama.",
