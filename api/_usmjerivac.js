@@ -191,7 +191,7 @@ export function buildParkingSection(blizu) {
 }
 
 // ─── 6. Pitanja bez odgovora (anonimno) ────────────────────────────────────────
-const BEZ_PODATKA = /nemam (taj |tog |točan |tocan |točnog |aktualn[a-z]* |podatak|podatke|informacij|upisan)|nemam podatak|ne raspolažem|nije (upisan|naveden)|nije dostupn[a-z]* u (bazi|mojim)|i don'?t have (that|this|the|any|information|data|details)|i do not have|no information (on|about)|habe (ich )?keine (informationen|angaben|daten)|liegen mir keine/i;
+const BEZ_PODATKA = /\bnemam\b|nije (upisan|naveden|popunjen|dostupn)|nisu (upisan|naveden|popunjen|dostupn)|ne raspolažem|ne mogu (potvrditi|pronaći)|i don'?t have|i do not have|no information (on|about)|not (listed|available) in my|habe (ich )?keine|liegen mir keine|nicht (verfügbar|hinterlegt)/i;
 export function isBezPodatka(reply) { return BEZ_PODATKA.test(reply || ''); }
 
 // Briše osobne podatke iz pitanja prije zapisa (e-mail, telefon, dugi brojevi)
