@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-11-30 17:29 UTC
+// Zadnje skrapanje: 2026-12-02 00:29 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-11-30T17:29:34.064Z",
+    "zadnje_azuriranje": "2026-12-02T00:29:54.315Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -19,8 +19,36 @@ export const scrapedContent = {
   },
   "novosti_grad": [
     {
+      "naslov": "Nova plesna večer za umirovljenike u prosincu",
+      "datum": "01. 12. 2026.",
+      "kratki_opis": "Nakon plesne večeri u studenome, umirovljenike očekuje novo nedjeljno druženje uz glazbu i ples. Sljedeća plesna večer bit će u nedjelju, 6. prosinca, od 19 do 21 sat u Mjesnom domu Andrija Hebrang (Osječka ulica 24). Za glazbu će se i ovaj put pobrinuti tamburaški sastav Evergreen, a ulaz je slobod",
+      "link": "https://www.slavonski-brod.hr/vijesti/17500-nova-plesna-vecer-za-umirovljenike-u-prosincu-2",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/1000005190_plesnjak_hebrang.jpg"
+    },
+    {
+      "naslov": "Slavonski Brod drugi u Hrvatskoj po odvojenom prikupljanju otpada",
+      "datum": "01. 12. 2026.",
+      "kratki_opis": "Dok Hrvatska u odvajanju otpada tapka u mjestu, Slavonski Brod je u samom vrhu. Sa stopom od 62 posto odvojeno prikupljenog otpada u sklopu javne usluge Brod je drugi u državi, a bolji od njega je samo Prelog. Prema analizi portala Gradonačelnik.hr, koja se temelji na službenom Izvješću o komunalnom",
+      "link": "https://www.slavonski-brod.hr/vijesti/17499-slavonski-brod-drugi-u-hrvatskoj-po-odvojenom-prikupljanju-otpada",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/ZV_09280cr.jpg"
+    },
+    {
+      "naslov": "Šokački božićni stol: predstavljanje božićnih običaja u Edukacijsko-multimedijalnom centru",
+      "datum": "01. 12. 2026.",
+      "kratki_opis": "Uz brojne adventske sadržaje koji se ovih dana održavaju u Slavonskom Brodu, Edukacijsko-multimedijalni centar – Centar za nematerijalnu kulturnu baštinu priprema program posvećen božićnim običajima našega kraja. Program „Šokački božićni stol” bit će predstavljen ovog utorka, 1. prosinca, u 18 sati.",
+      "link": "https://www.slavonski-brod.hr/vijesti/17498-sokacki-bozicni-stol-predstavljanje-bozicnih-obicaja-u-edukacijsko-multimedijalnom-centru",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/EMC_naslovnica.jpg"
+    },
+    {
+      "naslov": "Prihvatilište za beskućnike i ove godine spremno za osobe u potrebi",
+      "datum": "01. 12. 2026.",
+      "kratki_opis": "Grad Slavonski Brod i ove godine nastavlja brinuti o najranjivijim sugrađanima kroz rad stalnog prihvatilišta za beskućnike. Prihvatilište se nalazi u Ulici hrvatskih boraca u Podvinju i namijenjeno je privremenom boravku osoba kojima je smještaj potreban. Prostor je uređen u suradnji s Gradskim dru",
+      "link": "https://www.slavonski-brod.hr/vijesti/17496-prihvatiliste-za-beskucnike-i-ove-godine-spremno-za-osobe-u-potrebi",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/Prihvatiliste_za_beskucnike_IMG_9436.jpeg"
+    },
+    {
       "naslov": "Od podstanarstva do vlastitog doma na gradskom zemljištu u Šibenskoj ulici",
-      "datum": "22. 02. 2027.",
+      "datum": "30. 11. 2026.",
       "kratki_opis": "Rješavanje stambenog pitanja jedan je od najvećih životnih izazova s kojima se susreću mlade obitelji. Visoke cijene nekretnina i građevinskih zemljišta nerijetko otežavaju ostvarenje želje za vlastitim domom, a upravo je s ciljem ublažavanja tih financijskih izazova Grad Slavonski Brod još 2017. go",
       "link": "https://www.slavonski-brod.hr/vijesti/17471-od-podstanarstva-do-vlastitog-doma-na-gradskom-zemljistu-u-sibenskoj-ulici",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/photo-collagepng.png"
@@ -59,43 +87,9 @@ export const scrapedContent = {
       "kratki_opis": "U sklopu posjeta istočnoj Hrvatskoj, Slavonski Brod danas je posjetio veleposlanik Republike Kazahstana u Republici Hrvatskoj, Nj. E. Daulet Batrašev. U Velikoj vijećnici Grada Slavonskog Broda veleposlanika su primili zamjenica gradonačelnika Marina Martić Puača i pročelnik Upravnog odjela za društ",
       "link": "https://www.slavonski-brod.hr/vijesti/17491-veleposlanik-kazahstana-posjetio-slavonski-brod",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2640_resize.jpeg"
-    },
-    {
-      "naslov": "Ususret blagdanima nastavljamo pripremati dobrodošlicu za najmlađe Brođane",
-      "datum": "27. 11. 2026.",
-      "kratki_opis": "Blagdani su sve bliže, a za pet brodskih obitelji ovo je razdoblje posebno jer s radošću iščekuju dolazak prinove. Kako bi sve bilo spremno za prve dane s bebom, danas smo budućim roditeljima uručili pakete opreme za bebe. Pakete je obiteljima predala zamjenica gradonačelnika Marina Martić Puača. U ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17489-ususret-blagdanima-nastavljamo-pripremati-dobrodoslicu-za-najmlade-brodane",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/original-56E3BACC-4238-435F-A569-6DD8B8A6FEAE_resize.jpeg"
-    },
-    {
-      "naslov": "Upalimo čaroliju Božića zajedno - pridružite nam se na paljenju prve adventske svijeće!",
-      "datum": "27. 11. 2026.",
-      "kratki_opis": "Pred nama je najljepše doba godine, vrijeme iščekivanja, radosti, darivanja i zajedništva. Slavonski Brod i ove će godine zakoračiti u blagdansko razdoblje tradicionalnim paljenjem prve adventske svijeće, kojim će započeti ovogodišnja manifestacija Advent iz davnina. Grad Slavonski Brod poziva sve s",
-      "link": "https://www.slavonski-brod.hr/vijesti/17490-upalimo-caroliju-bozica-zajedno-pridruzite-nam-se-na-paljenju-prve-adventske-svijece",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/Paljenje_prve_adventske_svijece.png"
-    },
-    {
-      "naslov": "Raspored mobilnih blagajni za prosinac",
-      "datum": "27. 11. 2026.",
-      "kratki_opis": "Obavještavaju se građani i građanke kako će mobilne gradske blagajne u prosincu raditi prema sljedećem rasporedu: 8. prosinca 2026. (utorak) Mjesni dom Brodsko Vinogorje – od 9.30 do 11.30 sati Mjesni dom Podvinje – od 12.30 do 15.00 sati 9. prosinca 2026. (srijeda) Mjesni dom Ante Starčević – od 10",
-      "link": "https://www.slavonski-brod.hr/vijesti/17488-raspored-mobilnih-blagajni-za-prosinac",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/blagajna_resize-1.jpg"
-    },
-    {
-      "naslov": "Obavijest o odvozu glomaznog otpada u mjesnom odboru Ante Starčević",
-      "datum": "27. 11. 2026.",
-      "kratki_opis": "TD Komunalac d.o.o. Slavonski Brod obavještava korisnike svojih usluga o odvozu glomaznog otpada. U ponedjeljak, 30. studenoga 2026. godine, glomazni otpad prikuplja se u mjesnom odboru Ante Starčević. &nbsp; Prikupljanje će se nastaviti i u ostalim mjesnim odborima, a o rasporedu ćemo pravovremeno ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17487-obavijest-o-odvozu-glomaznog-otpada-u-mjesnom-odboru-ante-starcevic",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/ZV_09294-scaled.jpg"
     }
   ],
   "manifestacije_aktualne": [
-    {
-      "naziv": "Tadijine jeseni Ova književna manifestacija se održava u čast velikom hrvatskom književniku Dragutin",
-      "datum": "Studeni",
-      "opis": "u Tadijanoviću rođenom u Rastušju pored grada Slavonskog Broda. U okviru iste se održavaju književne večeri, izložbe, glazbeni programi te susreti osnovnih škola koje nose ime pjesnika. Katarinski sajam Sajam, čija tradicija održavanja seže u daleku 1769., prodajnog je i izložbenog karaktera. Održav",
-      "link": "https://www.tzgsb.hr/index.php?page=studeni"
-    },
     {
       "naziv": "Advent u Slavonskom Brodu Manifestacija se odvija na dvije lokacije",
       "datum": "Prosinac",
@@ -113,6 +107,12 @@ export const scrapedContent = {
       "datum": "Veljača",
       "opis": "Okuplja više od 1.000 natjecatelja koji za trčanje mogu izabrati neku od sljedećih disciplina: na 5 ili 10 km, polumaraton, štafete te dječje utrke. Adresa: Stadionska 3 Telefon: E-mail:",
       "link": "https://www.tzgsb.hr/index.php?page=veljaca"
+    },
+    {
+      "naziv": "Vaterpolo turnir \"Broadway\" Turnir se održava na gradskim bazenima u Sportsko-rekreacijskoj zoni Vij",
+      "datum": "Ožujak",
+      "opis": "uš, uz sudjelovanje nekoliko stotina vaterpolista iz svih hrvatskih klubova.",
+      "link": "https://www.tzgsb.hr/index.php?page=ozujak"
     }
   ],
   "restorani_tz": [
