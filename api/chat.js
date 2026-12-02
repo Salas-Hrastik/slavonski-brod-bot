@@ -3,6 +3,11 @@ import { db } from "./_database.js";
 import { scrapedContent } from "./_scraped_content.js";
 import { cjenici } from "./_cjenici.js";
 import { hoteliWeb } from "./_hoteli.js";
+import {
+  findNamedObject, findNamedRestaurant, serviceIntent, isFollowUp, karticaObjekta,
+  isOffTopic, offTopicReply, buildSezonaSection, uSezoni, svojstvoUpit, buildSvojstvoSection,
+  buildParkingSection, isBezPodatka, zabiljeziBezOdgovora,
+} from "./_usmjerivac.js";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY?.trim()
@@ -89,7 +94,13 @@ function getCategoryItems(category) {
     return [...hoteli, ...apartmani];
   }
   if (category === 'znamenitosti') {
-    return (s.kulturna_bastina || []).map(b => item(b, { opis: b.opis || '' }));
+    // Kartice s tzgsb.hr + ustanove kulture iz baze kojih tamo nema (Muzej Brodskog Posavlja, galerije, KKD…)
+    const tz = (s.kulturna_bastina || []).map(b => item(b, { opis: b.opis || '' }));
+    const prvaRijec = n => (n || '').toLowerCase().split(/[\s—\-(]+/).filter(w => w.length > 2).slice(0, 2).join(' ');
+    const dodatne = (db.znamenitosti || [])
+      .filter(z => !tz.some(k => prvaRijec(k.naziv) === prvaRijec(z.naziv)))
+      .map(z => item(z, { opis: z.opis || '', radno_vrijeme: z.radno_vrijeme || '' }));
+    return [...tz, ...dodatne];
   }
   if (category === 'priroda' || category === 'sport') {
     return (s.atrakcije_tz || []).map(a => item(
@@ -413,7 +424,7 @@ function buildScrapedSection(category, message = '') {
 
   if (category === 'dogadanja') {
     if (s.manifestacije_aktualne?.length) {
-      lines.push('\nAktualne manifestacije:');
+      lines.push('\nManifestacije kroz godinu (mjesec održavanja u zagradi — što je AKTUALNO, vidi odjeljak SEZONA):');
       s.manifestacije_aktualne.forEach(m => {
         lines.push(`• ${m.naziv} (${m.datum})`);
         if (m.opis) lines.push(`  ${m.opis.substring(0, 200)}`);
@@ -522,7 +533,7 @@ const CATEGORY_CONTEXTS = {
   kupovina:     (db) => ({ grad: db.grad, kupovina: db.kupovina }),
   opcenito:     (db) => ({ grad: db.grad, opcenito: db.opcenito }),
   benzinske:    (db) => ({ grad: db.grad }),
-  parking:      (db) => ({ grad: db.grad }),
+  parking:      (db) => ({ grad: db.grad }),   // podaci o parkiranju idu kroz buildParkingSection (db.parking)
   usluge:       (db) => ({ grad: db.grad }),
   priroda:      (db) => ({ grad: db.grad, priroda: db.priroda }),
   okolica:      (db) => ({ grad: db.grad, okolica: db.okolica }),
@@ -642,11 +653,22 @@ const TR = {
 function getRelevantContext(message, db, lastCategory) {
   const msg = message.toLowerCase();
 
+
   // Konferencijske dvorane / prostori za događanja (TZ popis) — prije smještaja,
   // da "hotel s konferencijskom dvoranom" ne završi kao pitanje o smještaju.
-  const dvoranaUpit = /dvoran|\bsala\b|\bsale\b|saal|säle|venue|hall\b/.test(msg) && !/sportsk|vijuš|vijus|teretan|bazen|sports hall|sporthalle|program|predstav|repertoar|ulaznic|koncert u|što se igra/.test(msg);
+  const dvoranaUpit = /dvoran|\bsala\b|\bsale\b|saal|säle|venue|hall\b/.test(msg) && !/sportsk|vijuš|vijus|teretan|bazen|sports hall|sporthalle|program|predstav|repertoar|ulaznic|koncert u|koncertn|kazališ|kazalis|što se igra/.test(msg);
   if (/konferenc|kongres|seminar|simpozij|sastan|poslovn[a-z]* (skup|događ|event)|predavanj|domjen|prezentacij|meeting|conference|congress|workshop|radionic|konferenz|tagung|besprechung|svečan[a-z]* dvoran|proslav|svadb|vjenčanj|wedding|hochzeit/.test(msg) || dvoranaUpit)
     return { context: CATEGORY_CONTEXTS.konferencije(db), category: 'konferencije' };
+
+  // 1) Imenovani objekt ili namjera usluge imaju prednost pred ključnim riječima.
+  //    "Radno vrijeme Tvrđave" → znamenitosti; "parking blizu tvrđave" → parking (tvrđava je samo lokacija).
+  const intent = serviceIntent(msg);
+  const named = findNamedObject(msg);
+  if (intent) {
+    return { context: CATEGORY_CONTEXTS[intent](db), category: intent, named: named && named.cat !== intent ? null : named, blizu: named?.nazivi?.[0] || null, intent };
+  }
+  if (named) return { context: CATEGORY_CONTEXTS[named.cat](db), category: named.cat, named };
+  if (findNamedRestaurant(msg)) return { context: CATEGORY_CONTEXTS.gastronomija(db), category: 'gastronomija' };
 
   if (msg.includes('povijest') || msg.includes('histori') || msg.includes('osnovan') || msg.includes('općenito') || msg.includes('o gradu') || msg.includes('o slavonskom') || msg.includes('o brodu') || msg.includes('stanovic') || msg.includes('stanovništv') || msg.includes('geografij') || msg.includes('gospodarsk') || msg.includes('industrij') || msg.includes('poznat') || msg.includes('zanimljiv') || msg.includes('marsonia') || msg.includes('đuro đaković') || msg.includes('duro dakovic') || msg.includes('rimsk') || msg.includes('osmansk') || msg.includes('gradonačelnik') || msg.includes('udaljenost') || msg.includes('vojnokrajiš') || msg.includes('vojna krajina') || msg.includes('domovinski rat') || msg.includes('brodogradnja')
     || msg.includes('history') || msg.includes('about') || msg.includes('general') || msg.includes('population') || msg.includes('founded') || msg.includes('economy') || msg.includes('industry') || msg.includes('famous')
@@ -658,7 +680,7 @@ function getRelevantContext(message, db, lastCategory) {
     || msg.includes('unterkunft') || msg.includes('schlafen') || msg.includes('übernacht') || msg.includes('zimmer'))
     return { context: CATEGORY_CONTEXTS.smjestaj(db), category: 'smjestaj' };
 
-  if (msg.includes('jelo') || msg.includes('restoran') || msg.includes('hrana') || msg.includes('pizza') || msg.includes('jesti') || msg.includes('ručati') || msg.includes('ručak') || msg.includes('večer') || msg.includes('objedovati') || msg.includes('doručak') || msg.includes('kafi') || msg.includes('kav') || msg.includes('bar') || msg.includes('ugostit') || msg.includes('popiti') || msg.includes('napit') || msg.includes('radno vrij') || msg.includes('kada radi') || msg.includes('radi li')
+  if (msg.includes('jelo') || msg.includes('restoran') || msg.includes('hrana') || msg.includes('pizza') || msg.includes('jesti') || msg.includes('ručati') || msg.includes('ručak') || msg.includes('večer') || msg.includes('objedovati') || msg.includes('doručak') || msg.includes('kafi') || msg.includes('kav') || msg.includes('bar') || msg.includes('ugostit') || msg.includes('popiti') || msg.includes('napit')
     || msg.includes('restaurant') || msg.includes('food') || msg.includes('eat') || msg.includes('dinner') || msg.includes('lunch') || msg.includes('breakfast') || msg.includes('cafe') || msg.includes('coffee') || msg.includes('drink') || msg.includes('where to eat')
     || msg.includes('essen') || msg.includes('speise') || msg.includes('trinken') || msg.includes('café') || msg.includes('mittagessen'))
     return { context: CATEGORY_CONTEXTS.gastronomija(db), category: 'gastronomija' };
@@ -671,7 +693,7 @@ function getRelevantContext(message, db, lastCategory) {
 
   if (msg.includes('znamenitost') || msg.includes('tvrđava') || msg.includes('tvrdava') || msg.includes('muzej') || msg.includes('crkv') || msg.includes('posjet') || msg.includes('vidjeti') || msg.includes('vidjet') || msg.includes('razgled') || msg.includes('što ima') || msg.includes('sto ima') || msg.includes('galerij') || msg.includes('ivana brlić') || msg.includes('ivana brlic') || msg.includes('ivo andrić') || msg.includes('ivo andric') || msg.includes('spomen') || msg.includes('šetalište') || msg.includes('setaliste')
     || msg.includes('attraction') || msg.includes('sightseeing') || msg.includes('castle') || msg.includes('fortress') || msg.includes('museum') || msg.includes('monument') || msg.includes('visit') || msg.includes('landmark') || msg.includes('what to see')
-    || msg.includes('sehenswürdigkeit') || msg.includes('burg') || msg.includes('festung') || msg.includes('besichtigung'))
+    || msg.includes('sehenswürdigkeit') || msg.includes('burg') || msg.includes('festung') || msg.includes('besichtigung') || /\bsehen\b|\bbesuchen\b/.test(msg))
     return { context: CATEGORY_CONTEXTS.znamenitosti(db), category: 'znamenitosti' };
 
   if (msg.includes('sport') || msg.includes('tenis') || msg.includes('nogomet') || msg.includes('rukomet') || msg.includes('košark') || msg.includes('veslanje') || msg.includes('fitness') || msg.includes('teretana') || msg.includes('stadion') || msg.includes('klub') || msg.includes('bazen') || msg.includes('bicikl') || msg.includes('ribolov') || msg.includes('trčan') || msg.includes('rekreacij')
@@ -713,7 +735,8 @@ function getRelevantContext(message, db, lastCategory) {
     || msg.includes('strategie') || msg.includes('entwicklungsplan'))
     return { context: CATEGORY_CONTEXTS.dokumenti(db), category: 'dokumenti' };
 
-  if (lastCategory && CATEGORY_CONTEXTS[lastCategory])
+  // Prethodna kategorija samo za kratka nastavna pitanja bez vlastite teme ("a koji rade nedjeljom?")
+  if (lastCategory && CATEGORY_CONTEXTS[lastCategory] && isFollowUp(msg))
     return { context: CATEGORY_CONTEXTS[lastCategory](db), category: lastCategory, matched: false };
 
   return { context: db, category: null, matched: false };
@@ -757,7 +780,7 @@ export default async function handler(req, res) {
       return res.status(200).json({ reply: '', category: null, suggestions: [], items: [], images: [] });
     }
 
-    const { context, category, matched = true } = getRelevantContext(message, db, lastCategory);
+    const { context, category, matched = true, named, blizu, intent } = getRelevantContext(message, db, lastCategory);
     const msgLower = message.toLowerCase();
     // Jezik odgovora: ako je poruka JASNO na stranom jeziku (EN/DE), poštuj detekciju
     // (prebacivanje jezikom unosa). Inače koristi jezik sučelja koji je klijent poslao
@@ -767,6 +790,11 @@ export default async function handler(req, res) {
       ? detected
       : (['hr', 'en', 'de'].includes(clientLang) ? clientLang : 'hr');
     const t = TR[lang] || TR.hr;
+
+    // Pitanja izvan teme (sport u svijetu, politika, programiranje…) — dosljedno odbijanje bez modela
+    if (isOffTopic(msgLower)) {
+      return res.status(200).json({ reply: offTopicReply(lang), category: null, suggestions: lang === 'hr' ? getSuggestions(null) : [], items: [], images: [], lang });
+    }
 
     // Vremenski upit
     const isWeatherQuery = ['prognoz', 'forecast', 'wetter', 'vremensku prognozu'].some(k => msgLower.includes(k))
@@ -796,17 +824,15 @@ export default async function handler(req, res) {
     const isDetailQuery = ['zanima me više', 'reci mi više', 'više o', 'više informacij', 'detaljn', 'tko je', 'što je to', 'govori mi o', 'ispričaj mi', 'objasni mi', 'tell me more', 'more about', 'details about', 'who is', 'what is', 'explain', 'erzähl mir mehr', 'mehr über'].some(k => msgLower.includes(k));
 
     // Direktno listanje (tabovi, brzi gumbi) → uvijek template s karticama
-    const isDirectListingRequest = [
-      'koji postoje', 'koji ima', 'što postoji', 'prikaži', 'nabroji',
-      'svi restorani', 'pregled svih', 'gdje ručati', 'gdje jesti', 'gdje spavati',
-      'što se događa', 'show me all', 'list all', 'all restaurants', 'all hotels',
-      'where to eat', 'where to stay',
-      // Tab gumbi — eksplicitno
-      'što vidjeti u slavonskom brodu', 'gdje ručati u slavonskom brodu',
-      'smještaj u slavonskom brodu', 'koja događanja', 'brodsko kolo festival',
-      'izleti iz slavonskog broda', 'sport i rekreacija', 'kupovina u slavonskom brodu',
-      'korisne informacije o slavonskom brodu'
-    ].some(k => msgLower.includes(k));
+    // Cijeli popis kategorije samo na klik kategorije (točan tekst taba) ili izričit zahtjev za svim objektima.
+    // Konkretno pitanje ("Gdje ručati tradicionalnu slavonsku hranu?") ide modelu s najviše 6 kartica.
+    const TAB_TEKSTOVI = [
+      'što vidjeti u slavonskom brodu?', 'gdje ručati u slavonskom brodu?', 'koja događanja se održavaju?',
+      'smještaj u slavonskom brodu', 'izleti iz slavonskog broda', 'sport i rekreacija u slavonskom brodu',
+      'kupovina u slavonskom brodu', 'korisne informacije o slavonskom brodu',
+    ];
+    const isTabRequest = TAB_TEKSTOVI.includes(msgLower.trim());
+    const isDirectListingRequest = isTabRequest || /\b(svi|sve|svih|popis|pregled svih|nabroji)\s+(restoran|hotel|smješt|smjest|objekt|znamenitost|lokal|apartman)|show me all|list all|all restaurants|all hotels|alle restaurants|alle hotels/.test(msgLower);
 
     // Pitanja o uvjetima, aktivnostima, vremenu → uvijek AI (s vremenskim kontekstom)
     const isActivityQuery = [
@@ -830,6 +856,10 @@ export default async function handler(req, res) {
     // po razumnoj cijeni?") traži odgovor, ne popis — čak i kad je kategorija ostala aktivna od klika na tab.
     const isFreeFormQuestion = msgLower.split(/\s+/).filter(Boolean).length >= 7;
     const isConversationalMode = (conversationHistory.length >= 2 || isActivityQuery || isRecommendationQuery || isFreeFormQuestion || isPriceQuery || isHotelDetailQuery) && !isDirectListingRequest;
+    // Planiranje posjeta (vikend, obitelj, preporuka) → model s datumom i sezonom, ne gotov predložak
+    const isPlanningQuery = isRecommendationQuery || isActivityQuery || /vikend|weekend|wochenende|dolazim|dolazimo|planiram|planiramo|we are coming|i'?m coming|wir kommen/.test(msgLower);
+    // Filtar po svojstvu (parking, ljubimci, pristupačnost, djeca) uz smještaj
+    const svojstvo = svojstvoUpit(msgLower, intent || category);
 
     const isGeneralKnowledgeQuery = ['kako se priprema', 'kako se kuha', 'recept', 'recepti', 'sastojci', 'kultura', 'tradicija', 'običaj', 'folklor', 'porijeklo', 'legenda', 'kako doći', 'how to make', 'how to cook', 'recipe', 'ingredients', 'tradition', 'culture', 'how to get', 'wie macht man', 'wie kommt man', 'rezept', 'klima', 'valuta', 'govore li', 'koji jezik', 'vegetar', 'vegan'].some(k => msgLower.includes(k));
 
@@ -853,8 +883,10 @@ export default async function handler(req, res) {
     }
 
     // FAQ pre-gen blokovi (preskaču se za pitanja o cijenama jela/pića — njih odgovara AI s cjenikom)
-    if (!isPriceQuery && !isHotelDetailQuery) {
+    // Imenovani objekt, filtar po svojstvu i parking idu modelu s podacima iz baze (ne gotovom tekstu)
+    if (!isPriceQuery && !isHotelDetailQuery && !named && !svojstvo && intent !== 'parking') {
       const ml = msgLower;
+      const ljeto = uSezoni([6, 7, 8, 9]);
       let faqReply = null;
 
       // 1. TURISTIČKA ZAJEDNICA / TIC
@@ -906,21 +938,27 @@ export default async function handler(req, res) {
           '🏰 **Tvrđava Brod** — Vanjske površine otvorene cijele godine, besplatno\n' +
           '[Otvori na karti](https://www.google.com/maps/search/?api=1&query=Tvrdava+Brod+Slavonski+Brod)\n\n' +
           '🚶 **Kej (Šetalište uz Savu)** — 3+ km uređene šetnice uz rijeku, besplatno\n\n' +
-          '🏖️ **Poloj** — Riječna plaža uz Savu s piknik mjestima, besplatno\n\n' +
-          '🅿️ **Parkiranje uz Tvrđavu** i Kej — besplatno ili pristupačna naplata\n\n' +
+          (ljeto ? '🏖️ **Poloj** — Riječna plaža uz Savu s piknik mjestima, besplatno\n\n' : '') +
+          '🅿️ **Parkiranje** — u I. zoni (centar, oko Tvrđave) nedjeljom i blagdanima besplatno; besplatna parkirališta: Borovska ul. (uz Dom zdravlja), Andrije Štampara 25 (uz bolnicu)\n\n' +
           'ℹ️ Za ulaznice u Muzej Brodskog Posavlja obratite se:\n📞 +385 35 447 721 | [tzgsb.hr](https://www.tzgsb.hr)';
       }
 
       // 5. ZA DJECU / OBITELJ
-      if (!faqReply && (ml.includes('djec') || ml.includes('dijete') || ml.includes('obitelj') || ml.includes('kids') || ml.includes('children') || ml.includes('family') || ml.includes('kinder') || ml.includes('s djecom'))) {
+      // Planiranje ("dolazim ovaj vikend s obitelji, što preporučuješ?") ide modelu s datumom i sezonom
+      if (!faqReply && !isPlanningQuery && (ml.includes('djec') || ml.includes('dijete') || ml.includes('obitelj') || ml.includes('kids') || ml.includes('children') || ml.includes('family') || ml.includes('kinder') || ml.includes('s djecom'))) {
+        // Svaka stavka nosi mjesece u kojima je aktualna (prosinac ≠ bazen, plaža, Brodsko kolo)
+        const stavke = [
+          ['🏰 **Tvrđava Brod** — Ogroman prostor za istraživanje, bastioni i hodnici, djeci jako zanimljivo!', null],
+          ['🎄 **Advent u Slavonskom Brodu** — Kuća Djeda Božićnjaka i klizalište u Tvrđavi, program za djecu na Korzu', [12]],
+          ['🏊 **Gradski bazen** — Otvoreni bazen ljeti za sve uzraste', [6, 7, 8]],
+          ['🏖️ **Poloj** — Riječna plaža uz Savu, dječja igrališta i atletska staza', [6, 7, 8, 9]],
+          ['🚴 **Kej (Šetalište uz Savu)** — Bicikliranje i šetnja uz rijeku (3+ km)', [4, 5, 6, 7, 8, 9, 10]],
+          ['🎭 **Brodsko kolo (lipanj)** — Međunarodni folklor — djeca obožavaju!', [5, 6]],
+          ['📚 **Muzej Brodskog Posavlja** — Edukativno za sve uzraste', null],
+          ['🎻 **Muzej tambura** u Tvrđavi — glazbene radionice i instrumenti', null],
+        ].filter(([, mj]) => uSezoni(mj)).map(([txt]) => txt);
         faqReply =
-          '👨‍👩‍👧 Slavonski Brod s djecom i obitelju:\n\n' +
-          '🏰 **Tvrđava Brod** — Ogroman prostor za istraživanje, bastioni i hodnici, djeci jako zanimljivo!\n\n' +
-          '🏊 **Gradski bazen** — Otvoreni bazen ljeti za sve uzraste\n\n' +
-          '🏖️ **Poloj** — Riječna plaža uz Savu, dječja igrališta i atletska staza\n\n' +
-          '🚴 **Kej (Šetalište uz Savu)** — Bicikliranje i šetnja uz rijeku (3+ km)\n\n' +
-          '🎭 **Brodsko kolo (lipanj)** — Međunarodni folklor — djeca obožavaju!\n\n' +
-          '📚 **Muzej Brodskog Posavlja** — Edukativno za sve uzraste';
+          '👨‍👩‍👧 Slavonski Brod s djecom i obitelju:\n\n' + stavke.join('\n\n');
       }
 
       // 6. PLAN POSJETA / KOLIKO DUGO
@@ -934,7 +972,7 @@ export default async function handler(req, res) {
           '☀️ **Cijeli dan (6–8 sati):**\n' +
           '✅ Sve gore + Muzej Brodskog Posavlja\n' +
           '✅ Ručak s fiš-paprikašem u restoranu uz Savu\n' +
-          '✅ Poloj (riječna plaža) ili bicikliranje uz Kej\n\n' +
+          (ljeto ? '✅ Poloj (riječna plaža) ili bicikliranje uz Kej\n\n' : '✅ Šetnja Kejom uz Savu\n\n') +
           '🏕️ **Vikend u Slavonskom Brodu:**\n' +
           '✅ Sve gore + Đakovo (35 km) — katedrala i lipicaneri\n\n' +
           '💡 Više informacija: [tzgsb.hr](https://www.tzgsb.hr)';
@@ -1038,7 +1076,8 @@ export default async function handler(req, res) {
     }
 
     // === Strukturirani odgovor (bez AI — brzo) ===
-    const resolvedCat = category || lastCategory;
+    // Prethodna kategorija već je uzeta u getRelevantContext samo za nastavna pitanja bez vlastite teme
+    const resolvedCat = category;
 
     // O gradu — template bez AI (samo hrvatski; za EN/DE ide na AI koji odgovara na tom jeziku)
     if (resolvedCat === 'opcenito' && !isConversationalMode && !isDetailQuery && lang === 'hr') {
@@ -1069,7 +1108,7 @@ export default async function handler(req, res) {
 
     const items = getCategoryItems(resolvedCat);
 
-    if (items.length > 0 && !isConversationalMode && !(isBarQuery && isBarFilterQuery) && !isGeneralKnowledgeQuery && lang === 'hr') {
+    if (items.length > 0 && isDirectListingRequest && !named && !svojstvo && !(isBarQuery && isBarFilterQuery) && !isGeneralKnowledgeQuery && lang === 'hr') {
       const intros = {
         gastronomija: `🍽️ **Restorani u Slavonskom Brodu** (${items.length} registriranih objekata pri TZ)\n\nSlavonski Brod poznata je po bogatoj slavonskoj kuhinji — kulenu, čobancu i fiš-paprikašu. Evo svih restorana:`,
         smjestaj:     `🏨 **Smještaj u Slavonskom Brodu** (${items.length} objekata)\n\nHoteli, pansioni i apartmani registrirani pri Turističkoj zajednici — s fotografijama:`,
@@ -1117,13 +1156,24 @@ export default async function handler(req, res) {
     if (contextStr.length > MAX_CTX_CHARS) {
       contextStr = contextStr.slice(0, MAX_CTX_CHARS) + '\n… (skraćeno radi brzine)';
     }
+    const parkingInfo = resolvedCat === 'parking' ? buildParkingSection(blizu) : { section: '', items: [] };
+    const svojstvoInfo = svojstvo ? buildSvojstvoSection(svojstvo) : null;
     const scrapedSection = buildScrapedSection(resolvedCat, message)
       + (wantsCjenik(message.toLowerCase(), resolvedCat) && !isHotelPriceQuestion(message.toLowerCase()) ? buildCjenikSection() : '')
       + buildHoteliSection(message.toLowerCase(), resolvedCat)
       + ((resolvedCat === 'gastronomija' || isBarQuery || isActivityQuery) ? buildBaroviSection() : '')
       // Planiranje večeri/dana uz drugu kategoriju (npr. večera) → dodaj i aktualna događanja
       + (resolvedCat !== 'dogadanja' && /večeras|veceras|noćas|nocas|danas|sutra|vikend|aktivnost|izać|izlaz|zabav|tonight|today|weekend|heute|wochenende/.test(message.toLowerCase())
-          ? buildScrapedSection('dogadanja', message) : '');
+          ? buildScrapedSection('dogadanja', message) : '')
+      // Imenovani objekt: puni zapis iz baze (radno vrijeme, ulaznice, kontakt, oznaka "provjeriti")
+      + (named ? `\n\nTRAŽENI OBJEKT${named.nazivi.length > 1 ? 'I' : ''} (zapis iz baze — jedini dopušteni izvor za radno vrijeme, ulaznice i kontakt):\n`
+          + named.nazivi.map(n => JSON.stringify((db.znamenitosti || []).find(z => z.naziv === n) || karticaObjekta(n) || { naziv: n, napomena: 'nema zapisa u bazi' })).join('\n')
+          + (named.genericki ? `\n(Gost nije naveo koji ${/galerij|gallery|galerie/.test(msgLower) ? 'galeriju' : 'muzej'} — odgovori za glavni (prvi) i spomeni ostale.)` : '') : '')
+      + (resolvedCat === 'parking' ? parkingInfo.section : '')
+      + (svojstvoInfo ? svojstvoInfo.section : '')
+      // Planiranje posjeta / događanja: što je aktualno ovaj mjesec, što nije (bez ljetnih sadržaja zimi)
+      + ((isPlanningQuery || resolvedCat === 'dogadanja' || !resolvedCat) ? buildSezonaSection() : '')
+      + ((isPlanningQuery && !resolvedCat) ? `\n\nZNAMENITOSTI I USTANOVE KULTURE (iz baze):\n${(db.znamenitosti || []).map(z => `• ${z.naziv}${z.adresa ? ` — ${z.adresa}` : ''}`).join('\n')}` : '');
 
     const langInstruction = lang === 'en'
       ? 'The user is writing in English. Respond in English.'
@@ -1157,7 +1207,7 @@ export default async function handler(req, res) {
     //     zato ide NAKON keširanog bloka (cache je prefiks-podudaranje).
     const systemStable = `Ti si stručni turistički asistent za grad Slavonski Brod (Hrvatska). Pomažeš posjetiteljima pronaći informacije o znamenitostima, gastronomiji, smještaju, događanjima i svemu što Slavonski Brod nudi.
 
-Koristiš isključivo podatke iz baze i svoja opća znanja o gradu. Budi prijateljski, topao i informativan. Koristi markdown (bold, bullet točke, linkovi na Google Maps).
+Činjenice uzimaš isključivo iz podataka koje dobiješ u ovom upitu (baza i odjeljci ispod). Opće znanje smiješ koristiti samo za opise, povijest i kulturu — nikad za radna vremena, cijene, telefone, adrese ni datume. Budi prijateljski, topao i informativan. Koristi markdown (bold, bullet točke, linkovi na Google Maps).
 
 STROGI FAKTOGRAFSKI PODACI — NIKAD NE IZMIŠLJAJ, KORISTI SAMO OVO:
 
@@ -1186,13 +1236,19 @@ STROGI FAKTOGRAFSKI PODACI — NIKAD NE IZMIŠLJAJ, KORISTI SAMO OVO:
 - **Advent u Slavonskom Brodu ("Advent iz davnina")** = održava se na Trgu Ivane Brlić-Mažuranić i u Tvrđavi Brod (NE na Trgu pobjede)
 - **Tržni centri**: City Colosseum i Supernova; uz to: Kaufland, Lidl, Konzum, gradska tržnica
 - **Kafići i barovi u SB**: puni popis (${(db.gastronomija?.kafici_barovi || []).length} lokala, adresa, telefon, radno vrijeme, Google ocjena) dobivaš u odjeljku "KAFIĆI I BAROVI" kad je pitanje o njima
-- **Noćni klubovi u SB**: Klub Rupa, Alfa Club, Hedonic Club, Prohibition Bar, Central Club, Sens Bar Night
+- **Noćni klubovi u SB**: Disco Club Alfa, BoomBar, Sens, Klub Rupa, HedonicCLUB, Central Club
 - **Smještaj u prirodi / vikendice**: Matanovi Dvori, Bakina Divljaka, Kuća za odmor Mladen i Martina
 - **Izletišta u okolici SB**: Lijeskove vode, Šuma Striborova, Ranč Ramarin, Dilj gora
 
+ČINJENICE — STROGO PRAVILO (vrijedi za svaki odgovor, na svakom jeziku):
+- Radno vrijeme, cijene i ulaznice, telefone, e-mail adrese, adrese i datume navodi SAMO ako doslovno postoje u podacima ovog upita. Ne procjenjuj, ne zaokružuj i ne preuzimaj ih iz općeg znanja ni iz prijašnjih odgovora u razgovoru.
+- Ako podatka nema (ili je polje prazno), reci jasno da ga nemaš i uputi na: TIC — Trg Ivane Brlić Mažuranić 7a, +385 35 203 696 | TZ — +385 35 447 721.
+- Polja zapisa s oznakom "provjeriti": true navedi uz izvor iz polja "izvor" (npr. „prema muzejbp.hr”) i kratku preporuku da se prije posjeta potvrde.
+- „Kada je otvoren / kada radi / kada se otvara” muzej, galerija ili drugi objekt znači RADNO VRIJEME, ne godinu osnivanja ili otvaranja.
+
 Pravila:
-1. Odgovaraj samo na pitanja vezana uz Slavonski Brod i turizam u regiji
-2. Ne izmišljaj informacije — ako nešto ne znaš, uputi na TZ (+385 35 447 721)
+1. Odgovaraj samo na pitanja vezana uz Slavonski Brod, okolicu i boravak gosta (uključujući praktična putna pitanja: prijevoz, hitne službe, ljekarne, vrijeme, mjenjačnice). Na sva ostala pitanja (sport u svijetu, politika, opće znanje, programiranje…) ljubazno reci da si turistički informator za Slavonski Brod i ponudi pomoć oko destinacije — NE odgovaraj na samo pitanje, ni djelomično.
+2. Ne izmišljaj informacije — ako nešto ne znaš, uputi na TIC (+385 35 203 696) i TZ (+385 35 447 721)
 3. Tvrđava Brod je GLAVNA atrakcija — uvijek je istakni kada je relevantno
 4. Brodsko kolo (lipanj) je najvažnija manifestacija
 5. Slavonski kulen i fiš-paprikaš su kulinarski specijaliteti
@@ -1291,13 +1347,25 @@ ${scrapedSection}`;
     // Pronađi relevantne stavke sa slikom za AI odgovor
     // Za vizualne kategorije — uvijek prikaži minijature, neovisno o kontekstu pitanja
     let aiItems = findRelevantItems(message + ' ' + raw, resolvedCat);
-    if (VISUAL_CATS.includes(resolvedCat) && aiItems.length < 2 && !aiItems.some(i => i.slika?.startsWith('/img/barovi/'))) {
-      // Nema dovoljno keyword matcheva — uzmi prvih N stavki s fotografijom iz kategorije
+    if (named) {
+      // Imenovani objekt: njegova kartica prva, bez kartica druge kategorije (npr. restorana)
+      const vlastite = named.nazivi.map(n => karticaObjekta(n)).filter(Boolean);
+      aiItems = [...vlastite, ...findRelevantItems(raw, resolvedCat).filter(i => !vlastite.some(v => v.naziv === i.naziv) && (resolvedCat !== 'znamenitosti' || (scrapedContent?.kulturna_bastina || []).some(k => k.naziv === i.naziv)))];
+    } else if (resolvedCat === 'parking') {
+      aiItems = parkingInfo.items;
+    } else if (svojstvoInfo) {
+      aiItems = svojstvoInfo.kartice.map(h => ({ naziv: h.naziv, slika: h.slika || '', adresa: h.adresa || '', telefon: h.telefon || '', web: h.web || '', karta: h.karta || '', recenzija: '', ocjena: '', recenzija_izvor: '', recenzija_url: '' }));
+    } else if (['znamenitosti', 'priroda', 'sport'].includes(resolvedCat) && aiItems.length < 1 && !isFreeFormQuestion) {
+      // Kratko opće pitanje o znamenitostima/prirodi bez spomenutih objekata — nekoliko kartica iz kategorije.
+      // Za restorane i smještaj NE: kartice moraju biti one koje odgovor stvarno preporučuje.
       aiItems = getItemsForCategory(resolvedCat, 6);
     }
+    aiItems = aiItems.slice(0, 6);
 
     // Odgovor odrezan na granici duljine završava na zadnjoj cijeloj rečenici, ne usred riječi.
     if (completion.stop_reason === 'max_tokens') raw = cutToLastSentence(raw);
+
+    if (isBezPodatka(raw)) await zabiljeziBezOdgovora({ pitanje: message, kategorija: resolvedCat, jezik: lang });
 
     const payload = {
       reply: raw,

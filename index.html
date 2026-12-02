@@ -705,6 +705,18 @@ a:hover{ text-decoration:underline; }
   .modal-box{ width:94vw; height:82vh; }
 }
 
+/* ===== MOBITEL < 480 px: niže zaglavlje (logotipi manji, naslov u jednom redu, bez podnaslova) ===== */
+@media (max-width:480px){
+  header{ padding:8px 12px; gap:8px; }
+  header .logo-img, #fallback-icon{ width:34px !important; height:34px !important; }
+  header .logo-hrturizam{ height:34px; max-width:72px; padding:3px 5px; }
+  .header-title{ min-width:0; flex:1; }
+  header h1{ font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; letter-spacing:-.2px; }
+  header small{ display:none; }
+  .lang-flags{ gap:3px; }
+  .lang-flags .flag{ font-size:14px; padding:2px 3px; }
+}
+
 /* ===== WELCOME STARTER CHIPS ===== */
 .welcome-chips{
   margin-top:12px;

@@ -1,5 +1,8 @@
 {
     "version": 2,
+    "regions": [
+        "fra1"
+    ],
     "functions": {
         "api/**/*.js": {
             "maxDuration": 45
@@ -20,16 +23,31 @@
         {
             "source": "/",
             "headers": [
-                { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" },
-                { "key": "Pragma", "value": "no-cache" },
-                { "key": "Surrogate-Control", "value": "no-store" }
+                {
+                    "key": "Cache-Control",
+                    "value": "no-cache, no-store, must-revalidate, max-age=0"
+                },
+                {
+                    "key": "Pragma",
+                    "value": "no-cache"
+                },
+                {
+                    "key": "Surrogate-Control",
+                    "value": "no-store"
+                }
             ]
         },
         {
             "source": "/(.*)\\.html",
             "headers": [
-                { "key": "Cache-Control", "value": "no-cache, no-store, must-revalidate, max-age=0" },
-                { "key": "Pragma", "value": "no-cache" }
+                {
+                    "key": "Cache-Control",
+                    "value": "no-cache, no-store, must-revalidate, max-age=0"
+                },
+                {
+                    "key": "Pragma",
+                    "value": "no-cache"
+                }
             ]
         }
     ]
