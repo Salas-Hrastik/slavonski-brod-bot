@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-02 00:29 UTC
+// Zadnje skrapanje: 2026-12-03 05:41 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-02T00:29:54.315Z",
+    "zadnje_azuriranje": "2026-12-03T05:41:15.374Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,41 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Obavijest o odvozu glomaznog otpada u mjesnim odborima Josip Rimac i Jelas",
+      "datum": "02. 12. 2026.",
+      "kratki_opis": "TD Komunalac d.o.o. Slavonski Brod obavještava korisnike svojih usluga o organiziranom prikupljanju glomaznog otpada. U subotu, 5. prosinca 2026. godine , glomazni otpad prikupljat će se na području mjesnih odbora J. Rimac i Jelas . Prikupljanje će se nastaviti i u ostalim mjesnim odborima, a o rasp",
+      "link": "https://www.slavonski-brod.hr/vijesti/17510-obavijest-o-odvozu-glomaznog-otpada-u-mjesnim-odborima-josip-rimac-i-jelas",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Glomazni_otpad.jpg"
+    },
+    {
+      "naslov": "Obavijest za korisnike povlaštenih parkirnih karti",
+      "datum": "02. 12. 2026.",
+      "kratki_opis": "Molimo sve korisnike povlaštenih parkirnih karti da se jave u Sektor naplate parkiranja, Vukovarska 1, Slavonski Brod radi obnove zahtjeva. Svi korisnici povlaštenih karti, osim osoba s invaliditetom i stanara, popunjavaju obrazac obnove zahtjeva te ispunjen i ovjeren obrazac mogu poslati na adrese ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17509-obavijest-za-korisnike-povlastenih-parkirnih-karti-2",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/centar_grada_iz_daljeg_resize.jpg"
+    },
+    {
+      "naslov": "Slavonski Brod obilježio Međunarodni dan osoba s invaliditetom",
+      "datum": "02. 12. 2026.",
+      "kratki_opis": "Slavonski Brod obilježio je Međunarodni dan osoba s invaliditetom svečanom sjednicom u Velikoj vijećnici, na kojoj su, uz dodjelu godišnjih priznanja, predstavljena i rješenja kojima je osiguran pristup svim gradskim ustanovama. Svaka od njih ima odgovarajuće rješenje za svladavanje visinskih razlik",
+      "link": "https://www.slavonski-brod.hr/vijesti/17507-slavonski-brod-obiljezio-medunarodni-dan-osoba-s-invaliditetom",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/image00001_resize.jpeg"
+    },
+    {
+      "naslov": "Udruga BED poziva građane na besplatnu projekciju filma „Breaking Boundaries”",
+      "datum": "02. 12. 2026.",
+      "kratki_opis": "Udruga BED poziva građane na besplatnu projekciju nagrađivanog dokumentarnog filma „Breaking Boundaries: The Science of Our Planet” ( Probijanje granica: Znanost o našem planetu ), čiji je narator Sir David Attenborough. Projekcija će se održati u četvrtak, 3. prosinca 2026. godine u 18:00 sati u mu",
+      "link": "https://www.slavonski-brod.hr/vijesti/17506-udruga-bed-poziva-gradane-na-besplatnu-projekciju-filma-breaking-boundaries",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovnica_film_BED.jpg"
+    },
+    {
+      "naslov": "Podsjetnik: prijave za pomoćnika u nastavi u PŠ Donja Bebrina otvorene su do petka",
+      "datum": "02. 12. 2026.",
+      "kratki_opis": "Javni poziv za prijavu kandidata za posao pomoćnika u nastavi otvoren je još samo do petka, 4. prosinca 2026. godine. Poziv je objavljen u sklopu projekta „Helping – faza VII”, kojim se učenicima s teškoćama u razvoju u brodskim osnovnim školama osiguravaju pomoćnici u nastavi. Svi zainteresirani po",
+      "link": "https://www.slavonski-brod.hr/vijesti/17505-podsjetnik-prijave-za-pomocnika-u-nastavi-u-ps-donja-bebrina-otvorene-su-do-petka",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/creative-girl-using-highlighter_resize.jpg"
+    },
     {
       "naslov": "Nova plesna večer za umirovljenike u prosincu",
       "datum": "01. 12. 2026.",
@@ -52,41 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Rješavanje stambenog pitanja jedan je od najvećih životnih izazova s kojima se susreću mlade obitelji. Visoke cijene nekretnina i građevinskih zemljišta nerijetko otežavaju ostvarenje želje za vlastitim domom, a upravo je s ciljem ublažavanja tih financijskih izazova Grad Slavonski Brod još 2017. go",
       "link": "https://www.slavonski-brod.hr/vijesti/17471-od-podstanarstva-do-vlastitog-doma-na-gradskom-zemljistu-u-sibenskoj-ulici",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/photo-collagepng.png"
-    },
-    {
-      "naslov": "Gradonačelnik primio gimnastičarke GK Sokol i državnu prvakinju Niku Spajić",
-      "datum": "30. 11. 2026.",
-      "kratki_opis": "Uspjesi mladih sportašica Gimnastičkog kluba Sokol bili su povod današnjem prijemu u Velikoj vijećnici Grada Slavonskog Broda, gdje je gradonačelnik Mirko Duspara ugostio predstavnike kluba nakon zapaženih rezultata ostvarenih na Prvenstvu Hrvatske u sportskoj gimnastici, održanom u Zadru. U središt",
-      "link": "https://www.slavonski-brod.hr/vijesti/17495-gradonacelnik-primio-gimnasticarke-gk-sokol-i-drzavnu-prvakinju-niku-spajic",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2704_resize.jpeg"
-    },
-    {
-      "naslov": "NK Željezničar proslavio 80. rođendan uz &quot;Ljubičastu noć&quot;",
-      "datum": "30. 11. 2026.",
-      "kratki_opis": "Ljubav prema brodskom nogometnom klubu Željezničar ponovno je došla do izražaja na tradicionalnoj „Ljubičastoj noći“. Ovogodišnja proslava bila je posebno svečana jer je klub obilježio 80 godina postojanja. Okupili su se brojni članovi, bivši i sadašnji igrači, treneri, prijatelji kluba, sponzori i ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17494-ljubicasta-noc-u-znaku-80-rodendana-nk-zeljeznicara",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/nk_naslovna.jpg"
-    },
-    {
-      "naslov": "Prva adventska svijeća upaljena je na Korzu: Advent iz davnina je počeo",
-      "datum": "30. 11. 2026.",
-      "kratki_opis": "Uz blagdanske lampice i glazbu, u subotu, 28. studenoga, na Trgu Ivane Brlić-Mažuranić upaljena je prva adventska svijeća. Tako je službeno počela ovogodišnja manifestacija Advent iz davnina, a s njom i odbrojavanje do Božića. Svijeća je upaljena na velikom adventskom vijencu oko fontane na središnj",
-      "link": "https://www.slavonski-brod.hr/vijesti/17493-prva-adventska-svijeca-upaljena-je-na-korzu-advent-iz-davnina-je-poceo",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2644_resize.jpeg"
-    },
-    {
-      "naslov": "Panoramski kotač ponovno na Korzu – prve vožnje od 28. studenoga",
-      "datum": "27. 11. 2026.",
-      "kratki_opis": "Blagdanski ugođaj u Slavonskom Brodu i ove će godine upotpuniti jedna od omiljenih adventskih atrakcija – panoramski kotač. Smješten na Trgu Ivane Brlić-Mažuranić, svojim će posjetiteljima pružiti poseban pogled na grad obasjan blagdanskim svjetlima te priliku za stvaranje nezaboravnih uspomena s ob",
-      "link": "https://www.slavonski-brod.hr/vijesti/17492-panoramski-kotac-ponovno-na-korzu-prve-voznje-od-28-studenoga",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_3128_resize.jpeg"
-    },
-    {
-      "naslov": "Veleposlanik Kazahstana posjetio Slavonski Brod",
-      "datum": "27. 11. 2026.",
-      "kratki_opis": "U sklopu posjeta istočnoj Hrvatskoj, Slavonski Brod danas je posjetio veleposlanik Republike Kazahstana u Republici Hrvatskoj, Nj. E. Daulet Batrašev. U Velikoj vijećnici Grada Slavonskog Broda veleposlanika su primili zamjenica gradonačelnika Marina Martić Puača i pročelnik Upravnog odjela za društ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17491-veleposlanik-kazahstana-posjetio-slavonski-brod",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/IMG_2640_resize.jpeg"
     }
   ],
   "manifestacije_aktualne": [
