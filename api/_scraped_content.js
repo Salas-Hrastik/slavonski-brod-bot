@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-03 05:41 UTC
+// Zadnje skrapanje: 2026-12-04 06:24 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-03T05:41:15.374Z",
+    "zadnje_azuriranje": "2026-12-04T06:24:26.337Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,27 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Dan otvorenih vrata u Centru Milan Amruš povodom Međunarodnog dana osoba s invaliditetom",
+      "datum": "03. 12. 2026.",
+      "kratki_opis": "Povodom Međunarodnog dana osoba s invaliditetom, koji se obilježava 3. prosinca, u Regionalnom edukacijsko-rehabilitacijskom centru Milan Amruš održan je Dan otvorenih vrata. Ovogodišnje obilježavanje posebno je i zbog 20. obljetnice Konvencije Ujedinjenih naroda o pravima osoba s invaliditetom, uz ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17515-dan-otvorenih-vrata-u-centru-milan-amrus-povodom-medunarodnog-dana-osoba-s-invaliditetom",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/viber_slika_2026-12-03_13-15-19-292.jpg"
+    },
+    {
+      "naslov": "Potpisani ugovori o stipendijama s 29 učenika koji se obrazuju za deficitarna zanimanja",
+      "datum": "03. 12. 2026.",
+      "kratki_opis": "Nakon provedenog natječaja i utvrđene konačne liste prvenstva, danas su u Gradu Slavonskom Brodu svečano potpisani ugovori o stipendijama za učenike koji se obrazuju za deficitarna zanimanja u školskoj godini 2026./2027. Ugovore je s učenicima i njihovim roditeljima potpisao gradonačelnik Mirko Dusp",
+      "link": "https://www.slavonski-brod.hr/vijesti/17513-potpisani-ugovori-o-stipendijama-s-29-ucenika-koji-se-obrazuju-za-deficitarna-zanimanja",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNAUCENICI_resize.jpeg"
+    },
+    {
+      "naslov": "Zajedništvo kao najljepša poruka Međunarodnog dana osoba s invaliditetom",
+      "datum": "03. 12. 2026.",
+      "kratki_opis": "Nakon svečane sjednice Povjerenstva za osobe s invaliditetom, održane jučer u Velikoj vijećnici, obilježavanje Međunarodnog dana osoba s invaliditetom nastavljeno je u poslijepodnevnim satima prigodnim druženjem u Mjesnom domu „Dr. Ante Starčević”. Okupili su se članovi udruga, volonteri, nagrađeni,",
+      "link": "https://www.slavonski-brod.hr/vijesti/17512-zajednistvo-kao-najljepsa-poruka-medunarodnog-dana-osoba-s-invaliditetom",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Naslovnica-Medjunarodni-dan-osoba-s-invaliditetom-2026.jpg"
+    },
     {
       "naslov": "Obavijest o odvozu glomaznog otpada u mjesnim odborima Josip Rimac i Jelas",
       "datum": "02. 12. 2026.",
@@ -66,27 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Dok Hrvatska u odvajanju otpada tapka u mjestu, Slavonski Brod je u samom vrhu. Sa stopom od 62 posto odvojeno prikupljenog otpada u sklopu javne usluge Brod je drugi u državi, a bolji od njega je samo Prelog. Prema analizi portala Gradonačelnik.hr, koja se temelji na službenom Izvješću o komunalnom",
       "link": "https://www.slavonski-brod.hr/vijesti/17499-slavonski-brod-drugi-u-hrvatskoj-po-odvojenom-prikupljanju-otpada",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/ZV_09280cr.jpg"
-    },
-    {
-      "naslov": "Šokački božićni stol: predstavljanje božićnih običaja u Edukacijsko-multimedijalnom centru",
-      "datum": "01. 12. 2026.",
-      "kratki_opis": "Uz brojne adventske sadržaje koji se ovih dana održavaju u Slavonskom Brodu, Edukacijsko-multimedijalni centar – Centar za nematerijalnu kulturnu baštinu priprema program posvećen božićnim običajima našega kraja. Program „Šokački božićni stol” bit će predstavljen ovog utorka, 1. prosinca, u 18 sati.",
-      "link": "https://www.slavonski-brod.hr/vijesti/17498-sokacki-bozicni-stol-predstavljanje-bozicnih-obicaja-u-edukacijsko-multimedijalnom-centru",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/EMC_naslovnica.jpg"
-    },
-    {
-      "naslov": "Prihvatilište za beskućnike i ove godine spremno za osobe u potrebi",
-      "datum": "01. 12. 2026.",
-      "kratki_opis": "Grad Slavonski Brod i ove godine nastavlja brinuti o najranjivijim sugrađanima kroz rad stalnog prihvatilišta za beskućnike. Prihvatilište se nalazi u Ulici hrvatskih boraca u Podvinju i namijenjeno je privremenom boravku osoba kojima je smještaj potreban. Prostor je uređen u suradnji s Gradskim dru",
-      "link": "https://www.slavonski-brod.hr/vijesti/17496-prihvatiliste-za-beskucnike-i-ove-godine-spremno-za-osobe-u-potrebi",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/Prihvatiliste_za_beskucnike_IMG_9436.jpeg"
-    },
-    {
-      "naslov": "Od podstanarstva do vlastitog doma na gradskom zemljištu u Šibenskoj ulici",
-      "datum": "30. 11. 2026.",
-      "kratki_opis": "Rješavanje stambenog pitanja jedan je od najvećih životnih izazova s kojima se susreću mlade obitelji. Visoke cijene nekretnina i građevinskih zemljišta nerijetko otežavaju ostvarenje želje za vlastitim domom, a upravo je s ciljem ublažavanja tih financijskih izazova Grad Slavonski Brod još 2017. go",
-      "link": "https://www.slavonski-brod.hr/vijesti/17471-od-podstanarstva-do-vlastitog-doma-na-gradskom-zemljistu-u-sibenskoj-ulici",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/photo-collagepng.png"
     }
   ],
   "manifestacije_aktualne": [
