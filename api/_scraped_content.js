@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-04 06:24 UTC
+// Zadnje skrapanje: 2026-12-05 14:45 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-04T06:24:26.337Z",
+    "zadnje_azuriranje": "2026-12-05T14:45:06.306Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,41 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Obavijest građanima o njihovim obvezama i radu zimske službe",
+      "datum": "05. 12. 2026.",
+      "kratki_opis": "Grad Slavonski Brod moli građane da u skladu s Odlukom o komunalnom redu vode brigu o uklanjanju leda s nogostupa uz svoje obiteljske kuće, zgrade i poslovne prostore. Tvrtka zadužena za obavljanje poslova održavanja nerazvrstanih cesta kontinuirano provodi aktivnosti posipanja prometnih površina su",
+      "link": "https://www.slavonski-brod.hr/vijesti/17521-obavijest-gradanima-o-njihovim-obvezama-i-radu-zimske-sluzbe",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/Siječanj_2026/snow-3146420_1280_resize.jpg"
+    },
+    {
+      "naslov": "Klizalište u Slavonskom Brodu otvara svoja vrata 6. prosinca – prvoga dana klizanje besplatno!",
+      "datum": "04. 12. 2026.",
+      "kratki_opis": "Zimska čarolija ponovno stiže u Slavonski Brod! Klizalište svoja vrata otvara u nedjelju, 6. prosinca 2026. godine, u 17 sati, a povodom otvorenja svim posjetiteljima omogućeno je besplatno klizanje. Kao i prethodnih godina, klizalište će tijekom zimskih mjeseci biti mjesto druženja, zabave i rekrea",
+      "link": "https://www.slavonski-brod.hr/vijesti/17519-klizaliste-u-slavonskom-brodu-otvara-svoja-vrata-6-prosinca-prvoga-dana-klizanje-besplatno",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Klizaliste_SB.jpeg"
+    },
+    {
+      "naslov": "Sveti Nikola obradovao mališane u dječjim vrtićima i bolnici",
+      "datum": "04. 12. 2026.",
+      "kratki_opis": "Blagdan svetog Nikole jedno je od najradosnijih razdoblja u godini, osobito za najmlađe koji s nestrpljenjem iščekuju darove i blagdanska iznenađenja. Kako bi i ove godine unio radost u dječje dane, Grad Slavonski Brod pobrinuo se da pokloni stignu do najmlađih sugrađana u svim gradskim vrtićima. Da",
+      "link": "https://www.slavonski-brod.hr/vijesti/17516-sveti-nikola-obradovao-djecu-u-vrticima-i-bolnici",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Sv_Niko.jpeg"
+    },
+    {
+      "naslov": "Adventski vikend u Slavonskom Brodu: u nedjelju stiže Sveti Nikola",
+      "datum": "04. 12. 2026.",
+      "kratki_opis": "Adventsko vrijeme u Slavonskom Brodu donosi novi vikend pun glazbe, druženja i blagdanskog ugođaja. U sklopu manifestacije „Advent iz davnina” Trg Ivane Brlić-Mažuranić i Tvrđava Brod i ovih će dana biti mjesta okupljanja za sve generacije. Najljepši trenutak vikenda čeka nas u nedjelju, 6. prosinca",
+      "link": "https://www.slavonski-brod.hr/vijesti/17518-adventski-vikend-u-slavonskom-brodu-u-nedjelju-stize-sveti-nikola",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/sv_nikola_tvrdjava.jpg"
+    },
+    {
+      "naslov": "Božić kakav pamte naše bake: Šokački božićni stol čeka vas do 23. prosinca",
+      "datum": "04. 12. 2026.",
+      "kratki_opis": "Advent je u Centar za nematerijalnu kulturnu baštinu stigao uz miris slame, sarme i paprenjaka. U utorak, 1. prosinca, otvorili smo Šokački božićni stol, program kojim se Centar uključio u Advent iz davnina. Kao i u svim našim programima, baštinu se ovdje ne promatra samo izdaleka: može je se pomiri",
+      "link": "https://www.slavonski-brod.hr/vijesti/17517-bozic-kakav-pamte-nase-bake-sokacki-bozicni-stol-ceka-vas-do-23-prosinca",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNA_resize.jpeg"
+    },
     {
       "naslov": "Dan otvorenih vrata u Centru Milan Amruš povodom Međunarodnog dana osoba s invaliditetom",
       "datum": "03. 12. 2026.",
@@ -52,41 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Molimo sve korisnike povlaštenih parkirnih karti da se jave u Sektor naplate parkiranja, Vukovarska 1, Slavonski Brod radi obnove zahtjeva. Svi korisnici povlaštenih karti, osim osoba s invaliditetom i stanara, popunjavaju obrazac obnove zahtjeva te ispunjen i ovjeren obrazac mogu poslati na adrese ",
       "link": "https://www.slavonski-brod.hr/vijesti/17509-obavijest-za-korisnike-povlastenih-parkirnih-karti-2",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/centar_grada_iz_daljeg_resize.jpg"
-    },
-    {
-      "naslov": "Slavonski Brod obilježio Međunarodni dan osoba s invaliditetom",
-      "datum": "02. 12. 2026.",
-      "kratki_opis": "Slavonski Brod obilježio je Međunarodni dan osoba s invaliditetom svečanom sjednicom u Velikoj vijećnici, na kojoj su, uz dodjelu godišnjih priznanja, predstavljena i rješenja kojima je osiguran pristup svim gradskim ustanovama. Svaka od njih ima odgovarajuće rješenje za svladavanje visinskih razlik",
-      "link": "https://www.slavonski-brod.hr/vijesti/17507-slavonski-brod-obiljezio-medunarodni-dan-osoba-s-invaliditetom",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/image00001_resize.jpeg"
-    },
-    {
-      "naslov": "Udruga BED poziva građane na besplatnu projekciju filma „Breaking Boundaries”",
-      "datum": "02. 12. 2026.",
-      "kratki_opis": "Udruga BED poziva građane na besplatnu projekciju nagrađivanog dokumentarnog filma „Breaking Boundaries: The Science of Our Planet” ( Probijanje granica: Znanost o našem planetu ), čiji je narator Sir David Attenborough. Projekcija će se održati u četvrtak, 3. prosinca 2026. godine u 18:00 sati u mu",
-      "link": "https://www.slavonski-brod.hr/vijesti/17506-udruga-bed-poziva-gradane-na-besplatnu-projekciju-filma-breaking-boundaries",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovnica_film_BED.jpg"
-    },
-    {
-      "naslov": "Podsjetnik: prijave za pomoćnika u nastavi u PŠ Donja Bebrina otvorene su do petka",
-      "datum": "02. 12. 2026.",
-      "kratki_opis": "Javni poziv za prijavu kandidata za posao pomoćnika u nastavi otvoren je još samo do petka, 4. prosinca 2026. godine. Poziv je objavljen u sklopu projekta „Helping – faza VII”, kojim se učenicima s teškoćama u razvoju u brodskim osnovnim školama osiguravaju pomoćnici u nastavi. Svi zainteresirani po",
-      "link": "https://www.slavonski-brod.hr/vijesti/17505-podsjetnik-prijave-za-pomocnika-u-nastavi-u-ps-donja-bebrina-otvorene-su-do-petka",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/creative-girl-using-highlighter_resize.jpg"
-    },
-    {
-      "naslov": "Nova plesna večer za umirovljenike u prosincu",
-      "datum": "01. 12. 2026.",
-      "kratki_opis": "Nakon plesne večeri u studenome, umirovljenike očekuje novo nedjeljno druženje uz glazbu i ples. Sljedeća plesna večer bit će u nedjelju, 6. prosinca, od 19 do 21 sat u Mjesnom domu Andrija Hebrang (Osječka ulica 24). Za glazbu će se i ovaj put pobrinuti tamburaški sastav Evergreen, a ulaz je slobod",
-      "link": "https://www.slavonski-brod.hr/vijesti/17500-nova-plesna-vecer-za-umirovljenike-u-prosincu-2",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/1000005190_plesnjak_hebrang.jpg"
-    },
-    {
-      "naslov": "Slavonski Brod drugi u Hrvatskoj po odvojenom prikupljanju otpada",
-      "datum": "01. 12. 2026.",
-      "kratki_opis": "Dok Hrvatska u odvajanju otpada tapka u mjestu, Slavonski Brod je u samom vrhu. Sa stopom od 62 posto odvojeno prikupljenog otpada u sklopu javne usluge Brod je drugi u državi, a bolji od njega je samo Prelog. Prema analizi portala Gradonačelnik.hr, koja se temelji na službenom Izvješću o komunalnom",
-      "link": "https://www.slavonski-brod.hr/vijesti/17499-slavonski-brod-drugi-u-hrvatskoj-po-odvojenom-prikupljanju-otpada",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/ZV_09280cr.jpg"
     }
   ],
   "manifestacije_aktualne": [
