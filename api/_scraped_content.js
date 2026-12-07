@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-06 14:44 UTC
+// Zadnje skrapanje: 2026-12-07 17:37 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-06T14:44:10.896Z",
+    "zadnje_azuriranje": "2026-12-07T17:37:36.705Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,34 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "PRIUŠTIVO STANOVANJE – Kako se pripremaju novi stambeni projekti",
+      "datum": "07. 12. 2026.",
+      "kratki_opis": "Tko gradi nove stanove i što osiguravaju Grad, a što država? Kada je riječ o novim stanovima koji bi se davali u najam ili prodavali po priuštivim uvjetima, važno je pojasniti tko sudjeluje u pripremi projekata, što osigurava Grad, a što država. Novi Zakon o priuštivom stanovanju predviđa zajedničku",
+      "link": "https://www.slavonski-brod.hr/vijesti/17526-priustivo-stanovanje-kako-se-pripremaju-novi-stambeni-projekti",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/couple-looking-through-window-planning-future-new-home_resize.jpg"
+    },
+    {
+      "naslov": "Gradonačelnik Duspara primio uspješne atletičare Atletskog kluba „Marsonia”",
+      "datum": "07. 12. 2026.",
+      "kratki_opis": "Nakon uspješne jesenske sezone, u kojoj su osvojene medalje na prvenstvima Hrvatske i ostvareni nastupi na Prvenstvu Balkana u krosu, gradonačelnik Mirko Duspara danas je u Velikoj vijećnici Gradske uprave primio atletičare, trenera i predstavnike Atletskog kluba „Marsonia” Slavonski Brod. Prijemu j",
+      "link": "https://www.slavonski-brod.hr/vijesti/17525-gradonacelnik-duspara-primio-uspjesne-atleticare-atletskog-kluba-marsonia",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2792_resize.jpeg"
+    },
+    {
+      "naslov": "Sveti Nikola razveselio mališane u Tvrđavi i umirovljenike na plesnoj večeri",
+      "datum": "07. 12. 2026.",
+      "kratki_opis": "Sveti Nikola, omiljeni dječji zaštitnik, i ovoga je prosinca okupio brojne mališane koji su zajedno sa svojim roditeljima nestrpljivo iščekivali njegov dolazak. U toploj i svečanoj atmosferi Tvrđave Brod sveti Nikola podijelio je poklončiće najmlađima i usrećio svako dijete koje mu je s ponosom priš",
+      "link": "https://www.slavonski-brod.hr/vijesti/17524-sveti-nikola-razveselio-malisane-u-tvrdav-i-umirovljenike-na-plesnoj-veceri",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NIKOLANASLOVNA.png"
+    },
+    {
+      "naslov": "Gradonačelnik podržao humanitarnu Večer Brođana za novi ultrazvuk Zlatnog Cekina",
+      "datum": "07. 12. 2026.",
+      "kratki_opis": "Udruga Marsonia Zagreb prvi put je svoju tradicionalnu humanitarnu večer organizirala u Slavonskom Brodu. Na večeri je prikupljena otprilike polovica sredstava za novi ultrazvuk vrijedan 25 tisuća eura. Gradonačelnik Slavonskog Broda Mirko Duspara bio je ovog vikenda među uzvanicima četvrte Večeri B",
+      "link": "https://www.slavonski-brod.hr/vijesti/17523-gradonacelnik-podrzao-humanitarnu-vecer-brodana-za-novi-ultrazvuk-zlatnog-cekina",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovna.jpg"
+    },
     {
       "naslov": "Obavijest građanima o njihovim obvezama i radu zimske službe",
       "datum": "05. 12. 2026.",
@@ -59,34 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Povodom Međunarodnog dana osoba s invaliditetom, koji se obilježava 3. prosinca, u Regionalnom edukacijsko-rehabilitacijskom centru Milan Amruš održan je Dan otvorenih vrata. Ovogodišnje obilježavanje posebno je i zbog 20. obljetnice Konvencije Ujedinjenih naroda o pravima osoba s invaliditetom, uz ",
       "link": "https://www.slavonski-brod.hr/vijesti/17515-dan-otvorenih-vrata-u-centru-milan-amrus-povodom-medunarodnog-dana-osoba-s-invaliditetom",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/viber_slika_2026-12-03_13-15-19-292.jpg"
-    },
-    {
-      "naslov": "Potpisani ugovori o stipendijama s 29 učenika koji se obrazuju za deficitarna zanimanja",
-      "datum": "03. 12. 2026.",
-      "kratki_opis": "Nakon provedenog natječaja i utvrđene konačne liste prvenstva, danas su u Gradu Slavonskom Brodu svečano potpisani ugovori o stipendijama za učenike koji se obrazuju za deficitarna zanimanja u školskoj godini 2026./2027. Ugovore je s učenicima i njihovim roditeljima potpisao gradonačelnik Mirko Dusp",
-      "link": "https://www.slavonski-brod.hr/vijesti/17513-potpisani-ugovori-o-stipendijama-s-29-ucenika-koji-se-obrazuju-za-deficitarna-zanimanja",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNAUCENICI_resize.jpeg"
-    },
-    {
-      "naslov": "Zajedništvo kao najljepša poruka Međunarodnog dana osoba s invaliditetom",
-      "datum": "03. 12. 2026.",
-      "kratki_opis": "Nakon svečane sjednice Povjerenstva za osobe s invaliditetom, održane jučer u Velikoj vijećnici, obilježavanje Međunarodnog dana osoba s invaliditetom nastavljeno je u poslijepodnevnim satima prigodnim druženjem u Mjesnom domu „Dr. Ante Starčević”. Okupili su se članovi udruga, volonteri, nagrađeni,",
-      "link": "https://www.slavonski-brod.hr/vijesti/17512-zajednistvo-kao-najljepsa-poruka-medunarodnog-dana-osoba-s-invaliditetom",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Naslovnica-Medjunarodni-dan-osoba-s-invaliditetom-2026.jpg"
-    },
-    {
-      "naslov": "Obavijest o odvozu glomaznog otpada u mjesnim odborima Josip Rimac i Jelas",
-      "datum": "02. 12. 2026.",
-      "kratki_opis": "TD Komunalac d.o.o. Slavonski Brod obavještava korisnike svojih usluga o organiziranom prikupljanju glomaznog otpada. U subotu, 5. prosinca 2026. godine , glomazni otpad prikupljat će se na području mjesnih odbora J. Rimac i Jelas . Prikupljanje će se nastaviti i u ostalim mjesnim odborima, a o rasp",
-      "link": "https://www.slavonski-brod.hr/vijesti/17510-obavijest-o-odvozu-glomaznog-otpada-u-mjesnim-odborima-josip-rimac-i-jelas",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Glomazni_otpad.jpg"
-    },
-    {
-      "naslov": "Obavijest za korisnike povlaštenih parkirnih karti",
-      "datum": "02. 12. 2026.",
-      "kratki_opis": "Molimo sve korisnike povlaštenih parkirnih karti da se jave u Sektor naplate parkiranja, Vukovarska 1, Slavonski Brod radi obnove zahtjeva. Svi korisnici povlaštenih karti, osim osoba s invaliditetom i stanara, popunjavaju obrazac obnove zahtjeva te ispunjen i ovjeren obrazac mogu poslati na adrese ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17509-obavijest-za-korisnike-povlastenih-parkirnih-karti-2",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/centar_grada_iz_daljeg_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
