@@ -6,8 +6,9 @@ import { hoteliWeb } from "./_hoteli.js";
 import {
   findNamedObject, findNamedRestaurant, serviceIntent, isFollowUp, karticaObjekta,
   isOffTopic, offTopicReply, buildSezonaSection, uSezoni, svojstvoUpit, buildSvojstvoSection,
-  buildParkingSection, isBezPodatka, zabiljeziBezOdgovora,
+  buildParkingSection, isBezPodatka,
 } from "./_usmjerivac.js";
+import { pratiPitanje } from "./_analitika.js";
 
 const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY?.trim()
@@ -780,7 +781,11 @@ export default async function handler(req, res) {
       return res.status(200).json({ reply: '', category: null, suggestions: [], items: [], images: [] });
     }
 
+    // Analitika: svako pitanje se nakon odgovora sprema u bazu (api/_analitika.js); meta puni handler
+    const meta = pratiPitanje(req, res);
+
     const { context, category, matched = true, named, blizu, intent } = getRelevantContext(message, db, lastCategory);
+    meta.objekt = named?.nazivi?.join(', ') || blizu || null;
     const msgLower = message.toLowerCase();
     // Jezik odgovora: ako je poruka JASNO na stranom jeziku (EN/DE), poštuj detekciju
     // (prebacivanje jezikom unosa). Inače koristi jezik sučelja koji je klijent poslao
@@ -793,6 +798,7 @@ export default async function handler(req, res) {
 
     // Pitanja izvan teme (sport u svijetu, politika, programiranje…) — dosljedno odbijanje bez modela
     if (isOffTopic(msgLower)) {
+      meta.ruta = 'izvan_teme';
       return res.status(200).json({ reply: offTopicReply(lang), category: null, suggestions: lang === 'hr' ? getSuggestions(null) : [], items: [], images: [], lang });
     }
 
@@ -817,6 +823,7 @@ export default async function handler(req, res) {
       } else {
         reply = `Trenutačno nemam dohvaćene vremenske podatke. Za prognozu:\n🌤️ [meteo.hr](https://meteo.hr) — Državni hidrometeorološki zavod\n🌡️ [Weather.com Slavonski Brod](https://weather.com/hr-HR/weather/today/l/Slavonski+Brod)`;
       }
+      meta.ruta = 'vrijeme';
       return res.status(200).json({ reply, category: lastCategory || null, suggestions: getSuggestions(lastCategory), images: [] });
     }
 
@@ -870,6 +877,7 @@ export default async function handler(req, res) {
     const isBarFilterQuery = /uz savu|savu|korz|\bkej|blizu|u blizini|centr|tvrđav|tvrdav|do kasno|kasno|radi |rade |otvoren|nedjelj|subot|petk|teras|djec|podvinj|varoš|vinogor|utakmic|prijenos|kuglan|pikado|rock|kviz|mirn|tih/.test(msgLower);
     if (isBarQuery && !isBarFilterQuery && !isConversationalMode && !isPriceQuery && lang === 'hr') {
       const sviBarovi = getCategoryItems('barovi');
+      meta.ruta = 'popis';
       const items = sviBarovi.slice(0, 15);
       if (items.length) {
         return res.status(200).json({
@@ -1130,6 +1138,7 @@ export default async function handler(req, res) {
       const pool = suggPool[resolvedCat] || getSuggestions(resolvedCat);
       // Odaberi 3 sugestije na temelju duljine poruke kao pseudo-randomizator
       const offset = message.length % Math.max(1, pool.length - 2);
+      meta.ruta = 'popis';
       const suggestions = pool.slice(offset, offset + 3).concat(pool.slice(0, Math.max(0, 3 - (pool.length - offset)))).slice(0, 3);
 
       return res.status(200).json({
@@ -1365,7 +1374,9 @@ ${scrapedSection}`;
     // Odgovor odrezan na granici duljine završava na zadnjoj cijeloj rečenici, ne usred riječi.
     if (completion.stop_reason === 'max_tokens') raw = cutToLastSentence(raw);
 
-    if (isBezPodatka(raw)) await zabiljeziBezOdgovora({ pitanje: message, kategorija: resolvedCat, jezik: lang });
+    meta.ruta = 'model';
+    meta.bez_podatka = isBezPodatka(raw);
+    if (meta.bez_podatka) console.log('[bez-podatka]', JSON.stringify({ kategorija: resolvedCat, jezik: lang }));
 
     const payload = {
       reply: raw,

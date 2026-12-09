@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Analitika pitanja — administracija</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#faf6ef; --card:#fff; --ink:#2c2722; --ink-soft:#6f655b; --line:#ece2d2;
+  --teal:#15655c; --teal-deep:#0e4a43; --teal-soft:#e4efea; --terra:#d9743f; --amber:#e8a82c; --red:#b3412e;
+  --radius:16px; --shadow:0 2px 10px rgba(20,45,40,.07);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){ --bg:#17140f; --card:#211c16; --ink:#efe7db; --ink-soft:#b3a796; --line:#3a3127; --teal:#4fb3a3; --teal-deep:#7fcfc2; --teal-soft:#1f3631; --shadow:none; }
+}
+*{ box-sizing:border-box; }
+body{ margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif; font-size:15px; line-height:1.5; }
+header{ background:linear-gradient(135deg,#177064,#0e4a43); color:#fff; padding:16px 20px; display:flex; align-items:center; gap:14px; flex-wrap:wrap; }
+header h1{ font-family:'Fraunces',Georgia,serif; font-weight:600; font-size:21px; margin:0; flex:1; min-width:200px; }
+header small{ opacity:.8; display:block; font-family:inherit; font-size:13px; font-weight:500; }
+main{ max-width:1180px; margin:0 auto; padding:18px 16px 60px; }
+.card{ background:var(--card); border:1px solid var(--line); border-radius:var(--radius); padding:16px 18px; box-shadow:var(--shadow); }
+h2{ font-size:15px; margin:0 0 10px; color:var(--teal-deep); letter-spacing:.01em; }
+button,.btn{ font:inherit; font-weight:600; border:1px solid var(--line); background:var(--card); color:var(--ink); border-radius:10px; padding:8px 13px; cursor:pointer; }
+button.primary{ background:var(--teal); color:#fff; border-color:var(--teal); }
+button.terra{ background:linear-gradient(135deg,var(--terra),var(--amber)); color:#fff; border:0; }
+button:disabled{ opacity:.55; cursor:wait; }
+input,select{ font:inherit; border:1px solid var(--line); border-radius:10px; padding:8px 10px; background:var(--card); color:var(--ink); min-width:0; }
+.row{ display:flex; gap:10px; flex-wrap:wrap; align-items:center; }
+.toolbar{ margin-bottom:16px; }
+.presets button.on{ background:var(--teal-soft); border-color:var(--teal); color:var(--teal-deep); }
+.kpis{ display:grid; grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); gap:12px; margin-bottom:16px; }
+.kpi .v{ font-size:28px; font-weight:700; font-variant-numeric:tabular-nums; }
+.kpi .l{ color:var(--ink-soft); font-size:13px; }
+.kpi .d{ font-size:12.5px; font-weight:600; }
+.up{ color:var(--teal); } .down{ color:var(--red); }
+.grid{ display:grid; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); gap:14px; margin-bottom:14px; }
+.bars{ display:flex; flex-direction:column; gap:6px; }
+.bar{ display:grid; grid-template-columns:minmax(90px,38%) 1fr 44px; align-items:center; gap:8px; font-size:13.5px; }
+.bar .n{ text-align:right; font-variant-numeric:tabular-nums; color:var(--ink-soft); }
+.bar .t{ overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.bar .track{ background:var(--teal-soft); border-radius:6px; height:12px; overflow:hidden; }
+.bar .fill{ background:var(--teal); height:100%; border-radius:6px; }
+.cols{ display:flex; align-items:flex-end; gap:3px; height:150px; padding-top:8px; }
+.cols .c{ flex:1; background:var(--teal); border-radius:4px 4px 0 0; min-height:2px; position:relative; }
+.cols .c:hover{ background:var(--terra); }
+.axis{ display:flex; justify-content:space-between; color:var(--ink-soft); font-size:12px; margin-top:4px; }
+table{ width:100%; border-collapse:collapse; font-size:13.5px; }
+th,td{ text-align:left; padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+th{ color:var(--ink-soft); font-weight:600; font-size:12.5px; }
+td.num{ text-align:right; font-variant-numeric:tabular-nums; }
+.tag{ display:inline-block; font-size:11.5px; font-weight:600; padding:1px 7px; border-radius:999px; background:var(--teal-soft); color:var(--teal-deep); }
+.tag.warn{ background:#f8e3dc; color:var(--red); }
+.muted{ color:var(--ink-soft); }
+.scroll{ overflow-x:auto; }
+#login{ max-width:380px; margin:12vh auto; }
+#login input{ width:100%; margin:10px 0; }
+.err{ color:var(--red); font-weight:600; }
+#ai-out{ margin-top:12px; }
+#ai-out h1,#ai-out h2,#ai-out h3{ font-size:16px; color:var(--teal-deep); margin:16px 0 6px; }
+#ai-out p{ margin:6px 0; } #ai-out li{ margin:3px 0; }
+.hidden{ display:none !important; }
+.pager{ margin-top:10px; }
+@media (max-width:600px){ .bar{ grid-template-columns:minmax(80px,42%) 1fr 36px; } header h1{ font-size:18px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Analitika pitanja <small>AI turistički informator · Slavonski Brod-Posavina</small></h1>
+  <button id="odjava" class="hidden">Odjava</button>
+</header>
+<main>
+  <div id="login" class="card">
+    <h2>Prijava administratora</h2>
+    <form id="login-form">
+      <input id="lozinka" type="password" placeholder="Lozinka" autocomplete="current-password" required>
+      <button class="primary" type="submit" style="width:100%">Prijava</button>
+    </form>
+    <p id="login-err" class="err"></p>
+  </div>
+
+  <div id="app" class="hidden">
+    <div class="card toolbar">
+      <div class="row">
+        <div class="row presets">
+          <button data-d="7">7 dana</button><button data-d="30" class="on">30 dana</button><button data-d="90">90 dana</button><button data-d="365">Godina</button>
+        </div>
+        <label class="muted">od <input type="date" id="od"></label>
+        <label class="muted">do <input type="date" id="do"></label>
+        <button class="primary" id="osvjezi">Prikaži</button>
+        <span id="status" class="muted"></span>
+      </div>
+    </div>
+
+    <div class="kpis" id="kpis"></div>
+
+    <div class="card" style="margin-bottom:14px">
+      <h2>Pitanja po danu</h2>
+      <div class="cols" id="poDanu"></div>
+      <div class="axis"><span id="ax-od"></span><span id="ax-do"></span></div>
+    </div>
+
+    <div class="grid">
+      <div class="card"><h2>Način unosa</h2><div class="bars" id="nacin"></div></div>
+      <div class="card"><h2>Jezik</h2><div class="bars" id="jezik"></div></div>
+      <div class="card"><h2>Zemlja posjetitelja</h2><div class="bars" id="zemlja"></div></div>
+      <div class="card"><h2>Uređaj</h2><div class="bars" id="uredaj"></div></div>
+      <div class="card"><h2>Kategorija pitanja</h2><div class="bars" id="kategorija"></div></div>
+      <div class="card"><h2>Kako je odgovoreno</h2><div class="bars" id="ruta"></div></div>
+      <div class="card"><h2>Najtraženiji objekti (u pitanju)</h2><div class="bars" id="objekti"></div></div>
+      <div class="card"><h2>Najčešće prikazane kartice</h2><div class="bars" id="kartice"></div></div>
+      <div class="card"><h2>Klikovi na kartice</h2><div class="scroll"><table id="klikovi"></table></div></div>
+      <div class="card"><h2>Sat u danu</h2><div class="cols" id="sati" style="height:110px"></div><div class="axis"><span>0 h</span><span>12 h</span><span>23 h</span></div></div>
+      <div class="card"><h2>Dan u tjednu</h2><div class="bars" id="dani"></div></div>
+      <div class="card"><h2>Najčešća pitanja</h2><div class="scroll"><table id="najcesca"></table></div></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="row" style="justify-content:space-between"><h2>Pitanja na koja bot nije imao podatak</h2><span class="muted" id="bez-n"></span></div>
+      <div class="scroll"><table id="bez"></table></div>
+    </div>
+
+    <div class="card" style="margin-bottom:14px">
+      <div class="row" style="justify-content:space-between">
+        <h2>AI analiza razdoblja</h2>
+        <button class="terra" id="ai-btn">Pokreni AI analizu</button>
+      </div>
+      <p class="muted" style="margin:4px 0 0">Model izdvaja teme, potrebe gostiju, praznine u bazi i preporuke za marketing. Jedna analiza troši nekoliko centi Anthropic kredita i traje do jedne minute.</p>
+      <div id="ai-out"></div>
+    </div>
+
+    <div class="card">
+      <h2>Sva pitanja</h2>
+      <div class="row" style="margin-bottom:10px">
+        <input id="q" placeholder="Traži u pitanjima…" style="flex:1;min-width:180px">
+        <select id="f-nacin"><option value="">svi načini</option><option value="glas">glas</option><option value="tekst">tekst</option><option value="kategorija">kategorija</option><option value="prijedlog">prijedlog</option><option value="nepoznato">nepoznato</option></select>
+        <select id="f-jezik"><option value="">svi jezici</option><option value="hr">hr</option><option value="en">en</option><option value="de">de</option></select>
+        <select id="f-kategorija"><option value="">sve kategorije</option></select>
+        <label class="muted"><input type="checkbox" id="f-bez"> samo bez podatka</label>
+        <button id="trazi" class="primary">Traži</button>
+        <button id="csv">Preuzmi CSV</button>
+      </div>
+      <div class="scroll"><table id="pitanja"></table></div>
+      <div class="row pager"><button id="prev">‹ Prethodna</button><span id="str" class="muted"></span><button id="next">Sljedeća ›</button></div>
+    </div>
+  </div>
+</main>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const fmt = n => Number(n || 0).toLocaleString('hr-HR');
+const NAZIVI = {
+  nacin: { glas: '🎤 glas', tekst: '⌨️ tipkano', kategorija: '🗂 klik na kategoriju', prijedlog: '💬 predloženo pitanje', nepoznato: '— nepoznato (prije bilježenja)' },
+  ruta: { model: 'odgovor modela', popis: 'popis kategorije', predlozak: 'gotov odgovor', izvan_teme: 'izvan teme (odbijeno)', vrijeme: 'vremenska prognoza' },
+  uredaj: { mobitel: '📱 mobitel', racunalo: '💻 računalo', tablet: 'tablet' },
+  jezik: { hr: 'hrvatski', en: 'engleski', de: 'njemački' },
+};
+const DANI = ['', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota', 'nedjelja'];
+let lozinka = '';
+try { lozinka = sessionStorage.getItem('sbAdmin') || ''; } catch (e) {}
+let stranica = 1;
+
+async function api(params, opts = {}) {
+  const u = '/api/admin?' + new URLSearchParams(params);
+  const r = await fetch(u, { ...opts, headers: { 'x-admin-lozinka': lozinka, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
+  if (r.status === 401) { odjava(); throw new Error('Pogrešna lozinka.'); }
+  if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.greska || ('HTTP ' + r.status)); }
+  return r;
+}
+function razdoblje() { return { od: $('od').value, do: $('do').value }; }
+function postaviDane(d) {
+  const doD = new Date(), odD = new Date(Date.now() - (d - 1) * 864e5);
+  const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
+  $('od').value = iso(odD); $('do').value = iso(doD);
+}
+
+function bars(el, rows, mapa) {
+  const max = Math.max(1, ...rows.map(r => r.n));
+  const sum = rows.reduce((a, r) => a + r.n, 0) || 1;
+  $(el).innerHTML = rows.length ? rows.map(r => {
+    const t = (mapa && mapa[r.k]) || r.k;
+    return `<div class="bar" title="${esc(t)}: ${r.n} (${Math.round(r.n / sum * 100)} %)"><span class="t">${esc(t)}</span><span class="track"><span class="fill" style="width:${r.n / max * 100}%;display:block"></span></span><span class="n">${fmt(r.n)}</span></div>`;
+  }).join('') : '<span class="muted">Nema podataka.</span>';
+}
+function cols(el, rows, title) {
+  const max = Math.max(1, ...rows.map(r => r.n));
+  $(el).innerHTML = rows.map(r => `<div class="c" style="height:${r.n / max * 100}%" title="${esc(title(r))}"></div>`).join('') || '<span class="muted">Nema podataka.</span>';
+}
+function kpi(v, l, d) { return `<div class="card kpi"><div class="v">${v}</div><div class="l">${l}</div>${d || ''}</div>`; }
+
+async function ucitaj() {
+  $('status').textContent = 'Učitavam…';
+  try {
+    const p = await (await api({ akcija: 'pregled', ...razdoblje() })).json();
+    const u = p.ukupno;
+    const promjena = p.prethodno ? Math.round((u.pitanja - p.prethodno) / p.prethodno * 100) : null;
+    const glas = (p.nacin.find(x => x.k === 'glas') || {}).n || 0;
+    $('kpis').innerHTML =
+      kpi(fmt(u.pitanja), 'pitanja', promjena == null ? '<div class="d muted">nema podataka za prethodno razdoblje</div>' : `<div class="d ${promjena >= 0 ? 'up' : 'down'}">${promjena >= 0 ? '▲' : '▼'} ${Math.abs(promjena)} % u odnosu na prethodnih ${p.dana} dana</div>`) +
+      kpi(fmt(u.razgovori), 'razgovora', `<div class="d muted">${u.razgovori ? (u.pitanja / u.razgovori).toFixed(1).replace('.', ',') : '—'} pitanja po razgovoru</div>`) +
+      kpi(u.pitanja ? Math.round(glas / u.pitanja * 100) + ' %' : '—', 'pitanja izgovoreno glasom') +
+      kpi(fmt(u.bez_podatka), 'bez podatka u bazi', `<div class="d ${u.bez_podatka ? 'down' : 'muted'}">${u.pitanja ? Math.round(u.bez_podatka / u.pitanja * 100) : 0} % pitanja</div>`) +
+      kpi(u.prosjek_ms ? (u.prosjek_ms / 1000).toFixed(1).replace('.', ',') + ' s' : '—', 'prosječno vrijeme odgovora');
+    cols('poDanu', p.poDanu, r => `${r.k}: ${r.n}`);
+    $('ax-od').textContent = p.od; $('ax-do').textContent = p.do;
+    bars('nacin', p.nacin, NAZIVI.nacin); bars('jezik', p.jezik, NAZIVI.jezik); bars('zemlja', p.zemlja); bars('uredaj', p.uredaj, NAZIVI.uredaj);
+    bars('kategorija', p.kategorija); bars('ruta', p.ruta, NAZIVI.ruta); bars('objekti', p.objekti); bars('kartice', p.kartice);
+    const sati = Array.from({ length: 24 }, (_, h) => ({ k: h, n: (p.sati.find(x => x.k === h) || {}).n || 0 }));
+    cols('sati', sati, r => `${r.k} h: ${r.n}`);
+    bars('dani', Array.from({ length: 7 }, (_, i) => ({ k: DANI[i + 1], n: (p.dani.find(x => x.k === i + 1) || {}).n || 0 })));
+    $('klikovi').innerHTML = p.klikovi.length ? '<tr><th>Objekt</th><th>Ukupno</th><th>Karta</th><th>Web</th><th>Telefon</th></tr>' + p.klikovi.map(r => `<tr><td>${esc(r.k)}</td><td class="num">${r.n}</td><td class="num">${r.karta}</td><td class="num">${r.web}</td><td class="num">${r.telefon}</td></tr>`).join('') : '<tr><td class="muted">Još nema klikova u ovom razdoblju.</td></tr>';
+    $('najcesca').innerHTML = p.najcesca.map(r => `<tr><td>${esc(r.k)}</td><td class="num">${r.n}</td></tr>`).join('') || '<tr><td class="muted">Nema podataka.</td></tr>';
+    $('bez-n').textContent = u.bez_podatka ? `zadnjih ${p.bez.length} od ${u.bez_podatka}` : '';
+    $('bez').innerHTML = p.bez.length ? '<tr><th>Vrijeme</th><th>Pitanje</th><th>Kategorija</th><th>Jezik</th></tr>' + p.bez.map(r => `<tr><td class="muted">${esc(r.vrijeme)}</td><td>${esc(r.pitanje)}</td><td>${esc(r.kategorija || '—')}</td><td>${esc(r.jezik)}</td></tr>`).join('') : '<tr><td class="muted">Nema takvih pitanja.</td></tr>';
+    const sel = $('f-kategorija'), cur = sel.value;
+    sel.innerHTML = '<option value="">sve kategorije</option>' + p.kategorija.filter(x => x.k !== '—').map(x => `<option>${esc(x.k)}</option>`).join('');
+    sel.value = cur;
+    $('status').textContent = `Ažurirano ${new Date().toLocaleTimeString('hr-HR')}`;
+    stranica = 1; await ucitajPitanja();
+  } catch (e) { $('status').textContent = e.message; }
+}
+
+function filtri() {
+  return { ...razdoblje(), q: $('q').value.trim(), nacin: $('f-nacin').value, jezik: $('f-jezik').value, kategorija: $('f-kategorija').value, bez: $('f-bez').checked ? '1' : '' };
+}
+async function ucitajPitanja() {
+  const f = Object.fromEntries(Object.entries(filtri()).filter(([, v]) => v));
+  const d = await (await api({ akcija: 'pitanja', stranica, ...f })).json();
+  $('pitanja').innerHTML = d.pitanja.length ? '<tr><th>Vrijeme</th><th>Pitanje</th><th>Način</th><th>Jezik</th><th>Zemlja</th><th>Kategorija</th><th>Kartice</th></tr>' + d.pitanja.map(r =>
+    `<tr title="${esc((r.odgovor || '').slice(0, 300))}"><td class="muted" style="white-space:nowrap">${esc(r.vrijeme)}</td><td>${esc(r.pitanje)} ${r.bez_podatka ? '<span class="tag warn">bez podatka</span>' : ''}</td><td>${esc((NAZIVI.nacin[r.nacin] || r.nacin || '').replace(/^\S+ /, ''))}</td><td>${esc(r.jezik || '')}</td><td>${esc(r.zemlja || '—')}</td><td>${esc(r.kategorija || '—')}</td><td class="muted">${esc((r.kartice || []).slice(0, 3).join(', '))}</td></tr>`).join('') : '<tr><td class="muted">Nema pitanja za odabrane filtre.</td></tr>';
+  $('str').textContent = `stranica ${d.stranica} / ${d.stranica_ukupno} · ${fmt(d.ukupno)} pitanja`;
+  $('prev').disabled = d.stranica <= 1; $('next').disabled = d.stranica >= d.stranica_ukupno;
+}
+
+// Jednostavan Markdown → HTML za AI izvještaj (naslovi, podebljano, popisi, odlomci)
+function md(t) {
+  const linije = esc(t).split('\n'); let html = '', lista = null;
+  const inl = s => s.replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>').replace(/\*(.+?)\*/g, '<em>$1</em>');
+  const zatvori = () => { if (lista) { html += `</${lista}>`; lista = null; } };
+  for (const l of linije) {
+    let m;
+    if ((m = l.match(/^#{1,4}\s+(.*)/))) { zatvori(); html += `<h3>${inl(m[1])}</h3>`; }
+    else if ((m = l.match(/^\s*[-*•]\s+(.*)/))) { if (lista !== 'ul') { zatvori(); html += '<ul>'; lista = 'ul'; } html += `<li>${inl(m[1])}</li>`; }
+    else if ((m = l.match(/^\s*\d+[.)]\s+(.*)/))) { if (lista !== 'ol') { zatvori(); html += '<ol>'; lista = 'ol'; } html += `<li>${inl(m[1])}</li>`; }
+    else if (l.trim()) { zatvori(); html += `<p>${inl(l)}</p>`; }
+    else zatvori();
+  }
+  zatvori(); return html;
+}
+
+async function aiAnaliza() {
+  const b = $('ai-btn'); b.disabled = true; b.textContent = 'Analiziram…';
+  $('ai-out').innerHTML = '<p class="muted">Model čita pitanja iz odabranog razdoblja…</p>';
+  try {
+    const d = await (await api({ akcija: 'ai' }, { method: 'POST', body: JSON.stringify(razdoblje()) })).json();
+    $('ai-out').innerHTML = `<p class="muted">Razdoblje ${esc(d.razdoblje || '')}</p>` + md(d.tekst || '');
+  } catch (e) { $('ai-out').innerHTML = `<p class="err">${esc(e.message)}</p>`; }
+  b.disabled = false; b.textContent = 'Pokreni AI analizu';
+}
+
+async function preuzmiCSV() {
+  try {
+    const f = Object.fromEntries(Object.entries(filtri()).filter(([, v]) => v));
+    const blob = await (await api({ akcija: 'csv', ...f })).blob();
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
+    a.download = `pitanja-${$('od').value}_${$('do').value}.csv`; a.click(); URL.revokeObjectURL(a.href);
+  } catch (e) { $('status').textContent = e.message; }
+}
+
+function prikaziApp() { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('odjava').classList.remove('hidden'); ucitaj(); }
+function odjava() { lozinka = ''; try { sessionStorage.removeItem('sbAdmin'); } catch (e) {} $('app').classList.add('hidden'); $('odjava').classList.add('hidden'); $('login').classList.remove('hidden'); }
+
+$('login-form').onsubmit = async e => {
+  e.preventDefault(); lozinka = $('lozinka').value; $('login-err').textContent = '';
+  try { await api({ akcija: 'pregled', ...razdoblje() }); try { sessionStorage.setItem('sbAdmin', lozinka); } catch (e) {} prikaziApp(); }
+  catch (err) { $('login-err').textContent = err.message; lozinka = ''; }
+};
+$('odjava').onclick = odjava;
+document.querySelectorAll('.presets button').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.presets button').forEach(x => x.classList.toggle('on', x === b));
+  postaviDane(+b.dataset.d); ucitaj();
+});
+$('osvjezi').onclick = () => { document.querySelectorAll('.presets button').forEach(x => x.classList.remove('on')); ucitaj(); };
+$('trazi').onclick = () => { stranica = 1; ucitajPitanja().catch(e => $('status').textContent = e.message); };
+$('q').onkeydown = e => { if (e.key === 'Enter') $('trazi').click(); };
+$('prev').onclick = () => { stranica--; ucitajPitanja(); };
+$('next').onclick = () => { stranica++; ucitajPitanja(); };
+$('csv').onclick = preuzmiCSV;
+$('ai-btn').onclick = aiAnaliza;
+postaviDane(30);
+if (lozinka) prikaziApp();
+</script>
+</body>
+</html>
