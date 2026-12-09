@@ -12,7 +12,9 @@
     },
     "dependencies": {
         "@anthropic-ai/sdk": "^0.109.1",
+        "@neondatabase/serverless": "1.2.1",
         "@vercel/blob": "2.9.0",
+        "@vercel/functions": "3.11.3",
         "node-html-parser": "^6.1.13"
     }
 }

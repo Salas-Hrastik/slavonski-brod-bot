@@ -907,6 +907,24 @@ let firstMessage = true;
 let currentWeather = null; // globalni weather kontekst za AI
 let pendingTab = null;     // tab kliknut ovaj krug — ostaje označen bez obzira na detektiranu kategoriju
 let currentLang = 'hr';    // jezik sučelja (HR/EN/DE)
+// Analitika (nevidljivo gostu): način unosa sljedećeg pitanja i slučajna oznaka razgovora za ovu karticu preglednika
+let sbIzvor = null;
+const SB_RAZGOVOR = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
+
+// Klik na Kartu, Web, Telefon ili recenziju na kartici → anonimni zapis interesa (/api/klik); ne mijenja ponašanje poveznice
+document.addEventListener('click', function(e){
+  const a = e.target.closest && e.target.closest('.item-card a');
+  if(!a) return;
+  const card = a.closest('.item-card');
+  const naziv = (card.querySelector('.item-card-info strong') || {}).textContent || '';
+  const href = a.getAttribute('href') || '';
+  const vrsta = href.startsWith('tel:') ? 'telefon' : /google\.[a-z.]+\/maps/.test(href) ? 'karta' : a.closest('.item-card-review') ? 'recenzija' : 'web';
+  try {
+    const data = JSON.stringify({ naziv: naziv, vrsta: vrsta, kategorija: currentCategory, razgovor: SB_RAZGOVOR });
+    if (navigator.sendBeacon) navigator.sendBeacon('/api/klik', new Blob([data], { type: 'application/json' }));
+    else fetch('/api/klik', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: data, keepalive: true });
+  } catch(err){}
+}, true);
 
 // ===== VIŠEJEZIČNOST (i18n) =====
 const I18N = {
@@ -1000,6 +1018,7 @@ function clientDetectLang(msg){
 
 function chipAsk(name){
   const q = CHIP_Q[name] ? (CHIP_Q[name][currentLang] || CHIP_Q[name].hr) : name;
+  sbIzvor = 'prijedlog';
   quickAsk(q);
 }
 
@@ -1136,7 +1155,7 @@ function addMessage(text, type, suggestions, images, items){
     suggestions.forEach(s => {
       const btn = document.createElement("button");
       btn.textContent = s;
-      btn.onclick = () => quickAsk(s.replace(/^[^\w\s\u00C0-\u024F]+\s*/,''));
+      btn.onclick = () => { sbIzvor = 'prijedlog'; quickAsk(s.replace(/^[^\w\s\u00C0-\u024F]+\s*/,'')); };
       sug.appendChild(btn);
     });
     chatMessages.appendChild(sug);
@@ -1201,6 +1220,9 @@ async function sendMessage(){
   const input = document.getElementById("user-input");
   const message = input.value.trim();
   if(!message) return;
+  // Analitika (nevidljivo): način unosa — glas, kategorija, prijedlog ili tipkano
+  const izvorPitanja = sbIzvor || 'tekst';
+  sbIzvor = null;
 
   // Ako je poruka jasno na stranom jeziku (EN/DE) — prebaci cijelo sučelje odmah
   const detected = clientDetectLang(message);
@@ -1241,6 +1263,8 @@ async function sendMessage(){
         history: chatHistory.slice(-10),
         category: currentCategory,
         weather: currentWeather,
+        izvor: izvorPitanja,
+        razgovor: SB_RAZGOVOR,
         lang: currentLang,
         stream: true
       })
@@ -1341,6 +1365,7 @@ document.getElementById("cat-tabs").addEventListener("click", function(e){
   const btn = e.target.closest("button[data-cat]");
   if(!btn) return;
   const cat = btn.dataset.cat;
+  sbIzvor = 'kategorija';
   quickAsk((TAB_Q[cat] && (TAB_Q[cat][currentLang] || TAB_Q[cat].hr)) || btn.textContent.trim());
   pendingTab = btn;
   document.querySelectorAll('#cat-tabs button').forEach(b => b.classList.remove('active'));
@@ -1513,7 +1538,7 @@ setTimeout(() => {
     stopUI();
     note('finish', text.trim().length);
     flushLog();
-    if (text.trim()) { input.value = text.trim(); sendMessage(); }
+    if (text.trim()) { input.value = text.trim(); sbIzvor = 'glas'; sendMessage(); }
   }
 
   // Gost je prekinuo drugim klikom na mikrofon: ništa se ne šalje, tekst ostaje u polju.

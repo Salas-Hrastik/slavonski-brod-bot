@@ -5,10 +5,18 @@
     ],
     "functions": {
         "api/**/*.js": {
-            "maxDuration": 45
+            "maxDuration": 120
         }
     },
     "routes": [
+        {
+            "src": "/admin",
+            "headers": {
+                "Cache-Control": "no-store",
+                "X-Robots-Tag": "noindex, nofollow"
+            },
+            "dest": "/admin.html"
+        },
         {
             "src": "/",
             "headers": {
