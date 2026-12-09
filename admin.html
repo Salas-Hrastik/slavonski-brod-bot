@@ -161,14 +161,13 @@ const NAZIVI = {
   jezik: { hr: 'hrvatski', en: 'engleski', de: 'njemački' },
 };
 const DANI = ['', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota', 'nedjelja'];
-let lozinka = '';
-try { lozinka = sessionStorage.getItem('sbAdmin') || ''; } catch (e) {}
 let stranica = 1;
 
 async function api(params, opts = {}) {
   const u = '/api/admin?' + new URLSearchParams(params);
-  const r = await fetch(u, { ...opts, headers: { 'x-admin-lozinka': lozinka, ...(opts.body ? { 'Content-Type': 'application/json' } : {}) } });
-  if (r.status === 401) { odjava(); throw new Error('Pogrešna lozinka.'); }
+  // Sesija je u kolačiću HttpOnly koji postavlja poslužitelj; lozinka se ne čuva u pregledniku
+  const r = await fetch(u, { ...opts, credentials: 'same-origin', headers: opts.body ? { 'Content-Type': 'application/json' } : {} });
+  if (r.status === 401) { prikaziPrijavu(); throw new Error('Potrebna je prijava.'); }
   if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.greska || ('HTTP ' + r.status)); }
   return r;
 }
@@ -273,12 +272,16 @@ async function preuzmiCSV() {
 }
 
 function prikaziApp() { $('login').classList.add('hidden'); $('app').classList.remove('hidden'); $('odjava').classList.remove('hidden'); ucitaj(); }
-function odjava() { lozinka = ''; try { sessionStorage.removeItem('sbAdmin'); } catch (e) {} $('app').classList.add('hidden'); $('odjava').classList.add('hidden'); $('login').classList.remove('hidden'); }
+function prikaziPrijavu() { $('app').classList.add('hidden'); $('odjava').classList.add('hidden'); $('login').classList.remove('hidden'); }
+async function odjava() { await fetch('/api/admin?akcija=odjava', { method: 'POST', credentials: 'same-origin' }).catch(() => {}); prikaziPrijavu(); }
 
 $('login-form').onsubmit = async e => {
-  e.preventDefault(); lozinka = $('lozinka').value; $('login-err').textContent = '';
-  try { await api({ akcija: 'pregled', ...razdoblje() }); try { sessionStorage.setItem('sbAdmin', lozinka); } catch (e) {} prikaziApp(); }
-  catch (err) { $('login-err').textContent = err.message; lozinka = ''; }
+  e.preventDefault(); $('login-err').textContent = '';
+  const r = await fetch('/api/admin?akcija=prijava', { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ lozinka: $('lozinka').value }) }).catch(() => null);
+  $('lozinka').value = '';
+  if (r && r.ok) return prikaziApp();
+  const j = r ? await r.json().catch(() => ({})) : {};
+  $('login-err').textContent = j.greska || 'Prijava nije uspjela.';
 };
 $('odjava').onclick = odjava;
 document.querySelectorAll('.presets button').forEach(b => b.onclick = () => {
@@ -293,7 +296,8 @@ $('next').onclick = () => { stranica++; ucitajPitanja(); };
 $('csv').onclick = preuzmiCSV;
 $('ai-btn').onclick = aiAnaliza;
 postaviDane(30);
-if (lozinka) prikaziApp();
+// Postojeća sesija (kolačić) → ravno na podatke; inače obrazac za prijavu
+fetch('/api/admin?akcija=pregled&' + new URLSearchParams(razdoblje()), { credentials: 'same-origin' }).then(r => { if (r.ok) prikaziApp(); }).catch(() => {});
 </script>
 </body>
 </html>

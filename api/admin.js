@@ -1,5 +1,10 @@
 // Administratorski API za analitiku pitanja (stranica /admin).
-// Zaštita: zaglavlje x-admin-lozinka mora odgovarati varijabli okoline ADMIN_LOZINKA (postavlja je vlasnik u Vercelu).
+// Zaštita (pristup samo vlasniku):
+//   - prijava lozinkom iz varijable okoline ADMIN_LOZINKA (postavlja je vlasnik u Vercelu; nigdje drugdje nije zapisana)
+//   - nakon prijave sesijski kolačić HttpOnly + Secure + SameSite=Strict, vrijedi 8 sati; lozinka se ne sprema u preglednik
+//   - promjena lozinke odmah poništava sve sesije
+//   - nakon 5 pogrešnih pokušaja s iste mreže u 15 minuta prijava se blokira (pamti se samo sažetak IP adrese, 24 h)
+//   POST ?akcija=prijava {lozinka}   |   POST ?akcija=odjava
 //   GET  ?akcija=pregled&od=GGGG-MM-DD&do=GGGG-MM-DD   statistika za razdoblje
 //   GET  ?akcija=pitanja&od&do&q&nacin&jezik&kategorija&bez=1&stranica=1
 //   GET  ?akcija=csv&...                                CSV (Excel, UTF-8 s BOM-om)
@@ -11,11 +16,38 @@ import { baza, osigurajShemu } from "./_analitika.js";
 const TZ = 'Europe/Zagreb';
 const hash = s => crypto.createHash('sha256').update(String(s || '')).digest();
 
-function provjeriLozinku(req) {
-  const ispravna = process.env.ADMIN_LOZINKA;
-  if (!ispravna) return 'nije_postavljena';
-  const dana = req.headers['x-admin-lozinka'] || '';
-  return crypto.timingSafeEqual(hash(dana), hash(ispravna)) ? 'ok' : 'kriva';
+const SESIJA_H = 8;
+const kljucSesije = () => crypto.createHash('sha256').update('sb-admin-sesija|' + process.env.ADMIN_LOZINKA).digest();
+const potpis = exp => crypto.createHmac('sha256', kljucSesije()).update(String(exp)).digest('base64url');
+function kolacic(req, ime) {
+  const m = (req.headers.cookie || '').split(/;\s*/).find(c => c.startsWith(ime + '='));
+  return m ? decodeURIComponent(m.slice(ime.length + 1)) : '';
+}
+function imaSesiju(req) {
+  const [exp, sig] = kolacic(req, 'sb_admin').split('.');
+  if (!exp || !sig || Number(exp) < Date.now()) return false;
+  const ok = Buffer.from(potpis(exp)), dan = Buffer.from(sig);
+  return ok.length === dan.length && crypto.timingSafeEqual(ok, dan);
+}
+const tocnaLozinka = l => crypto.timingSafeEqual(hash(l), hash(process.env.ADMIN_LOZINKA));
+const ipSazetak = req => crypto.createHash('sha256').update('sb-ip|' + (req.headers['x-forwarded-for'] || '').split(',')[0].trim()).digest('hex').slice(0, 32);
+
+async function prijava(sql, req, res, lozinka) {
+  await sql`CREATE TABLE IF NOT EXISTS admin_pokusaji (ip text NOT NULL, vrijeme timestamptz NOT NULL DEFAULT now())`;
+  await sql`DELETE FROM admin_pokusaji WHERE vrijeme < now() - interval '24 hours'`;
+  const ip = ipSazetak(req);
+  const [{ n }] = await sql`SELECT count(*)::int AS n FROM admin_pokusaji WHERE ip = ${ip} AND vrijeme > now() - interval '15 minutes'`;
+  if (n >= 5) return res.status(429).json({ greska: 'Previše pogrešnih pokušaja. Pokušajte ponovno za 15 minuta.' });
+  if (!lozinka || !tocnaLozinka(lozinka)) {
+    await sql`INSERT INTO admin_pokusaji (ip) VALUES (${ip})`;
+    console.warn('[admin] neuspjela prijava');
+    await new Promise(r => setTimeout(r, 800));
+    return res.status(401).json({ greska: 'Pogrešna lozinka.' });
+  }
+  const exp = Date.now() + SESIJA_H * 36e5;
+  res.setHeader('Set-Cookie', `sb_admin=${exp}.${potpis(exp)}; Path=/api/admin; Max-Age=${SESIJA_H * 3600}; HttpOnly; Secure; SameSite=Strict`);
+  console.log('[admin] prijava uspješna');
+  return res.status(200).json({ ok: true });
 }
 
 function razdoblje(q) {
@@ -120,15 +152,16 @@ async function aiAnaliza(sql, q) {
 
 export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
-  const auth = provjeriLozinku(req);
-  if (auth === 'nije_postavljena') return res.status(503).json({ greska: 'Lozinka nije postavljena: u Vercelu dodajte varijablu ADMIN_LOZINKA (Production) i ponovno objavite.' });
-  if (auth !== 'ok') { await new Promise(r => setTimeout(r, 800)); return res.status(401).json({ greska: 'Pogrešna lozinka.' }); }
+  if (!process.env.ADMIN_LOZINKA) return res.status(503).json({ greska: 'Administracija nije uključena.' });
   const sql = baza();
-  if (!sql) return res.status(503).json({ greska: 'Baza nije povezana (DATABASE_URL).' });
+  if (!sql) return res.status(503).json({ greska: 'Baza nije povezana.' });
+  const q = { ...(req.query || {}), ...(typeof req.body === 'object' && req.body ? req.body : {}) };
+  const akcija = q.akcija || 'pregled';
   try {
+    if (akcija === 'prijava' && req.method === 'POST') return await prijava(sql, req, res, String(q.lozinka || ''));
+    if (akcija === 'odjava') { res.setHeader('Set-Cookie', 'sb_admin=; Path=/api/admin; Max-Age=0; HttpOnly; Secure; SameSite=Strict'); return res.status(200).json({ ok: true }); }
+    if (!imaSesiju(req)) return res.status(401).json({ greska: 'Potrebna je prijava.' });
     await osigurajShemu();
-    const q = { ...(req.query || {}), ...(typeof req.body === 'object' && req.body ? req.body : {}) };
-    const akcija = q.akcija || 'pregled';
     if (akcija === 'pregled') return res.status(200).json(await pregled(sql, q));
     if (akcija === 'pitanja') return res.status(200).json(await pitanja(sql, q));
     if (akcija === 'csv') return await csv(sql, q, res);
