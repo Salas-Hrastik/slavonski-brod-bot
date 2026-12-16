@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-07 17:37 UTC
+// Zadnje skrapanje: 2026-12-16 01:38 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-07T17:37:36.705Z",
+    "zadnje_azuriranje": "2026-12-16T01:38:14.754Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -19,74 +19,74 @@ export const scrapedContent = {
   },
   "novosti_grad": [
     {
-      "naslov": "PRIUŠTIVO STANOVANJE – Kako se pripremaju novi stambeni projekti",
-      "datum": "07. 12. 2026.",
-      "kratki_opis": "Tko gradi nove stanove i što osiguravaju Grad, a što država? Kada je riječ o novim stanovima koji bi se davali u najam ili prodavali po priuštivim uvjetima, važno je pojasniti tko sudjeluje u pripremi projekata, što osigurava Grad, a što država. Novi Zakon o priuštivom stanovanju predviđa zajedničku",
-      "link": "https://www.slavonski-brod.hr/vijesti/17526-priustivo-stanovanje-kako-se-pripremaju-novi-stambeni-projekti",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/couple-looking-through-window-planning-future-new-home_resize.jpg"
+      "naslov": "Šest mladih obitelji dobilo gradsko zemljište za gradnju obiteljske kuće",
+      "datum": "15. 12. 2026.",
+      "kratki_opis": "U Velikoj vijećnici Gradske uprave danas su potpisani ugovori s mladim obiteljima koje su, nakon provedenog javnog natječaja za osnivanje prava građenja radi izgradnje obiteljske kuće, ostvarile pravo na gradnju na gradskom zemljištu. Pravo građenja dodijeljeno je za šest obitelji, a zemljišne česti",
+      "link": "https://www.slavonski-brod.hr/vijesti/17549-sest-mladih-obitelji-dobilo-gradsko-zemljiste-za-gradnju-obiteljske-kuce",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2846_resize.jpeg"
     },
     {
-      "naslov": "Gradonačelnik Duspara primio uspješne atletičare Atletskog kluba „Marsonia”",
-      "datum": "07. 12. 2026.",
-      "kratki_opis": "Nakon uspješne jesenske sezone, u kojoj su osvojene medalje na prvenstvima Hrvatske i ostvareni nastupi na Prvenstvu Balkana u krosu, gradonačelnik Mirko Duspara danas je u Velikoj vijećnici Gradske uprave primio atletičare, trenera i predstavnike Atletskog kluba „Marsonia” Slavonski Brod. Prijemu j",
-      "link": "https://www.slavonski-brod.hr/vijesti/17525-gradonacelnik-duspara-primio-uspjesne-atleticare-atletskog-kluba-marsonia",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2792_resize.jpeg"
+      "naslov": "Najljepši dar 2026. godine: svečani prijem za bebe rođene ove godine",
+      "datum": "14. 12. 2026.",
+      "kratki_opis": "Zamjenica gradonačelnika Marina Martić Puača danas je u Glazbenoj školi upriličila svečani prijem za bebe rođene tijekom 2026. godine i njihove roditelje. Tom je prigodom svim bebama rođenima ove godine uručena božićnica u iznosu od 100 eura – simbolična potpora najmlađim Brođanima i njihovim obitel",
+      "link": "https://www.slavonski-brod.hr/vijesti/17547-gradonacelnik-duspara-priredio-svecani-prijem-za-bebe-rodene-2026-godine",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLPRIJEM_resize.jpeg"
     },
     {
-      "naslov": "Sveti Nikola razveselio mališane u Tvrđavi i umirovljenike na plesnoj večeri",
-      "datum": "07. 12. 2026.",
-      "kratki_opis": "Sveti Nikola, omiljeni dječji zaštitnik, i ovoga je prosinca okupio brojne mališane koji su zajedno sa svojim roditeljima nestrpljivo iščekivali njegov dolazak. U toploj i svečanoj atmosferi Tvrđave Brod sveti Nikola podijelio je poklončiće najmlađima i usrećio svako dijete koje mu je s ponosom priš",
-      "link": "https://www.slavonski-brod.hr/vijesti/17524-sveti-nikola-razveselio-malisane-u-tvrdav-i-umirovljenike-na-plesnoj-veceri",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NIKOLANASLOVNA.png"
+      "naslov": "Davoračko božićno kolo u Tvrđavi Brod: predavanje i nastup KUD-a „Matija Antun Relković&quot;",
+      "datum": "14. 12. 2026.",
+      "kratki_opis": "Edukacijsko-multimedijalni centar – Centar za nematerijalnu kulturnu baštinu u Tvrđavi Brod poziva sve zainteresirane na posljednji ovogodišnji program, posvećen jednom od najnovijih nematerijalnih kulturnih dobara Republike Hrvatske s područja Slavonije – Davoračkom božićnom kolu. Što je zapravo Da",
+      "link": "https://www.slavonski-brod.hr/vijesti/17548-davoracko-bozicno-kolo-u-tvrdavi-brod-predavanje-i-nastup-kud-a-matija-antun-relkovic",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/emc1.jpg"
     },
     {
-      "naslov": "Gradonačelnik podržao humanitarnu Večer Brođana za novi ultrazvuk Zlatnog Cekina",
-      "datum": "07. 12. 2026.",
-      "kratki_opis": "Udruga Marsonia Zagreb prvi put je svoju tradicionalnu humanitarnu večer organizirala u Slavonskom Brodu. Na večeri je prikupljena otprilike polovica sredstava za novi ultrazvuk vrijedan 25 tisuća eura. Gradonačelnik Slavonskog Broda Mirko Duspara bio je ovog vikenda među uzvanicima četvrte Večeri B",
-      "link": "https://www.slavonski-brod.hr/vijesti/17523-gradonacelnik-podrzao-humanitarnu-vecer-brodana-za-novi-ultrazvuk-zlatnog-cekina",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovna.jpg"
+      "naslov": "Ansambl LADO održao Božićni koncert u crkvi Presvetoga Trojstva",
+      "datum": "14. 12. 2026.",
+      "kratki_opis": "U nedjelju, 13. prosinca, crkva Presvetoga Trojstva u Slavonskom Brodu bila je mjesto susreta s jednim od najvažnijih čuvara hrvatske tradicijske baštine – Ansamblom narodnih plesova i pjesama Hrvatske LADO, koji je Brođanima priredio svečani Božićni koncert. Koncert je započeo u 19:30 sati, a ulaz ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17546-ansambl-lado-odrzao-bozicni-koncert-u-crkvi-presvetoga-trojstva",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovnalado.jpeg"
     },
     {
-      "naslov": "Obavijest građanima o njihovim obvezama i radu zimske službe",
-      "datum": "05. 12. 2026.",
-      "kratki_opis": "Grad Slavonski Brod moli građane da u skladu s Odlukom o komunalnom redu vode brigu o uklanjanju leda s nogostupa uz svoje obiteljske kuće, zgrade i poslovne prostore. Tvrtka zadužena za obavljanje poslova održavanja nerazvrstanih cesta kontinuirano provodi aktivnosti posipanja prometnih površina su",
-      "link": "https://www.slavonski-brod.hr/vijesti/17521-obavijest-gradanima-o-njihovim-obvezama-i-radu-zimske-sluzbe",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/Siječanj_2026/snow-3146420_1280_resize.jpg"
+      "naslov": "Grad danas isplaćuje božićnice umirovljenicima i pomoć korisnicima inkluzivnog dodatka",
+      "datum": "11. 12. 2026.",
+      "kratki_opis": "Grad Slavonski Brod i ove godine provodi niz mjera kojima nastavlja svoju dugogodišnju praksu pružanja potpore najranjivijim sugrađanima. Isplaćena je jednokratna novčana pomoć za djecu i mlađe punoljetnike do 21. godine života, korisnike inkluzivnog dodatka – ukupno njih 418, svaka u iznosu od 50 e",
+      "link": "https://www.slavonski-brod.hr/vijesti/17542-grad-danas-isplacuje-bozicnice-umirovljenicima-i-pomoc-korisnicima-inkluzivnog-dodatka",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/BOR_resize.jpg"
     },
     {
-      "naslov": "Klizalište u Slavonskom Brodu otvara svoja vrata 6. prosinca – prvoga dana klizanje besplatno!",
-      "datum": "04. 12. 2026.",
-      "kratki_opis": "Zimska čarolija ponovno stiže u Slavonski Brod! Klizalište svoja vrata otvara u nedjelju, 6. prosinca 2026. godine, u 17 sati, a povodom otvorenja svim posjetiteljima omogućeno je besplatno klizanje. Kao i prethodnih godina, klizalište će tijekom zimskih mjeseci biti mjesto druženja, zabave i rekrea",
-      "link": "https://www.slavonski-brod.hr/vijesti/17519-klizaliste-u-slavonskom-brodu-otvara-svoja-vrata-6-prosinca-prvoga-dana-klizanje-besplatno",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Klizaliste_SB.jpeg"
+      "naslov": "Deset obitelji u blagdanskom ozračju dobilo opremu za bebe",
+      "datum": "11. 12. 2026.",
+      "kratki_opis": "Pred Božić je deset obitelji u Slavonskom Brodu dobilo poseban dar. Grad je danas nastavio s podjelom opreme za novorođenčad, a pakete im je, kao i dosad, uručila zamjenica gradonačelnika Marina Martić Puača. U vremenu darivanja i obiteljskog zajedništva ovakva pomoć dobiva i dodatnu vrijednost. Mno",
+      "link": "https://www.slavonski-brod.hr/vijesti/17544-deset-obitelji-u-blagdanskom-ozracju-dobilo-opremu-za-bebe",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNABEBE_resize.jpeg"
     },
     {
-      "naslov": "Sveti Nikola obradovao mališane u dječjim vrtićima i bolnici",
-      "datum": "04. 12. 2026.",
-      "kratki_opis": "Blagdan svetog Nikole jedno je od najradosnijih razdoblja u godini, osobito za najmlađe koji s nestrpljenjem iščekuju darove i blagdanska iznenađenja. Kako bi i ove godine unio radost u dječje dane, Grad Slavonski Brod pobrinuo se da pokloni stignu do najmlađih sugrađana u svim gradskim vrtićima. Da",
-      "link": "https://www.slavonski-brod.hr/vijesti/17516-sveti-nikola-obradovao-djecu-u-vrticima-i-bolnici",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Sv_Niko.jpeg"
+      "naslov": "Treći adventski vikend donosi Škoru, Lado i darove za najmlađe",
+      "datum": "11. 12. 2026.",
+      "kratki_opis": "Brodski Advent i ovaj vikend donosi bogat program za sve generacije. Od petka, 11. prosinca, do nedjelje, 13. prosinca, posjetitelje očekuju koncerti, druženje s Djedom Božićnjakom i Moto Mrazovima te božićni koncert Ansambla Lado. Vikend počinje u petak u 20 sati koncertom TS Rubato na Trgu Ivane B",
+      "link": "https://www.slavonski-brod.hr/vijesti/17543-treci-adventski-vikend-donosi-skoru-lado-i-darove-za-najmlade",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/DECA_resize.jpg"
     },
     {
-      "naslov": "Adventski vikend u Slavonskom Brodu: u nedjelju stiže Sveti Nikola",
-      "datum": "04. 12. 2026.",
-      "kratki_opis": "Adventsko vrijeme u Slavonskom Brodu donosi novi vikend pun glazbe, druženja i blagdanskog ugođaja. U sklopu manifestacije „Advent iz davnina” Trg Ivane Brlić-Mažuranić i Tvrđava Brod i ovih će dana biti mjesta okupljanja za sve generacije. Najljepši trenutak vikenda čeka nas u nedjelju, 6. prosinca",
-      "link": "https://www.slavonski-brod.hr/vijesti/17518-adventski-vikend-u-slavonskom-brodu-u-nedjelju-stize-sveti-nikola",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/sv_nikola_tvrdjava.jpg"
+      "naslov": "Zimski praznici na ledu uz Školu klizanja za najmlađe",
+      "datum": "11. 12. 2026.",
+      "kratki_opis": "Ustanova za gospodarenje športskim objektima i ove godine organizira Školu klizanja. Namijenjena je najmlađima koji žele zakoračiti u svijet klizanja i na zabavan način naučiti njegove osnovne elemente. Djeca će kroz stručno osmišljene vježbe i igre razvijati motoričke sposobnosti, poboljšati ravnot",
+      "link": "https://www.slavonski-brod.hr/vijesti/17540-zimski-praznici-na-ledu-uz-skolu-klizanja-za-najmlade",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_1242_resize.jpg"
     },
     {
-      "naslov": "Božić kakav pamte naše bake: Šokački božićni stol čeka vas do 23. prosinca",
-      "datum": "04. 12. 2026.",
-      "kratki_opis": "Advent je u Centar za nematerijalnu kulturnu baštinu stigao uz miris slame, sarme i paprenjaka. U utorak, 1. prosinca, otvorili smo Šokački božićni stol, program kojim se Centar uključio u Advent iz davnina. Kao i u svim našim programima, baštinu se ovdje ne promatra samo izdaleka: može je se pomiri",
-      "link": "https://www.slavonski-brod.hr/vijesti/17517-bozic-kakav-pamte-nase-bake-sokacki-bozicni-stol-ceka-vas-do-23-prosinca",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNA_resize.jpeg"
+      "naslov": "Priča o Božiću – čuvanje tradicije i običaja naših predaka",
+      "datum": "10. 12. 2026.",
+      "kratki_opis": "U Edukacijsko-multimedijalnom centru za nematerijalnu kulturnu baštinu danas je održan program „Priča o Božiću“, kojim se nastavlja niz adventskih aktivnosti usmjerenih na upoznavanje, očuvanje i prenošenje tradicijske baštine na mlađe generacije. Uz pomoć Ane Benić iz Starih Perkovaca, djeca su ima",
+      "link": "https://www.slavonski-brod.hr/vijesti/17541-prica-o-bozicu-cuvanje-tradicije-i-obicaja-nasih-predaka",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/WhatsApp_Image_2026-12-10_at_132906_5.jpeg"
     },
     {
-      "naslov": "Dan otvorenih vrata u Centru Milan Amruš povodom Međunarodnog dana osoba s invaliditetom",
-      "datum": "03. 12. 2026.",
-      "kratki_opis": "Povodom Međunarodnog dana osoba s invaliditetom, koji se obilježava 3. prosinca, u Regionalnom edukacijsko-rehabilitacijskom centru Milan Amruš održan je Dan otvorenih vrata. Ovogodišnje obilježavanje posebno je i zbog 20. obljetnice Konvencije Ujedinjenih naroda o pravima osoba s invaliditetom, uz ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17515-dan-otvorenih-vrata-u-centru-milan-amrus-povodom-medunarodnog-dana-osoba-s-invaliditetom",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Studeni/viber_slika_2026-12-03_13-15-19-292.jpg"
+      "naslov": "Obavijest o odvozu glomaznog otpada u mjesnim odborima Brodski Varoš i J. J. Strossmayer",
+      "datum": "10. 12. 2026.",
+      "kratki_opis": "TD Komunalac d.o.o. Slavonski Brod obavještava korisnike svojih usluga o organiziranom prikupljanju glomaznog otpada. U subotu, 12. prosinca 2026. godine , glomazni otpad prikupljat će se na području mjesnih odbora Brodski Varoš i J. J. Strossmayer . Prikupljanje će se nastaviti i u ostalim mjesnim ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17538-obavijest-o-odvozu-glomaznog-otpada-u-mjesnim-odborima-brodski-varos-i-j-j-strossmayer",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Glomazni_otpad.jpg"
     }
   ],
   "manifestacije_aktualne": [
@@ -2691,12 +2691,12 @@ export const scrapedContent = {
     }
   ],
   "o_nama": {
-    "grad_opis": "Slavonski Brod Grad Slavonski Brod, po veličini sedmi grad u Republici Hrvatskoj s 59.141 stanovnika, nalazi se na obali rijeka Save te proteže na blage padine Dilj-gore. Zauzima površinu od 54,45 kvadratnih kilometara. Izgrađen je na mjestu rimske Marsonie, na raskrižju najvažnijih međunarodnih pravaca koji povezuju zemlje Europe s Bliskim istokom, uz granicu sa Bosnom i Hercegovinom. Najveći je grad slavonske Posavine. Kroz Slavonski Brod prolazi najvažnija prometnica, autocesta Zagreb - Lipovac koja povezuje zemlje Europe s Bliskim istokom i dalje, a planira se izgradnja i međunarodne ceste E-73 Budimpešta - Beli Manastir - Osijek - Slavonski Brod - susjedna Republika Bosna i Hercegovina sa završetkom u Pločama. Željeznička pruga koja povezuje Zapadnu Europu s Istokom bitno određuje razvoj grada s prostornog i gospodarskog stajališta. Kroz grad prolazi naftovod JANAF koji prebacuje sirovu naftu od Jadrana do pojedinih mjesta u našoj i susjednim zemljama gdje se prerađuje, a prisutan je i naftovod Opatovac - Slavonski Brod koji je opskrbljivao naftom rafineriju nafte u susjednoj Bosni i Hercegovini (Bosanskom Brodu). Grad je povezan plinovodima Našice - Bokšić, Lug - Slavonski Brod koji opskrbljuju Grad prirodnim zemnim plinom, a predviđa se i izgradnja plinovoda Kutina - Slavonski Brod - Vukovar koji će zasigurno utjecati na razvoj grada. Prokopavanjem kanala Vukovar - Šamac, rijeka Sava dobiva veliko značenje u prometnoj povezanosti Europe i Jadrana, a ta činjenica je veo",
-    "zupanija": "Brodsko-posavska županija Općenito Brodsko-posavska županija nalazi se na istoku Hrvatske, u regiji Slavoniji, u južnom dijelu Panonske nizine. Grad Slavonski Brod središte je županije. Neki geografski i populacijski podaci Županija se prostire od 45&deg;02' do 45&deg;23' sjeverne zemlj. širine i od 17&deg;04' do 18&deg;55' istočne zemlj. dužine. Najviša nadmorska visina (Psunj-Brezovo polje) je 985 m, a najniža (u području Gundinaca) je 83 m, prosječna nadmorska visina iznosi 90 m. Površina Županija 2.034 kv. km (3,5 % Hrvatske), gradovi i naselja 52,4 kv. km, oranice i vrtovi 88.016 ha, voćnjaci 2.766 ha, vinogradi 1.195 ha, livade 11.984 ha, pašnjaci 13.128 ha, ribnjaci 2.432 ha i šume 60.255 ha. Broj stanovnika Cijela županija 172.993, grad Slavonski Brod 64.612, grad Nova Gradiška 15.833 (popis iz 2001.). Gustoća 84,68 stanovnika po kv. km. --> Grb Brodsko-posavske županije Više informacija: Hrvatska gospodarska komora Županijska komora Slavonski Brod tel./fax:+385 35 448 583 e-mail: hgksb@hgk.hr Obrtnička komora Brodsko-posavske županije Slavonski Brod tel/fax:+385 35 447 017 e-mail: ok-sl.brod@sb.htnet.hr",
-    "rijec_gradonacelnika": "Riječ gradonačelnika Grada Slavonskog Broda Povijesne znamenitosti Prirodni rezervati Manifestacije Smještaj Restorani Preporuke Izletišta Rekreacija Lov i ribolov Living history Informacije i zaštita podataka, Dokumenti i Pravni okvir Kontakti Centar za posjetitelje Turističke agencije Hrvatski English Deutsch Italiano --> 3D slika Muzej tambura Mural Slavonski Brod i okolica Županija Riječ gradonačelnika grada Slavonskog Broda Gradski vodič - siječanj/veljača 2012. Riječ gradonačelnika Poštovani i dragi prijatelji! Za razvoj grada Slavonskog Broda koji obuhvaća naselja Slavonski Brod, Brodski Varoš i Podvinje od presudnog je značaja uvijek bio strateški zemljopisni položaj uz autocestu i željezničku prugu – poveznice Europe s Istokom. O dugoj povijesti i bogatoj tradiciji grada svjedoči originalna rimska diploma iz 71. godine s prvim zapisom antičkog imena Broda, a iz vremena Vojne krajine na granici austrijskog i turskog carstva – srednjovjekovna tvrđava Brod koju Austrija gradi 1715. Ukinućem Vojne granice 1871. Brod dobiva status grada srednjovjekovne arhitekture s palačama bogatih trgovaca i industrijalaca u stilu historicizma i secesije i Trgom Ivane Brlić-Mažuranić koji je površinom najveći gradski trg u Hrvatskoj. Iako prvenstveno industrijski grad, Slavonski Brod je i poslovno središte te mjesto održavanja brojnih poslovnih skupova. Turistima su na raspolaganju i brojne uslužne djelatnosti, dok, kad je o ugostiteljsko-turističkom sektoru riječ, treba izdvojiti četir",
-    "kontakti": "Turističke zajednice Turistička zajednica područja Slavonski Brod-Posavina Trg pobjede 28/I, HR-35000 Slavonski Brod tel.: +385 35 447 721 web: www.tzgsb.hr e-mail: info@tzgsb.hr Turistička zajednica Brodsko-posavske županije Petra Krešimira IV br. 2, HR-35000 Slavonski Brod tel.: +385 35 408 393; fax: +385 35 408 392 web: www.tzbpz.hr e-mail: info@tzbpz.hr Turističko informativni centar Radno vrijeme: svaki dan od 10:00 do 17:00 srpanj i kolovoz: od 10,00 do 19,00 sati Trg Ivane Brlić-Mažuranić 7a, HR-35000 Slavonski Brod tel.: +385 35 203 696 e-mail: tic@tzgsb.hr Služba turističkih vodiča grada Slavonskog Broda Trg pobjede 28/1, HR-35000 Slavonski Brod tel: +385 35 447 721 e-mail: info@tzgsb.hr Važne adrese i telefoni Za telefon i telefax predbroj iz Hrvatske 035, a iz svijeta +385 35. Detaljnije informacije o telekomunikacijama vidjeti na on-line telefonskom imeniku Hrvatske: Čitav niz drugih korisnih informacija možete naći na najvećem hrvatskom Internet portalu: Bolnica Opća bolnica \"Dr. Josip Benčević\" A. Štampara 42 centrala: +385 35 201 201 Hitna medicinska pomoć Plavo polje, Borovska 7 tel.: 194 Državna uprava za zaštitu i spašavanje tel.: 112 Dežurne bolnice i ljekarne (u cijeloj Hrvatskoj) tel.: +385 60 334 334 Policija Dežurna služba: 192 Policijska uprava Slavonski Brod Ivana Mažuranića 7 centrala: +385 35 211 111 prometna policija: +385 35 211 500 Autobusni kolodvor Slavonski Brod Trg hrvatskog proljeća informacije: +385 60 810 810 Željeznički kolodvor Slavonski",
-    "tic": "Turističko-informativni centar Turističko-informativni centar Turističke zajednice područja Slavonski Brod-Posavina nalazi se u samom središtu grada, na adresi Trg Ivane Brlić-Mažuranić 7a. U centru za posjetitelje mogu se dobiti turističke informacije i promotivne brošure; kupiti suveniri s lokalnim obilježjima te razgledati izložbeni eksponati. Telefon: +385 35 203 696 E-mail: tic@tzgsb.hr Radno vrijeme: svaki dan, od 10,00 do 17,00 sati; srpanj i kolovoz: od 10,00 do 19,00 sati",
-    "turisticke_agencije": "Turističke agencije Hrvatski English Deutsch Italiano --> 3D slika Muzej tambura Mural Informacije i zaštita podataka Kontakti Centar za posjetitelje Turističke agencije Integrirani program Interpretacijski centar Ivana Brlić Mažuranić Integrirani program Kuća Tambure Slavonska notna bajka Integrirani program Obnova tvrđave Brod Integrirani program People Powered Tourism Gradski vodič - siječanj/veljača 2012. Turističke agencije Atlantis travel d.o.o. nas. Slavonija I/3 HR-35000 Slavonski Brod tel.: +385 35 442 411 fax: +385 35 441 276 e-mail: croatia@atlantis-travel.hr Brod tours M. Mesića 60 HR-35000 Slavonski Brod tel.: +385 35 444 111 fax: +385 35 444 035 e-mail: info@brod-tours.hr Kompas Brod Petra Krešimira IV 36 HR-35000 Slavonski Brod tel.: +385 35 409 060 fax: +385 35 449 760 mob: +385 91 1002 221 e-mail: kompas@vip.hr Mystical TRAVEL Trg Hrvatskog Proljeća 12 HR-35000 Slavonski Brod tel.: +385 99 856 8444 e-mail: info@mystical-travel.hr Slavonija bus d.o.o. Trg hrvatskog proljeća b.b. HR-35000 Slavonski Brod tel.: +385 35 415 165 fax: +385 35 475 301 e-mail: info@slavonija-bus.hr VB Tours P. Krešimira IV 49 HR-35000 Slavonski Brod tel./fax: +385 35 449 911, 449 922 mob: +385 98 263 992, +385 98 550 201, e-mail: vbtours@sb.htnet.hr , vbtours.hr@gmail.com eHolidays Vatroslava Jagića 17 HR-35000 Slavonski Brod tel: +385 (0)35 628 777 e-mail: info@eholidays.hr"
+    "grad_opis": "",
+    "zupanija": "Brodsko-posavska županija | Turistička zajednica područja \"Slavonski Brod-Posavina\" info@tzgsb.hr HR EN DE O nama Slavonski Brod i okolica Brodsko-posavska županija Riječ gradonačelnika Turističke zajednice Centar za posjetitelje Kulturna baština Događanja Smještaj Restorani Dvorane Turističke atrakcije Aktivnosti Brodsko-posavska županija Brodsko-posavska županija nalazi se na istoku Hrvatske, u regiji Slavoniji, u južnom dijelu Panonske nizine. Grad Slavonski Brod središte je županije. Više informacija: Hrvatska gospodarska komora Županijska komora Slavonski Brod tel./fax: +385 35 448 583 e-mail: hgksb@hgk.hr Obrtnička komora Brodsko-posavske županije Slavonski Brod tel/fax: +385 35 447 017 e-mail: ok-sl.brod@sb.htnet.hr Turistička zajednica područja Slavonski Brod-Posavina Trg pobjede 28/1, HR-35000 Slavonski Brod info@tzgsb.hr +385 (0)35 447 721 Istražite Kulturna baština Događanja Smještaj Restorani Dvorane Turističke atrakcije Aktivnosti Informacije Turističke zajednice Centar za posjetitelje Turističke agencije Informacije i zaštita podataka Postavke kolačića Programi Interpretacijski centar Ivana Brlić Mažuranić Slavonska notna bajka Obnova tvrđave Brod People Powered Tourism Pratite nas Made in MagićMarinac AI Turistički Informator &times;",
+    "rijec_gradonacelnika": "Riječ gradonačelnika | Turistička zajednica područja \"Slavonski Brod-Posavina\" info@tzgsb.hr HR EN DE O nama Slavonski Brod i okolica Brodsko-posavska županija Riječ gradonačelnika Turističke zajednice Centar za posjetitelje Kulturna baština Događanja Smještaj Restorani Dvorane Turističke atrakcije Aktivnosti Riječ gradonačelnika Poštovani i dragi prijatelji! Za razvoj grada Slavonskog Broda koji obuhvaća naselja Slavonski Brod, Brodski Varoš i Podvinje od presudnog je značaja uvijek bio strateški zemljopisni položaj uz autocestu i željezničku prugu – poveznice Europe s Istokom. O dugoj povijesti i bogatoj tradiciji grada svjedoči originalna rimska diploma iz 71. godine s prvim zapisom antičkog imena Broda, a iz vremena Vojne krajine na granici austrijskog i turskog carstva – srednjovjekovna tvrđava Brod koju Austrija gradi 1715. Ukinućem Vojne granice 1871. Brod dobiva status grada srednjovjekovne arhitekture s palačama bogatih trgovaca i industrijalaca u stilu historicizma i secesije i Trgom Ivane Brlić-Mažuranić koji je površinom najveći gradski trg u Hrvatskoj. Iako prvenstveno industrijski grad, Slavonski Brod je i poslovno središte te mjesto održavanja brojnih poslovnih skupova. Turistima su na raspolaganju i brojne uslužne djelatnosti, dok, kad je o ugostiteljsko-turističkom sektoru riječ, treba izdvojiti četiri hotela te veći broj pansiona, hostela, prenoćišta i ostalih vrsta smještajnih objekata, kao i veliki broj restorana. Izuzetno je razvijena i trgovačka djelatno",
+    "kontakti": "Turističke zajednice | Turistička zajednica područja \"Slavonski Brod-Posavina\" info@tzgsb.hr HR EN DE O nama Slavonski Brod i okolica Brodsko-posavska županija Riječ gradonačelnika Turističke zajednice Centar za posjetitelje Kulturna baština Događanja Smještaj Restorani Dvorane Turističke atrakcije Aktivnosti Turističke zajednice Turistička zajednica područja Slavonski Brod-Posavina Trg pobjede 28/I, HR-35000 Slavonski Brod Tel.: +385 35 447 721 E-mail: info@tzgsb.hr Turistička zajednica Brodsko-posavske županije Petra Krešimira IV br. 2, HR-35000 Slavonski Brod Tel.: +385 35 408 393 Web: tzbpz.hr E-mail: info@tzbpz.hr Turističko informativni centar Radno vrijeme: svaki dan od 10:00 do 17:00 (srpanj i kolovoz: od 10,00 do 19,00 sati) Trg Ivane Brlić-Mažuranić 7a, HR-35000 Slavonski Brod Tel.: +385 35 203 696 E-mail: tic@tzgsb.hr Služba turističkih vodiča grada Slavonskog Broda Trg pobjede 28/1, HR-35000 Slavonski Brod Tel: +385 35 447 721 E-mail: info@tzgsb.hr Važne adrese i telefoni Bolnica Opća bolnica &#8220;Dr. Josip Benčević&#8221; A. Štampara 42 Centrala: +385 35 201 201 Hitna medicinska pomoć Plavo polje, Borovska 7 Tel.: 194 Državna uprava za zaštitu i spašavanje Tel.: 112 Dežurne bolnice i ljekarne (u cijeloj Hrvatskoj) Tel.: +385 60 334 334 Policija Dežurna služba: 192 Policijska uprava Slavonski Brod Ivana Mažuranića 7 Centrala: +385 35 211 111 Prometna policija: +385 35 211 500 Autobusni kolodvor Slavonski Brod Trg hrvatskog proljeća Informacije: +385 60 810 810 Ž",
+    "tic": "Turističko-informativni centar | Turistička zajednica područja \"Slavonski Brod-Posavina\" info@tzgsb.hr HR EN DE O nama Slavonski Brod i okolica Brodsko-posavska županija Riječ gradonačelnika Turističke zajednice Centar za posjetitelje Kulturna baština Događanja Smještaj Restorani Dvorane Turističke atrakcije Aktivnosti Turističko-informativni centar Turističko-informativni centar Turističke zajednice područja Slavonski Brod-Posavina nalazi se u samom središtu grada, na adresi Trg Ivane Brlić-Mažuranić 7a. U centru za posjetitelje mogu se dobiti turističke informacije i promotivne brošure; kupiti suveniri s lokalnim obilježjima te razgledati izložbeni eksponati. Telefon: +385 35 203 696 E-mail: tic@tzgsb.hr Radno vrijeme: svaki dan, od 10:00 do 17:00 sati; srpanj i kolovoz: od 10:00 do 19:00 sati Turistička zajednica područja Slavonski Brod-Posavina Trg pobjede 28/1, HR-35000 Slavonski Brod info@tzgsb.hr +385 (0)35 447 721 Istražite Kulturna baština Događanja Smještaj Restorani Dvorane Turističke atrakcije Aktivnosti Informacije Turističke zajednice Centar za posjetitelje Turističke agencije Informacije i zaštita podataka Postavke kolačića Programi Interpretacijski centar Ivana Brlić Mažuranić Slavonska notna bajka Obnova tvrđave Brod People Powered Tourism Pratite nas Made in MagićMarinac AI Turistički Informator &times;",
+    "turisticke_agencije": ""
   },
   "poi": {}
 };
