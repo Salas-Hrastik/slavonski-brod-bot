@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-16 01:38 UTC
+// Zadnje skrapanje: 2026-12-16 16:20 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-16T01:38:14.754Z",
+    "zadnje_azuriranje": "2026-12-16T16:20:58.133Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,20 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Odobreno 13 projekata u Slavonskom Brodu za ugradnju dizala i uređenja pročelja zgrada",
+      "datum": "16. 12. 2026.",
+      "kratki_opis": "Ministarstvo prostornoga uređenja, graditeljstva i državne imovine 4. prosinca 2026. godine donijelo je odluke o sufinanciranju projekata ugradnje dizala i uređaja za olakšan pristup slabo pokretnim osobama te projekata uređenja pročelja postojećih višestambenih i stambeno-poslovnih zgrada za 2026. ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17552-odobreno-13-projekata-u-slavonskom-brodu-za-ugradnju-dizala-i-uredenja-procelja-zgrada",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/LIFT_resize.jpg"
+    },
+    {
+      "naslov": "Grad uljepšao Božić djeci iz Kuće sretnih ciglica",
+      "datum": "16. 12. 2026.",
+      "kratki_opis": "Blagdansko vrijeme posebno je razdoblje u godini, obilježeno pažnjom i brigom za druge. Upravo u tom duhu Grad Slavonski Brod nastavlja lijepu tradiciju darivanja djece korisnika Centra za pružanje usluga u zajednici „Kuća sretnih ciglica“. I ove su godine za 70 djece osigurani poklon-bonovi u vrije",
+      "link": "https://www.slavonski-brod.hr/vijesti/17553-grad-uljepsao-bozic-djeci-iz-kuce-sretnih-ciglica",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/gift-boxes-red-christmas-ball-tree_resize.jpg"
+    },
     {
       "naslov": "Šest mladih obitelji dobilo gradsko zemljište za gradnju obiteljske kuće",
       "datum": "15. 12. 2026.",
@@ -73,20 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Ustanova za gospodarenje športskim objektima i ove godine organizira Školu klizanja. Namijenjena je najmlađima koji žele zakoračiti u svijet klizanja i na zabavan način naučiti njegove osnovne elemente. Djeca će kroz stručno osmišljene vježbe i igre razvijati motoričke sposobnosti, poboljšati ravnot",
       "link": "https://www.slavonski-brod.hr/vijesti/17540-zimski-praznici-na-ledu-uz-skolu-klizanja-za-najmlade",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_1242_resize.jpg"
-    },
-    {
-      "naslov": "Priča o Božiću – čuvanje tradicije i običaja naših predaka",
-      "datum": "10. 12. 2026.",
-      "kratki_opis": "U Edukacijsko-multimedijalnom centru za nematerijalnu kulturnu baštinu danas je održan program „Priča o Božiću“, kojim se nastavlja niz adventskih aktivnosti usmjerenih na upoznavanje, očuvanje i prenošenje tradicijske baštine na mlađe generacije. Uz pomoć Ane Benić iz Starih Perkovaca, djeca su ima",
-      "link": "https://www.slavonski-brod.hr/vijesti/17541-prica-o-bozicu-cuvanje-tradicije-i-obicaja-nasih-predaka",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/WhatsApp_Image_2026-12-10_at_132906_5.jpeg"
-    },
-    {
-      "naslov": "Obavijest o odvozu glomaznog otpada u mjesnim odborima Brodski Varoš i J. J. Strossmayer",
-      "datum": "10. 12. 2026.",
-      "kratki_opis": "TD Komunalac d.o.o. Slavonski Brod obavještava korisnike svojih usluga o organiziranom prikupljanju glomaznog otpada. U subotu, 12. prosinca 2026. godine , glomazni otpad prikupljat će se na području mjesnih odbora Brodski Varoš i J. J. Strossmayer . Prikupljanje će se nastaviti i u ostalim mjesnim ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17538-obavijest-o-odvozu-glomaznog-otpada-u-mjesnim-odborima-brodski-varos-i-j-j-strossmayer",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Glomazni_otpad.jpg"
     }
   ],
   "manifestacije_aktualne": [
