@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-16 16:20 UTC
+// Zadnje skrapanje: 2026-12-17 11:57 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-16T16:20:58.133Z",
+    "zadnje_azuriranje": "2026-12-17T11:57:35.978Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,20 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Podrška najpotrebitijima uoči Božića: 20 obitelji primilo božićnice",
+      "datum": "11. 03. 2027.",
+      "kratki_opis": "Uoči božićnih blagdana Grad Slavonski Brod nastavlja pružati podršku svojim najugroženijim sugrađanima. Tim je povodom danas u Velikoj vijećnici Grada održan prijem za 20 socijalno najugroženijih obitelji s područja grada, kojima je iz gradskog proračuna osigurana božićnica u iznosu od 200 eura po o",
+      "link": "https://www.slavonski-brod.hr/vijesti/17556-podrska-najpotrebitijima-uoci-bozica-20-obitelji-primilo-bozicnice",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/close-up-mother-holding-daughters-hand_resize.jpg"
+    },
+    {
+      "naslov": "Gradonačelnik Duspara upućuje čestitku košarkašicama Broda na Savi na plasmanu na Final Four Kupa Hrvatske",
+      "datum": "17. 12. 2026.",
+      "kratki_opis": "Gradonačelnik Mirko Duspara upućuje čestitku košarkašicama Ženskog košarkaškog kluba Brod na Savi povodom velikog uspjeha i plasmana na završni turnir (Final Four) Kupa Hrvatske „Ružica Meglaj Rimac”. Brođanke su pred domaćom publikom u Sportskoj dvorani Vijuš ostvarile vrijednu pobjedu protiv ekipe",
+      "link": "https://www.slavonski-brod.hr/vijesti/17555-gradonacelnik-duspara-upucuje-cestitku-kosarkasicama-broda-na-savi-na-plasmanu-na-final-four-kupa-hrvatske",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/937275698_1967808197577223_6209117551947986796_n.jpg"
+    },
     {
       "naslov": "Odobreno 13 projekata u Slavonskom Brodu za ugradnju dizala i uređenja pročelja zgrada",
       "datum": "16. 12. 2026.",
@@ -73,20 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Pred Božić je deset obitelji u Slavonskom Brodu dobilo poseban dar. Grad je danas nastavio s podjelom opreme za novorođenčad, a pakete im je, kao i dosad, uručila zamjenica gradonačelnika Marina Martić Puača. U vremenu darivanja i obiteljskog zajedništva ovakva pomoć dobiva i dodatnu vrijednost. Mno",
       "link": "https://www.slavonski-brod.hr/vijesti/17544-deset-obitelji-u-blagdanskom-ozracju-dobilo-opremu-za-bebe",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNABEBE_resize.jpeg"
-    },
-    {
-      "naslov": "Treći adventski vikend donosi Škoru, Lado i darove za najmlađe",
-      "datum": "11. 12. 2026.",
-      "kratki_opis": "Brodski Advent i ovaj vikend donosi bogat program za sve generacije. Od petka, 11. prosinca, do nedjelje, 13. prosinca, posjetitelje očekuju koncerti, druženje s Djedom Božićnjakom i Moto Mrazovima te božićni koncert Ansambla Lado. Vikend počinje u petak u 20 sati koncertom TS Rubato na Trgu Ivane B",
-      "link": "https://www.slavonski-brod.hr/vijesti/17543-treci-adventski-vikend-donosi-skoru-lado-i-darove-za-najmlade",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/DECA_resize.jpg"
-    },
-    {
-      "naslov": "Zimski praznici na ledu uz Školu klizanja za najmlađe",
-      "datum": "11. 12. 2026.",
-      "kratki_opis": "Ustanova za gospodarenje športskim objektima i ove godine organizira Školu klizanja. Namijenjena je najmlađima koji žele zakoračiti u svijet klizanja i na zabavan način naučiti njegove osnovne elemente. Djeca će kroz stručno osmišljene vježbe i igre razvijati motoričke sposobnosti, poboljšati ravnot",
-      "link": "https://www.slavonski-brod.hr/vijesti/17540-zimski-praznici-na-ledu-uz-skolu-klizanja-za-najmlade",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_1242_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
