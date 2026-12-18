@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-17 11:57 UTC
+// Zadnje skrapanje: 2026-12-18 11:39 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-17T11:57:35.978Z",
+    "zadnje_azuriranje": "2026-12-18T11:39:40.166Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -19,8 +19,36 @@ export const scrapedContent = {
   },
   "novosti_grad": [
     {
+      "naslov": "Obilježena 35. obljetnica osnutka 157. brigade Hrvatske vojske",
+      "datum": "18. 12. 2026.",
+      "kratki_opis": "Polaganjem vijenca i paljenjem svijeća kod Spomenika poginulim braniteljima u Slavonskom Brodu danas je obilježena 35. obljetnica osnutka 157. brigade Hrvatske vojske, postrojbe koja ima posebno mjesto u povijesti Domovinskog rata i obrani hrvatske slobode. Okupljeni sudionici obilježavanja odali su",
+      "link": "https://www.slavonski-brod.hr/vijesti/17564-obiljezena-35-obljetnica-osnutka-157-brigade-hrvatske-vojske",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2908_resize.jpeg"
+    },
+    {
+      "naslov": "Grad Slavonski Brod daje u zakup 14 gradskih garaža",
+      "datum": "18. 12. 2026.",
+      "kratki_opis": "Raspisan je javni natječaj za zakup 14 garaža u vlasništvu Grada Slavonskog Broda. Početne cijene mjesečnog zakupa kreću se od 28 do 42 eura, a na ponuđeni iznos obračunava se PDV.&nbsp;Garaže se daju u zakup u viđenom stanju na razdoblje od pet godina. Natječaj se provodi prikupljanjem pisanih ponu",
+      "link": "https://www.slavonski-brod.hr/vijesti/17562-grad-slavonski-brod-daje-u-zakup-14-gradskih-garaza",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/GRB.jpg"
+    },
+    {
+      "naslov": "Radno vrijeme TD Komunalac na blagdan Božića",
+      "datum": "18. 12. 2026.",
+      "kratki_opis": "TD Komunalac d.o.o. obavještava korisnike svojih usluga, da na blagdan Božića, u &nbsp; petak&nbsp;25. prosinca 2026. godine, neće obavljati odvoz otpada. Odvoz otpada predviđen rasporedom za petak, 25. 12. 2026., obavljat će se u subotu, 26. prosinca 2026. godine. Molimo korisnike za razumijevanje ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17561-radno-vrijeme-td-komunalac-na-blagdan-bozica",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/komunalac_resize.jpg"
+    },
+    {
+      "naslov": "Novi broj Glasnika donosi pregled godine na izmaku i Proračunski vodič za 2027. godinu",
+      "datum": "17. 12. 2026.",
+      "kratki_opis": "Kraj godine prilika je za osvrt na sve što je obilježilo Slavonski Brod, a upravo to donosi novo, blagdansko izdanje Informativnog glasila Grada Slavonskog Broda. Broj 63 ovih dana stiže u domove Brođana, a uz pregled najvažnijih projekata iz 2026. godine građani u njemu mogu pronaći i sve što treba",
+      "link": "https://www.slavonski-brod.hr/vijesti/17559-novi-broj-informativnog-glasila-grada-slavonskog-broda-donosi-pregled-godine-na-izmaku-i-proracunski-vodic-za-2027-godinu",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2860_resize.jpeg"
+    },
+    {
       "naslov": "Podrška najpotrebitijima uoči Božića: 20 obitelji primilo božićnice",
-      "datum": "11. 03. 2027.",
+      "datum": "17. 12. 2026.",
       "kratki_opis": "Uoči božićnih blagdana Grad Slavonski Brod nastavlja pružati podršku svojim najugroženijim sugrađanima. Tim je povodom danas u Velikoj vijećnici Grada održan prijem za 20 socijalno najugroženijih obitelji s područja grada, kojima je iz gradskog proračuna osigurana božićnica u iznosu od 200 eura po o",
       "link": "https://www.slavonski-brod.hr/vijesti/17556-podrska-najpotrebitijima-uoci-bozica-20-obitelji-primilo-bozicnice",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/close-up-mother-holding-daughters-hand_resize.jpg"
@@ -59,34 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Zamjenica gradonačelnika Marina Martić Puača danas je u Glazbenoj školi upriličila svečani prijem za bebe rođene tijekom 2026. godine i njihove roditelje. Tom je prigodom svim bebama rođenima ove godine uručena božićnica u iznosu od 100 eura – simbolična potpora najmlađim Brođanima i njihovim obitel",
       "link": "https://www.slavonski-brod.hr/vijesti/17547-gradonacelnik-duspara-priredio-svecani-prijem-za-bebe-rodene-2026-godine",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLPRIJEM_resize.jpeg"
-    },
-    {
-      "naslov": "Davoračko božićno kolo u Tvrđavi Brod: predavanje i nastup KUD-a „Matija Antun Relković&quot;",
-      "datum": "14. 12. 2026.",
-      "kratki_opis": "Edukacijsko-multimedijalni centar – Centar za nematerijalnu kulturnu baštinu u Tvrđavi Brod poziva sve zainteresirane na posljednji ovogodišnji program, posvećen jednom od najnovijih nematerijalnih kulturnih dobara Republike Hrvatske s područja Slavonije – Davoračkom božićnom kolu. Što je zapravo Da",
-      "link": "https://www.slavonski-brod.hr/vijesti/17548-davoracko-bozicno-kolo-u-tvrdavi-brod-predavanje-i-nastup-kud-a-matija-antun-relkovic",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/emc1.jpg"
-    },
-    {
-      "naslov": "Ansambl LADO održao Božićni koncert u crkvi Presvetoga Trojstva",
-      "datum": "14. 12. 2026.",
-      "kratki_opis": "U nedjelju, 13. prosinca, crkva Presvetoga Trojstva u Slavonskom Brodu bila je mjesto susreta s jednim od najvažnijih čuvara hrvatske tradicijske baštine – Ansamblom narodnih plesova i pjesama Hrvatske LADO, koji je Brođanima priredio svečani Božićni koncert. Koncert je započeo u 19:30 sati, a ulaz ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17546-ansambl-lado-odrzao-bozicni-koncert-u-crkvi-presvetoga-trojstva",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovnalado.jpeg"
-    },
-    {
-      "naslov": "Grad danas isplaćuje božićnice umirovljenicima i pomoć korisnicima inkluzivnog dodatka",
-      "datum": "11. 12. 2026.",
-      "kratki_opis": "Grad Slavonski Brod i ove godine provodi niz mjera kojima nastavlja svoju dugogodišnju praksu pružanja potpore najranjivijim sugrađanima. Isplaćena je jednokratna novčana pomoć za djecu i mlađe punoljetnike do 21. godine života, korisnike inkluzivnog dodatka – ukupno njih 418, svaka u iznosu od 50 e",
-      "link": "https://www.slavonski-brod.hr/vijesti/17542-grad-danas-isplacuje-bozicnice-umirovljenicima-i-pomoc-korisnicima-inkluzivnog-dodatka",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/BOR_resize.jpg"
-    },
-    {
-      "naslov": "Deset obitelji u blagdanskom ozračju dobilo opremu za bebe",
-      "datum": "11. 12. 2026.",
-      "kratki_opis": "Pred Božić je deset obitelji u Slavonskom Brodu dobilo poseban dar. Grad je danas nastavio s podjelom opreme za novorođenčad, a pakete im je, kao i dosad, uručila zamjenica gradonačelnika Marina Martić Puača. U vremenu darivanja i obiteljskog zajedništva ovakva pomoć dobiva i dodatnu vrijednost. Mno",
-      "link": "https://www.slavonski-brod.hr/vijesti/17544-deset-obitelji-u-blagdanskom-ozracju-dobilo-opremu-za-bebe",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNABEBE_resize.jpeg"
     }
   ],
   "manifestacije_aktualne": [
