@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-18 11:39 UTC
+// Zadnje skrapanje: 2026-12-19 11:05 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-18T11:39:40.166Z",
+    "zadnje_azuriranje": "2026-12-19T11:05:12.992Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,27 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Otkazana nedjeljna predstava „Kako je vilenjakinja spasila Božić”",
+      "datum": "18. 12. 2026.",
+      "kratki_opis": "Obavještavamo građane kako se najavljena predstava za djecu „Kako je vilenjakinja spasila Božić” , u izvedbi Kazališne družine Ivana Brlić-Mažuranić, koja se trebala održati u nedjelju, 20. prosinca, u 17 sati na Trgu Ivane Brlić-Mažuranić, nažalost otkazuje zbog bolesti članova kazališne družine. A",
+      "link": "https://www.slavonski-brod.hr/vijesti/17566-otkazana-nedjeljna-predstava-kako-je-vilenjakinja-spasila-bozic",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Naslovnica_otkazana_predstava.jpg"
+    },
+    {
+      "naslov": "Ne propustite zadnji vikend Adventa prije Božića",
+      "datum": "18. 12. 2026.",
+      "kratki_opis": "Posljednji vikend prije Božića Slavonski Brod dočekuje u punom adventskom ritmu. Od petka do nedjelje Trg Ivane Brlić-Mažuranić, Tvrđava Brod i Snježna kupola nude tradicijsko kolo, božićnu poeziju, klapsku pjesmu, tamburu i predstavu za najmlađe. Kome program nije dovoljan, može se zagrijati na kli",
+      "link": "https://www.slavonski-brod.hr/vijesti/17565-ne-propustite-zadnji-vikend-adventa-prije-bozica",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/obitelj_resize.jpg"
+    },
+    {
+      "naslov": "Blagdanska pomoć Grada onima kojima je najpotrebnija",
+      "datum": "18. 12. 2026.",
+      "kratki_opis": "Uoči božićnih blagdana Grad Slavonski Brod i ove je godine osigurao financijsku pomoć umirovljenicima s nižim primanjima, djeci i mladima s teškoćama te obiteljima i pojedincima koji se nalaze u težim životnim okolnostima. Cilj je barem malo olakšati svakodnevicu onima kojima je pomoć najpotrebnija ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17563-blagdanska-pomoc-grada-onima-kojima-je-najpotrebnija",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/beautiul-christmas-home-concept_resize.jpg"
+    },
     {
       "naslov": "Obilježena 35. obljetnica osnutka 157. brigade Hrvatske vojske",
       "datum": "18. 12. 2026.",
@@ -66,27 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Ministarstvo prostornoga uređenja, graditeljstva i državne imovine 4. prosinca 2026. godine donijelo je odluke o sufinanciranju projekata ugradnje dizala i uređaja za olakšan pristup slabo pokretnim osobama te projekata uređenja pročelja postojećih višestambenih i stambeno-poslovnih zgrada za 2026. ",
       "link": "https://www.slavonski-brod.hr/vijesti/17552-odobreno-13-projekata-u-slavonskom-brodu-za-ugradnju-dizala-i-uredenja-procelja-zgrada",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/LIFT_resize.jpg"
-    },
-    {
-      "naslov": "Grad uljepšao Božić djeci iz Kuće sretnih ciglica",
-      "datum": "16. 12. 2026.",
-      "kratki_opis": "Blagdansko vrijeme posebno je razdoblje u godini, obilježeno pažnjom i brigom za druge. Upravo u tom duhu Grad Slavonski Brod nastavlja lijepu tradiciju darivanja djece korisnika Centra za pružanje usluga u zajednici „Kuća sretnih ciglica“. I ove su godine za 70 djece osigurani poklon-bonovi u vrije",
-      "link": "https://www.slavonski-brod.hr/vijesti/17553-grad-uljepsao-bozic-djeci-iz-kuce-sretnih-ciglica",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/gift-boxes-red-christmas-ball-tree_resize.jpg"
-    },
-    {
-      "naslov": "Šest mladih obitelji dobilo gradsko zemljište za gradnju obiteljske kuće",
-      "datum": "15. 12. 2026.",
-      "kratki_opis": "U Velikoj vijećnici Gradske uprave danas su potpisani ugovori s mladim obiteljima koje su, nakon provedenog javnog natječaja za osnivanje prava građenja radi izgradnje obiteljske kuće, ostvarile pravo na gradnju na gradskom zemljištu. Pravo građenja dodijeljeno je za šest obitelji, a zemljišne česti",
-      "link": "https://www.slavonski-brod.hr/vijesti/17549-sest-mladih-obitelji-dobilo-gradsko-zemljiste-za-gradnju-obiteljske-kuce",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2846_resize.jpeg"
-    },
-    {
-      "naslov": "Najljepši dar 2026. godine: svečani prijem za bebe rođene ove godine",
-      "datum": "14. 12. 2026.",
-      "kratki_opis": "Zamjenica gradonačelnika Marina Martić Puača danas je u Glazbenoj školi upriličila svečani prijem za bebe rođene tijekom 2026. godine i njihove roditelje. Tom je prigodom svim bebama rođenima ove godine uručena božićnica u iznosu od 100 eura – simbolična potpora najmlađim Brođanima i njihovim obitel",
-      "link": "https://www.slavonski-brod.hr/vijesti/17547-gradonacelnik-duspara-priredio-svecani-prijem-za-bebe-rodene-2026-godine",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLPRIJEM_resize.jpeg"
     }
   ],
   "manifestacije_aktualne": [
