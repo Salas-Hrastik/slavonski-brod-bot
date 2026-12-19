@@ -6,7 +6,7 @@
 //   - nakon 5 pogrešnih pokušaja s iste mreže u 15 minuta prijava se blokira (pamti se samo sažetak IP adrese, 24 h)
 //   POST ?akcija=prijava {lozinka}   |   POST ?akcija=odjava
 //   GET  ?akcija=pregled&od=GGGG-MM-DD&do=GGGG-MM-DD   statistika za razdoblje
-//   GET  ?akcija=pitanja&od&do&q&nacin&jezik&kategorija&bez=1&stranica=1
+//   GET  ?akcija=pitanja&od&do&q&nacin&jezik&kategorija&ishod=bez|djelomicno|odgovoreno&svi=1&stranica=1
 //   GET  ?akcija=csv&...                                CSV (Excel, UTF-8 s BOM-om)
 //   POST ?akcija=ai   {od, do}                          AI analiza tema i preporuka (troši Anthropic kredit)
 import crypto from "node:crypto";
@@ -58,17 +58,27 @@ function razdoblje(q) {
   return { od: odD, do: doD };
 }
 
+// Stari zapisi (prije 9. 12. 2026., spremala su se samo pitanja bez odgovora) i automatske dnevne
+// provjere nemaju način unosa, pa se zadano ne broje; ?svi=1 ih uključuje.
+const SAMO_GOSTI = `nacin IS DISTINCT FROM 'nepoznato'`;
+
+// Ishod odgovora: „bez" = bot već na početku odgovora kaže da podatak nema (ili stari zapis bez teksta odgovora),
+// „djelomicno" = odgovorio je, ali dio podatka nedostaje
+const NEMA = String.raw`\ynemam\y|nije (upisan|naveden|popunjen|dostupn)|nisu (upisan|naveden|popunjen|dostupn)|ne raspolažem|ne mogu (potvrditi|pronaći)|i don'?t have|i do not have|no information (on|about)|not (listed|available) in my|habe (ich )?keine|liegen mir keine|nicht (verfügbar|hinterlegt)`.replace(/'/g, "''");
+const ISHOD = `(CASE WHEN NOT bez_podatka THEN 'odgovoreno' WHEN odgovor IS NULL OR left(odgovor, 250) ~* '${NEMA}' THEN 'bez' ELSE 'djelomicno' END)`;
+
 // WHERE za razdoblje i filtre → { where, params }
 function filtri(q, { sFiltrima = true } = {}) {
   const { od, do: doD } = razdoblje(q);
   const params = [od, doD];
   const uv = [`vrijeme >= ($1::date)::timestamp AT TIME ZONE '${TZ}'`, `vrijeme < (($2::date) + 1)::timestamp AT TIME ZONE '${TZ}'`];
+  if (q.svi !== '1') uv.push(SAMO_GOSTI);
   if (sFiltrima) {
     if (q.q) { params.push(`%${String(q.q).slice(0, 100)}%`); uv.push(`pitanje ILIKE $${params.length}`); }
     for (const k of ['nacin', 'jezik', 'kategorija', 'zemlja', 'uredaj', 'ruta']) {
       if (q[k]) { params.push(String(q[k]).slice(0, 30)); uv.push(`${k} = $${params.length}`); }
     }
-    if (q.bez === '1') uv.push('bez_podatka');
+    if (['odgovoreno', 'djelomicno', 'bez'].includes(q.ishod)) uv.push(`${ISHOD} = '${q.ishod}'`);
   }
   return { where: uv.join(' AND '), params, od, do: doD };
 }
@@ -80,10 +90,10 @@ async function pregled(sql, q) {
   const dana = Math.round((new Date(doD) - new Date(od)) / 864e5) + 1;
   const [ukupno, prethodno, poDanu, nacin, jezik, zemlja, uredaj, kategorija, ruta, objekti, kartice, sati, dani, najcesca, bez, klikovi, klikVrste] = await Promise.all([
     sql.query(`SELECT count(*)::int AS pitanja, count(DISTINCT razgovor)::int AS razgovori,
-        count(*) FILTER (WHERE bez_podatka)::int AS bez_podatka, count(*) FILTER (WHERE ruta = 'model')::int AS model,
+        count(*) FILTER (WHERE ${ISHOD} = 'bez')::int AS bez_podatka, count(*) FILTER (WHERE ${ISHOD} = 'djelomicno')::int AS djelomicno, count(*) FILTER (WHERE ruta = 'model')::int AS model,
         round(avg(trajanje_ms))::int AS prosjek_ms FROM pitanja WHERE ${where}`, params),
     sql.query(`SELECT count(*)::int AS pitanja FROM pitanja
-        WHERE vrijeme >= (($1::date) - ${dana})::timestamp AT TIME ZONE '${TZ}' AND vrijeme < ($1::date)::timestamp AT TIME ZONE '${TZ}'`, [od]),
+        WHERE vrijeme >= (($1::date) - ${dana})::timestamp AT TIME ZONE '${TZ}' AND vrijeme < ($1::date)::timestamp AT TIME ZONE '${TZ}'${q.svi === '1' ? '' : ' AND ' + SAMO_GOSTI}`, [od]),
     sql.query(`SELECT to_char(vrijeme AT TIME ZONE '${TZ}', 'YYYY-MM-DD') AS k, count(*)::int AS n FROM pitanja WHERE ${where} GROUP BY 1 ORDER BY 1`, params),
     grupa('nacin'), grupa('jezik'), grupa('zemlja'), grupa('uredaj'), grupa('kategorija'), grupa('ruta'),
     sql.query(`SELECT trim(o) AS k, count(*)::int AS n FROM pitanja, unnest(string_to_array(objekt, ',')) AS o WHERE ${where} AND objekt IS NOT NULL GROUP BY 1 ORDER BY 2 DESC LIMIT 20`, params),
@@ -91,7 +101,7 @@ async function pregled(sql, q) {
     sql.query(`SELECT extract(hour FROM vrijeme AT TIME ZONE '${TZ}')::int AS k, count(*)::int AS n FROM pitanja WHERE ${where} GROUP BY 1 ORDER BY 1`, params),
     sql.query(`SELECT extract(isodow FROM vrijeme AT TIME ZONE '${TZ}')::int AS k, count(*)::int AS n FROM pitanja WHERE ${where} GROUP BY 1 ORDER BY 1`, params),
     sql.query(`SELECT min(pitanje) AS k, count(*)::int AS n FROM pitanja WHERE ${where} GROUP BY lower(trim(pitanje)) ORDER BY 2 DESC LIMIT 25`, params),
-    sql.query(`SELECT to_char(vrijeme AT TIME ZONE '${TZ}', 'YYYY-MM-DD HH24:MI') AS vrijeme, pitanje, kategorija, jezik FROM pitanja WHERE ${where} AND bez_podatka ORDER BY vrijeme DESC LIMIT 50`, params),
+    sql.query(`SELECT to_char(vrijeme AT TIME ZONE '${TZ}', 'YYYY-MM-DD HH24:MI') AS vrijeme, pitanje, kategorija, jezik, ${ISHOD} AS ishod FROM pitanja WHERE ${where} AND bez_podatka ORDER BY vrijeme DESC LIMIT 50`, params),
     sql.query(`SELECT naziv AS k, count(*)::int AS n, count(*) FILTER (WHERE vrsta='karta')::int AS karta, count(*) FILTER (WHERE vrsta='web')::int AS web, count(*) FILTER (WHERE vrsta='telefon')::int AS telefon
         FROM klikovi WHERE vrijeme >= ($1::date)::timestamp AT TIME ZONE '${TZ}' AND vrijeme < (($2::date) + 1)::timestamp AT TIME ZONE '${TZ}' GROUP BY 1 ORDER BY 2 DESC LIMIT 20`, [od, doD]),
     sql.query(`SELECT vrsta AS k, count(*)::int AS n FROM klikovi WHERE vrijeme >= ($1::date)::timestamp AT TIME ZONE '${TZ}' AND vrijeme < (($2::date) + 1)::timestamp AT TIME ZONE '${TZ}' GROUP BY 1 ORDER BY 2 DESC`, [od, doD]),
@@ -102,7 +112,7 @@ async function pregled(sql, q) {
 async function pitanja(sql, q) {
   const { where, params } = filtri(q);
   const str = Math.max(1, parseInt(q.stranica || '1', 10));
-  const rows = await sql.query(`SELECT to_char(vrijeme AT TIME ZONE '${TZ}', 'YYYY-MM-DD HH24:MI') AS vrijeme, pitanje, nacin, jezik, zemlja, uredaj, kategorija, objekt, ruta, bez_podatka, kartice, trajanje_ms, redni_broj, odgovor
+  const rows = await sql.query(`SELECT to_char(vrijeme AT TIME ZONE '${TZ}', 'YYYY-MM-DD HH24:MI') AS vrijeme, pitanje, nacin, jezik, zemlja, uredaj, kategorija, objekt, ruta, ${ISHOD} AS ishod, kartice, trajanje_ms, redni_broj, odgovor
     FROM pitanja WHERE ${where} ORDER BY id DESC LIMIT 50 OFFSET ${(str - 1) * 50}`, params);
   const [{ n }] = await sql.query(`SELECT count(*)::int AS n FROM pitanja WHERE ${where}`, params);
   return { ukupno: n, stranica: str, stranica_ukupno: Math.max(1, Math.ceil(n / 50)), pitanja: rows };
@@ -110,9 +120,9 @@ async function pitanja(sql, q) {
 
 async function csv(sql, q, res) {
   const { where, params, od, do: doD } = filtri(q);
-  const rows = await sql.query(`SELECT to_char(vrijeme AT TIME ZONE '${TZ}', 'YYYY-MM-DD HH24:MI') AS vrijeme, pitanje, nacin, jezik, zemlja, uredaj, kategorija, objekt, ruta, bez_podatka, array_to_string(kartice, ' | ') AS kartice, trajanje_ms, redni_broj
+  const rows = await sql.query(`SELECT to_char(vrijeme AT TIME ZONE '${TZ}', 'YYYY-MM-DD HH24:MI') AS vrijeme, pitanje, nacin, jezik, zemlja, uredaj, kategorija, objekt, ruta, ${ISHOD} AS ishod, array_to_string(kartice, ' | ') AS kartice, trajanje_ms, redni_broj
     FROM pitanja WHERE ${where} ORDER BY id LIMIT 100000`, params);
-  const stupci = ['vrijeme', 'pitanje', 'nacin', 'jezik', 'zemlja', 'uredaj', 'kategorija', 'objekt', 'ruta', 'bez_podatka', 'kartice', 'trajanje_ms', 'redni_broj'];
+  const stupci = ['vrijeme', 'pitanje', 'nacin', 'jezik', 'zemlja', 'uredaj', 'kategorija', 'objekt', 'ruta', 'ishod', 'kartice', 'trajanje_ms', 'redni_broj'];
   const c = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
   const tijelo = '﻿' + stupci.join(';') + '\n' + rows.map(r => stupci.map(k => c(r[k] === true ? 'da' : r[k] === false ? 'ne' : r[k])).join(';')).join('\n');
   res.setHeader('Content-Type', 'text/csv; charset=utf-8');
@@ -123,17 +133,17 @@ async function csv(sql, q, res) {
 async function aiAnaliza(sql, q) {
   const p = await pregled(sql, q);
   const { where, params } = filtri(q, { sFiltrima: false });
-  const uzorak = await sql.query(`SELECT min(pitanje) AS pitanje, count(*)::int AS n, bool_or(bez_podatka) AS bez, min(jezik) AS jezik, min(nacin) AS nacin
+  const uzorak = await sql.query(`SELECT min(pitanje) AS pitanje, count(*)::int AS n, bool_or(${ISHOD} = 'bez') AS bez, bool_or(${ISHOD} = 'djelomicno') AS djelomicno, min(jezik) AS jezik, min(nacin) AS nacin
     FROM pitanja WHERE ${where} GROUP BY lower(trim(pitanje)) ORDER BY 2 DESC, 1 LIMIT 400`, params);
   if (!p.ukupno.pitanja) return { tekst: 'U odabranom razdoblju nema pitanja za analizu.' };
   const statistika = { razdoblje: `${p.od} – ${p.do}`, ukupno: p.ukupno, prethodno_razdoblje: p.prethodno, nacin_unosa: p.nacin, jezik: p.jezik, zemlja: p.zemlja, uredaj: p.uredaj, kategorija: p.kategorija, objekti: p.objekti, klikovi_na_kartice: p.klikovi, sati: p.sati, dani_u_tjednu: p.dani };
-  const popis = uzorak.map(r => `${r.n}× [${r.jezik || '?'}${r.nacin === 'glas' ? ', glas' : ''}${r.bez ? ', BEZ PODATKA' : ''}] ${r.pitanje}`).join('\n');
+  const popis = uzorak.map(r => `${r.n}× [${r.jezik || '?'}${r.nacin === 'glas' ? ', glas' : ''}${r.bez ? ', BEZ PODATKA' : r.djelomicno ? ', DJELOMIČNO' : ''}] ${r.pitanje}`).join('\n');
   const params2 = {
     model: 'claude-sonnet-5-5',
     max_tokens: 6000,
     output_config: { effort: 'medium' },
     system: 'Ti si analitičar za Turističku zajednicu područja „Slavonski Brod-Posavina”. Analiziraš anonimna pitanja koja gosti postavljaju AI turističkom informatoru (chatbotu) i pišeš sažet izvještaj na hrvatskom za donošenje marketinških odluka i unapređenje bota. Oslanjaj se isključivo na priložene brojke i pitanja; ne izmišljaj podatke, a gdje je uzorak premalen za zaključak, to reci. Ne pokušavaj identificirati osobe.',
-    messages: [{ role: 'user', content: `STATISTIKA (JSON):\n${JSON.stringify(statistika)}\n\nPITANJA (broj ponavljanja, jezik, način unosa, oznaka ako bot nije imao podatak):\n${popis}\n\nNapiši izvještaj u Markdownu s ovim dijelovima:\n1. **Ukratko** — 3–5 rečenica: obujam, trend u odnosu na prethodno razdoblje, najvažniji uvid.\n2. **Teme i potrebe gostiju** — glavne teme pitanja s približnim udjelom i primjerima.\n3. **Tko pita** — jezici, zemlje, uređaji, glas naspram tipkanja, kada pitaju (sati/dani).\n4. **Što bot ne zna** — praznine u bazi koje treba dopuniti (konkretni objekti i polja).\n5. **Preporuke za marketing** — 4–6 konkretnih, provedivih preporuka utemeljenih na podacima.\n6. **Preporuke za bota** — 3–5 poboljšanja (sadržaj, prijedlozi pitanja, jezici).` }],
+    messages: [{ role: 'user', content: `STATISTIKA (JSON):\n${JSON.stringify(statistika)}\n\nPITANJA (broj ponavljanja, jezik, način unosa, oznaka BEZ PODATKA ako bot nije znao odgovor ili DJELOMIČNO ako je nedostajao dio podatka):\n${popis}\n\nNapiši izvještaj u Markdownu s ovim dijelovima:\n1. **Ukratko** — 3–5 rečenica: obujam, trend u odnosu na prethodno razdoblje, najvažniji uvid.\n2. **Teme i potrebe gostiju** — glavne teme pitanja s približnim udjelom i primjerima.\n3. **Tko pita** — jezici, zemlje, uređaji, glas naspram tipkanja, kada pitaju (sati/dani).\n4. **Što bot ne zna** — praznine u bazi koje treba dopuniti (konkretni objekti i polja).\n5. **Preporuke za marketing** — 4–6 konkretnih, provedivih preporuka utemeljenih na podacima.\n6. **Preporuke za bota** — 3–5 poboljšanja (sadržaj, prijedlozi pitanja, jezici).` }],
   };
   const client = new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY?.trim() });
   let r;

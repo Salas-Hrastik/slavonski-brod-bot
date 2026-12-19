@@ -92,6 +92,7 @@ td.num{ text-align:right; font-variant-numeric:tabular-nums; }
         <label class="muted">od <input type="date" id="od"></label>
         <label class="muted">do <input type="date" id="do"></label>
         <button class="primary" id="osvjezi">Prikaži</button>
+        <label class="muted" title="Zapisi od 2. do 9. 12. 2026. (tada su se spremala samo pitanja bez odgovora) i automatska dnevna provjera rada bota"><input type="checkbox" id="svi"> uključi stare zapise i automatske provjere</label>
         <span id="status" class="muted"></span>
       </div>
     </div>
@@ -120,7 +121,7 @@ td.num{ text-align:right; font-variant-numeric:tabular-nums; }
     </div>
 
     <div class="card" style="margin-bottom:14px">
-      <div class="row" style="justify-content:space-between"><h2>Pitanja na koja bot nije imao podatak</h2><span class="muted" id="bez-n"></span></div>
+      <div class="row" style="justify-content:space-between"><h2>Pitanja na koja bot nije znao (potpun) odgovor</h2><span class="muted" id="bez-n"></span></div>
       <div class="scroll"><table id="bez"></table></div>
     </div>
 
@@ -140,7 +141,7 @@ td.num{ text-align:right; font-variant-numeric:tabular-nums; }
         <select id="f-nacin"><option value="">svi načini</option><option value="glas">glas</option><option value="tekst">tekst</option><option value="kategorija">kategorija</option><option value="prijedlog">prijedlog</option><option value="nepoznato">nepoznato</option></select>
         <select id="f-jezik"><option value="">svi jezici</option><option value="hr">hr</option><option value="en">en</option><option value="de">de</option></select>
         <select id="f-kategorija"><option value="">sve kategorije</option></select>
-        <label class="muted"><input type="checkbox" id="f-bez"> samo bez podatka</label>
+        <select id="f-ishod"><option value="">svi ishodi</option><option value="odgovoreno">odgovoreno</option><option value="djelomicno">djelomično odgovoreno</option><option value="bez">bot nije znao</option></select>
         <button id="trazi" class="primary">Traži</button>
         <button id="csv">Preuzmi CSV</button>
       </div>
@@ -160,6 +161,7 @@ const NAZIVI = {
   uredaj: { mobitel: '📱 mobitel', racunalo: '💻 računalo', tablet: 'tablet' },
   jezik: { hr: 'hrvatski', en: 'engleski', de: 'njemački' },
 };
+const ISHOD = { bez: '<span class="tag warn">bot nije znao</span>', djelomicno: '<span class="tag">djelomično</span>' };
 const DANI = ['', 'ponedjeljak', 'utorak', 'srijeda', 'četvrtak', 'petak', 'subota', 'nedjelja'];
 let stranica = 1;
 
@@ -171,7 +173,7 @@ async function api(params, opts = {}) {
   if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.greska || ('HTTP ' + r.status)); }
   return r;
 }
-function razdoblje() { return { od: $('od').value, do: $('do').value }; }
+function razdoblje() { return { od: $('od').value, do: $('do').value, ...($('svi').checked ? { svi: '1' } : {}) }; }
 function postaviDane(d) {
   const doD = new Date(), odD = new Date(Date.now() - (d - 1) * 864e5);
   const iso = x => new Date(x.getTime() - x.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
@@ -203,7 +205,7 @@ async function ucitaj() {
       kpi(fmt(u.pitanja), 'pitanja', promjena == null ? '<div class="d muted">nema podataka za prethodno razdoblje</div>' : `<div class="d ${promjena >= 0 ? 'up' : 'down'}">${promjena >= 0 ? '▲' : '▼'} ${Math.abs(promjena)} % u odnosu na prethodnih ${p.dana} dana</div>`) +
       kpi(fmt(u.razgovori), 'razgovora', `<div class="d muted">${u.razgovori ? (u.pitanja / u.razgovori).toFixed(1).replace('.', ',') : '—'} pitanja po razgovoru</div>`) +
       kpi(u.pitanja ? Math.round(glas / u.pitanja * 100) + ' %' : '—', 'pitanja izgovoreno glasom') +
-      kpi(fmt(u.bez_podatka), 'bez podatka u bazi', `<div class="d ${u.bez_podatka ? 'down' : 'muted'}">${u.pitanja ? Math.round(u.bez_podatka / u.pitanja * 100) : 0} % pitanja</div>`) +
+      kpi(fmt(u.bez_podatka), 'pitanja na koja bot nije znao odgovor', `<div class="d ${u.bez_podatka ? 'down' : 'muted'}">${u.pitanja ? Math.round(u.bez_podatka / u.pitanja * 100) : 0} % pitanja</div><div class="d muted">još ${fmt(u.djelomicno)} djelomično odgovoreno</div>`) +
       kpi(u.prosjek_ms ? (u.prosjek_ms / 1000).toFixed(1).replace('.', ',') + ' s' : '—', 'prosječno vrijeme odgovora');
     cols('poDanu', p.poDanu, r => `${r.k}: ${r.n}`);
     $('ax-od').textContent = p.od; $('ax-do').textContent = p.do;
@@ -214,8 +216,8 @@ async function ucitaj() {
     bars('dani', Array.from({ length: 7 }, (_, i) => ({ k: DANI[i + 1], n: (p.dani.find(x => x.k === i + 1) || {}).n || 0 })));
     $('klikovi').innerHTML = p.klikovi.length ? '<tr><th>Objekt</th><th>Ukupno</th><th>Karta</th><th>Web</th><th>Telefon</th></tr>' + p.klikovi.map(r => `<tr><td>${esc(r.k)}</td><td class="num">${r.n}</td><td class="num">${r.karta}</td><td class="num">${r.web}</td><td class="num">${r.telefon}</td></tr>`).join('') : '<tr><td class="muted">Još nema klikova u ovom razdoblju.</td></tr>';
     $('najcesca').innerHTML = p.najcesca.map(r => `<tr><td>${esc(r.k)}</td><td class="num">${r.n}</td></tr>`).join('') || '<tr><td class="muted">Nema podataka.</td></tr>';
-    $('bez-n').textContent = u.bez_podatka ? `zadnjih ${p.bez.length} od ${u.bez_podatka}` : '';
-    $('bez').innerHTML = p.bez.length ? '<tr><th>Vrijeme</th><th>Pitanje</th><th>Kategorija</th><th>Jezik</th></tr>' + p.bez.map(r => `<tr><td class="muted">${esc(r.vrijeme)}</td><td>${esc(r.pitanje)}</td><td>${esc(r.kategorija || '—')}</td><td>${esc(r.jezik)}</td></tr>`).join('') : '<tr><td class="muted">Nema takvih pitanja.</td></tr>';
+    $('bez-n').textContent = u.bez_podatka + u.djelomicno ? `zadnjih ${p.bez.length} od ${u.bez_podatka + u.djelomicno}` : '';
+    $('bez').innerHTML = p.bez.length ? '<tr><th>Vrijeme</th><th>Pitanje</th><th>Ishod</th><th>Kategorija</th><th>Jezik</th></tr>' + p.bez.map(r => `<tr><td class="muted">${esc(r.vrijeme)}</td><td>${esc(r.pitanje)}</td><td>${ISHOD[r.ishod] || ''}</td><td>${esc(r.kategorija || '—')}</td><td>${esc(r.jezik)}</td></tr>`).join('') : '<tr><td class="muted">Nema takvih pitanja.</td></tr>';
     const sel = $('f-kategorija'), cur = sel.value;
     sel.innerHTML = '<option value="">sve kategorije</option>' + p.kategorija.filter(x => x.k !== '—').map(x => `<option>${esc(x.k)}</option>`).join('');
     sel.value = cur;
@@ -225,13 +227,13 @@ async function ucitaj() {
 }
 
 function filtri() {
-  return { ...razdoblje(), q: $('q').value.trim(), nacin: $('f-nacin').value, jezik: $('f-jezik').value, kategorija: $('f-kategorija').value, bez: $('f-bez').checked ? '1' : '' };
+  return { ...razdoblje(), q: $('q').value.trim(), nacin: $('f-nacin').value, jezik: $('f-jezik').value, kategorija: $('f-kategorija').value, ishod: $('f-ishod').value };
 }
 async function ucitajPitanja() {
   const f = Object.fromEntries(Object.entries(filtri()).filter(([, v]) => v));
   const d = await (await api({ akcija: 'pitanja', stranica, ...f })).json();
   $('pitanja').innerHTML = d.pitanja.length ? '<tr><th>Vrijeme</th><th>Pitanje</th><th>Način</th><th>Jezik</th><th>Zemlja</th><th>Kategorija</th><th>Kartice</th></tr>' + d.pitanja.map(r =>
-    `<tr title="${esc((r.odgovor || '').slice(0, 300))}"><td class="muted" style="white-space:nowrap">${esc(r.vrijeme)}</td><td>${esc(r.pitanje)} ${r.bez_podatka ? '<span class="tag warn">bez podatka</span>' : ''}</td><td>${esc((NAZIVI.nacin[r.nacin] || r.nacin || '').replace(/^\S+ /, ''))}</td><td>${esc(r.jezik || '')}</td><td>${esc(r.zemlja || '—')}</td><td>${esc(r.kategorija || '—')}</td><td class="muted">${esc((r.kartice || []).slice(0, 3).join(', '))}</td></tr>`).join('') : '<tr><td class="muted">Nema pitanja za odabrane filtre.</td></tr>';
+    `<tr title="${esc((r.odgovor || '').slice(0, 300))}"><td class="muted" style="white-space:nowrap">${esc(r.vrijeme)}</td><td>${esc(r.pitanje)} ${ISHOD[r.ishod] || ''}</td><td>${esc((NAZIVI.nacin[r.nacin] || r.nacin || '').replace(/^\S+ /, ''))}</td><td>${esc(r.jezik || '')}</td><td>${esc(r.zemlja || '—')}</td><td>${esc(r.kategorija || '—')}</td><td class="muted">${esc((r.kartice || []).slice(0, 3).join(', '))}</td></tr>`).join('') : '<tr><td class="muted">Nema pitanja za odabrane filtre.</td></tr>';
   $('str').textContent = `stranica ${d.stranica} / ${d.stranica_ukupno} · ${fmt(d.ukupno)} pitanja`;
   $('prev').disabled = d.stranica <= 1; $('next').disabled = d.stranica >= d.stranica_ukupno;
 }
@@ -294,6 +296,7 @@ $('q').onkeydown = e => { if (e.key === 'Enter') $('trazi').click(); };
 $('prev').onclick = () => { stranica--; ucitajPitanja(); };
 $('next').onclick = () => { stranica++; ucitajPitanja(); };
 $('csv').onclick = preuzmiCSV;
+$('svi').onchange = () => ucitaj();
 $('ai-btn').onclick = aiAnaliza;
 postaviDane(30);
 // Postojeća sesija (kolačić) → ravno na podatke; inače obrazac za prijavu
