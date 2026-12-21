@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-20 11:15 UTC
+// Zadnje skrapanje: 2026-12-21 13:37 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-20T11:15:24.754Z",
+    "zadnje_azuriranje": "2026-12-21T13:37:13.452Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,20 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Večeras tradicionalni Božićni koncert brodskih udruga",
+      "datum": "21. 12. 2026.",
+      "kratki_opis": "U Glazbenoj školi u Slavonskom Brodu danas s početkom u 19.30 sati održava se tradicionalni Božićni koncert brodskih udruga. Organizatori su Grad Slavonski Brod i Kazališno-koncertna dvorana „Ivana Brlić-Mažuranić“. Pred publikom će se predstaviti pet sastava: Studio za moderni i klasični ples Brods",
+      "link": "https://www.slavonski-brod.hr/vijesti/17568-veceras-tradicionalni-bozicni-koncert-brodskih-udruga",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/balerina.jpeg"
+    },
+    {
+      "naslov": "Radno vrijeme TD Komunalac za blagdane",
+      "datum": "21. 12. 2026.",
+      "kratki_opis": "TD Komunalac obavještava svoje korisnike da RJ Higijena u petak, 25. prosinca 2026. godine, na blagdan Božića, neće obavljati odvoz otpada. Otpad koji se prema rasporedu trebao odvoziti toga dana odvozit će se dan kasnije, u subotu, 26. prosinca 2026. godine. Na blagdan Svetog Stjepana (Štefanje), u",
+      "link": "https://www.slavonski-brod.hr/vijesti/17567-radno-vrijeme-td-komunalac-za-blagdane",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/komunalac_resize.jpg"
+    },
     {
       "naslov": "Otkazana nedjeljna predstava „Kako je vilenjakinja spasila Božić”",
       "datum": "18. 12. 2026.",
@@ -73,20 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Uoči božićnih blagdana Grad Slavonski Brod nastavlja pružati podršku svojim najugroženijim sugrađanima. Tim je povodom danas u Velikoj vijećnici Grada održan prijem za 20 socijalno najugroženijih obitelji s područja grada, kojima je iz gradskog proračuna osigurana božićnica u iznosu od 200 eura po o",
       "link": "https://www.slavonski-brod.hr/vijesti/17556-podrska-najpotrebitijima-uoci-bozica-20-obitelji-primilo-bozicnice",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/close-up-mother-holding-daughters-hand_resize.jpg"
-    },
-    {
-      "naslov": "Gradonačelnik Duspara upućuje čestitku košarkašicama Broda na Savi na plasmanu na Final Four Kupa Hrvatske",
-      "datum": "17. 12. 2026.",
-      "kratki_opis": "Gradonačelnik Mirko Duspara upućuje čestitku košarkašicama Ženskog košarkaškog kluba Brod na Savi povodom velikog uspjeha i plasmana na završni turnir (Final Four) Kupa Hrvatske „Ružica Meglaj Rimac”. Brođanke su pred domaćom publikom u Sportskoj dvorani Vijuš ostvarile vrijednu pobjedu protiv ekipe",
-      "link": "https://www.slavonski-brod.hr/vijesti/17555-gradonacelnik-duspara-upucuje-cestitku-kosarkasicama-broda-na-savi-na-plasmanu-na-final-four-kupa-hrvatske",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/937275698_1967808197577223_6209117551947986796_n.jpg"
-    },
-    {
-      "naslov": "Odobreno 13 projekata u Slavonskom Brodu za ugradnju dizala i uređenja pročelja zgrada",
-      "datum": "16. 12. 2026.",
-      "kratki_opis": "Ministarstvo prostornoga uređenja, graditeljstva i državne imovine 4. prosinca 2026. godine donijelo je odluke o sufinanciranju projekata ugradnje dizala i uređaja za olakšan pristup slabo pokretnim osobama te projekata uređenja pročelja postojećih višestambenih i stambeno-poslovnih zgrada za 2026. ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17552-odobreno-13-projekata-u-slavonskom-brodu-za-ugradnju-dizala-i-uredenja-procelja-zgrada",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/LIFT_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
