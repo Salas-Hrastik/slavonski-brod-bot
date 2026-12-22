@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-21 13:37 UTC
+// Zadnje skrapanje: 2026-12-22 13:00 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-21T13:37:13.452Z",
+    "zadnje_azuriranje": "2026-12-22T13:00:16.172Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,20 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Pred mnogobrojnom publikom održan Božićni koncert brodskih udruga",
+      "datum": "22. 12. 2026.",
+      "kratki_opis": "Ples, zborska pjesma, tambure, harmonike i limena glazba ispunili su sinoć dvoranu Glazbene škole u Slavonskom Brodu, gdje je pred mnogobrojnom publikom održan tradicionalni Božićni koncert brodskih udruga. Koncert su organizirali Grad Slavonski Brod i Kazališno-koncertna dvorana „Ivana Brlić-Mažura",
+      "link": "https://www.slavonski-brod.hr/vijesti/17570-pred-mnogobrojnom-publikom-odrzan-bozicni-koncert-brodskih-udruga",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovna_resize.jpeg"
+    },
+    {
+      "naslov": "Tradicionalni blagdanski doručak za sve Brođanke i Brođane",
+      "datum": "22. 12. 2026.",
+      "kratki_opis": "Drage Brođanke i dragi Brođani, Badnjak je dan kada zastanemo, okupimo se i podsjetimo koliko nam znači biti zajedno. Zato vas Gradska uprava Grada Slavonskog Broda i ove godine od srca poziva na tradicionalni blagdanski doručak u četvrtak, 24. prosinca 2026., s početkom u 10:00 sati na Gradskoj trž",
+      "link": "https://www.slavonski-brod.hr/vijesti/17569-tradicionalni-blagdanski-dorucak-za-sve-brodanke-i-brodane",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/DORUCAK.png"
+    },
     {
       "naslov": "Večeras tradicionalni Božićni koncert brodskih udruga",
       "datum": "21. 12. 2026.",
@@ -73,20 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "TD Komunalac d.o.o. obavještava korisnike svojih usluga, da na blagdan Božića, u &nbsp; petak&nbsp;25. prosinca 2026. godine, neće obavljati odvoz otpada. Odvoz otpada predviđen rasporedom za petak, 25. 12. 2026., obavljat će se u subotu, 26. prosinca 2026. godine. Molimo korisnike za razumijevanje ",
       "link": "https://www.slavonski-brod.hr/vijesti/17561-radno-vrijeme-td-komunalac-na-blagdan-bozica",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/komunalac_resize.jpg"
-    },
-    {
-      "naslov": "Novi broj Glasnika donosi pregled godine na izmaku i Proračunski vodič za 2027. godinu",
-      "datum": "17. 12. 2026.",
-      "kratki_opis": "Kraj godine prilika je za osvrt na sve što je obilježilo Slavonski Brod, a upravo to donosi novo, blagdansko izdanje Informativnog glasila Grada Slavonskog Broda. Broj 63 ovih dana stiže u domove Brođana, a uz pregled najvažnijih projekata iz 2026. godine građani u njemu mogu pronaći i sve što treba",
-      "link": "https://www.slavonski-brod.hr/vijesti/17559-novi-broj-informativnog-glasila-grada-slavonskog-broda-donosi-pregled-godine-na-izmaku-i-proracunski-vodic-za-2027-godinu",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2860_resize.jpeg"
-    },
-    {
-      "naslov": "Podrška najpotrebitijima uoči Božića: 20 obitelji primilo božićnice",
-      "datum": "17. 12. 2026.",
-      "kratki_opis": "Uoči božićnih blagdana Grad Slavonski Brod nastavlja pružati podršku svojim najugroženijim sugrađanima. Tim je povodom danas u Velikoj vijećnici Grada održan prijem za 20 socijalno najugroženijih obitelji s područja grada, kojima je iz gradskog proračuna osigurana božićnica u iznosu od 200 eura po o",
-      "link": "https://www.slavonski-brod.hr/vijesti/17556-podrska-najpotrebitijima-uoci-bozica-20-obitelji-primilo-bozicnice",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/close-up-mother-holding-daughters-hand_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
