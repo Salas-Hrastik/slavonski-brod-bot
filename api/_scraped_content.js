@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-22 13:00 UTC
+// Zadnje skrapanje: 2026-12-23 12:44 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-22T13:00:16.172Z",
+    "zadnje_azuriranje": "2026-12-23T12:44:58.410Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,20 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Večeras Alan Hržica na glavnom trgu, a na Badnjak blagdanski doručak na tržnici",
+      "datum": "23. 12. 2026.",
+      "kratki_opis": "Advent u Slavonskom Brodu danas donosi koncert Alana Hržice, a sutra, na Badnjak, druženje uz blagdanski doručak na Gradskoj tržnici. Danas je ujedno posljednja prilika za posjet Snježnoj kupoli, Kući Djeda Božićnjaka i božićnim sadržajima u Tvrđavi Brod. Koncert Alana Hržice počinje večeras u 20 sa",
+      "link": "https://www.slavonski-brod.hr/vijesti/17574-veceras-alan-hrzica-na-glavnom-trgu-a-na-badnjak-blagdanski-dorucak-na-trznici",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/curica_resize.jpg"
+    },
+    {
+      "naslov": "Konačna lista prvenstva za dodjelu potpore studentima Grada Slavonskog Broda za akademsku godinu 2026./2027.",
+      "datum": "23. 12. 2026.",
+      "kratki_opis": "Nakon provedenog postupka Natječaja za dodjelu potpore studentima sa područja grada Slavonskoga Broda za akademsku 2026./2027. godinu, Grad Slavonski Brod objavljuje konačnu listu prvenstva i čestita svim studentima i studenticama dobitnicima gradske stipendije. Popis studenata se nalazi u prilogu: ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17573-konacna-lista-prvenstva-za-dodjelu-potpore-studentima-grada-slavonskog-broda-za-akademsku-godinu-2026-2028",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/vizaul.png"
+    },
     {
       "naslov": "Pred mnogobrojnom publikom održan Božićni koncert brodskih udruga",
       "datum": "22. 12. 2026.",
@@ -73,20 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Polaganjem vijenca i paljenjem svijeća kod Spomenika poginulim braniteljima u Slavonskom Brodu danas je obilježena 35. obljetnica osnutka 157. brigade Hrvatske vojske, postrojbe koja ima posebno mjesto u povijesti Domovinskog rata i obrani hrvatske slobode. Okupljeni sudionici obilježavanja odali su",
       "link": "https://www.slavonski-brod.hr/vijesti/17564-obiljezena-35-obljetnica-osnutka-157-brigade-hrvatske-vojske",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2908_resize.jpeg"
-    },
-    {
-      "naslov": "Grad Slavonski Brod daje u zakup 14 gradskih garaža",
-      "datum": "18. 12. 2026.",
-      "kratki_opis": "Raspisan je javni natječaj za zakup 14 garaža u vlasništvu Grada Slavonskog Broda. Početne cijene mjesečnog zakupa kreću se od 28 do 42 eura, a na ponuđeni iznos obračunava se PDV.&nbsp;Garaže se daju u zakup u viđenom stanju na razdoblje od pet godina. Natječaj se provodi prikupljanjem pisanih ponu",
-      "link": "https://www.slavonski-brod.hr/vijesti/17562-grad-slavonski-brod-daje-u-zakup-14-gradskih-garaza",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/GRB.jpg"
-    },
-    {
-      "naslov": "Radno vrijeme TD Komunalac na blagdan Božića",
-      "datum": "18. 12. 2026.",
-      "kratki_opis": "TD Komunalac d.o.o. obavještava korisnike svojih usluga, da na blagdan Božića, u &nbsp; petak&nbsp;25. prosinca 2026. godine, neće obavljati odvoz otpada. Odvoz otpada predviđen rasporedom za petak, 25. 12. 2026., obavljat će se u subotu, 26. prosinca 2026. godine. Molimo korisnike za razumijevanje ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17561-radno-vrijeme-td-komunalac-na-blagdan-bozica",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/komunalac_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
