@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-23 12:44 UTC
+// Zadnje skrapanje: 2026-12-24 12:51 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-23T12:44:58.410Z",
+    "zadnje_azuriranje": "2026-12-24T12:51:16.598Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,20 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Božićna čestitka gradonačelnika Mirka Duspare",
+      "datum": "24. 12. 2026.",
+      "kratki_opis": "Drage Brođanke i Brođani, blagdansko vrijeme poziva nas da zastanemo i s više pažnje pogledamo ono što nam svakodnevica često zakloni: zdravlje, toplinu obitelji, dobre susjede, siguran povratak kući i mir grada u kojem živimo. O tim vrijednostima rijetko govorimo, a upravo one našem životu daju smi",
+      "link": "https://www.slavonski-brod.hr/vijesti/17572-bozicna-cestitka-gradonacelnika-mirka-duspare",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Gradonacelnik_cestitka1.jpg"
+    },
+    {
+      "naslov": "Blagdanski doručak i ove godine okupio građane na Gradskoj tržnici",
+      "datum": "24. 12. 2026.",
+      "kratki_opis": "Danas je, na Badnjak, na Gradskoj tržnici održan tradicionalni blagdanski doručak, koji je i ove godine okupio Brođanke i Brođane za zajedničkim stolom u organizaciji Gradske uprave Grada Slavonskog Broda. Druženje je počelo u 10 sati, uz topao razgovor i iskrene čestitke među obiteljima, prijatelji",
+      "link": "https://www.slavonski-brod.hr/vijesti/17576-blagdanski-dorucak-i-ove-godine-okupio-gradane-na-gradskoj-trznici",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNARIBICE_resize.jpeg"
+    },
     {
       "naslov": "Večeras Alan Hržica na glavnom trgu, a na Badnjak blagdanski doručak na tržnici",
       "datum": "23. 12. 2026.",
@@ -73,20 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Posljednji vikend prije Božića Slavonski Brod dočekuje u punom adventskom ritmu. Od petka do nedjelje Trg Ivane Brlić-Mažuranić, Tvrđava Brod i Snježna kupola nude tradicijsko kolo, božićnu poeziju, klapsku pjesmu, tamburu i predstavu za najmlađe. Kome program nije dovoljan, može se zagrijati na kli",
       "link": "https://www.slavonski-brod.hr/vijesti/17565-ne-propustite-zadnji-vikend-adventa-prije-bozica",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/obitelj_resize.jpg"
-    },
-    {
-      "naslov": "Blagdanska pomoć Grada onima kojima je najpotrebnija",
-      "datum": "18. 12. 2026.",
-      "kratki_opis": "Uoči božićnih blagdana Grad Slavonski Brod i ove je godine osigurao financijsku pomoć umirovljenicima s nižim primanjima, djeci i mladima s teškoćama te obiteljima i pojedincima koji se nalaze u težim životnim okolnostima. Cilj je barem malo olakšati svakodnevicu onima kojima je pomoć najpotrebnija ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17563-blagdanska-pomoc-grada-onima-kojima-je-najpotrebnija",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/beautiul-christmas-home-concept_resize.jpg"
-    },
-    {
-      "naslov": "Obilježena 35. obljetnica osnutka 157. brigade Hrvatske vojske",
-      "datum": "18. 12. 2026.",
-      "kratki_opis": "Polaganjem vijenca i paljenjem svijeća kod Spomenika poginulim braniteljima u Slavonskom Brodu danas je obilježena 35. obljetnica osnutka 157. brigade Hrvatske vojske, postrojbe koja ima posebno mjesto u povijesti Domovinskog rata i obrani hrvatske slobode. Okupljeni sudionici obilježavanja odali su",
-      "link": "https://www.slavonski-brod.hr/vijesti/17564-obiljezena-35-obljetnica-osnutka-157-brigade-hrvatske-vojske",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2908_resize.jpeg"
     }
   ],
   "manifestacije_aktualne": [
