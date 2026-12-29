@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-28 14:54 UTC
+// Zadnje skrapanje: 2026-12-29 14:01 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-28T14:54:08.562Z",
+    "zadnje_azuriranje": "2026-12-29T14:01:23.265Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://www.tzgsb.hr/static/json/restorani.json",
@@ -18,6 +18,48 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Nove korisničke kartice Komunalca: Što se mijenja pri kupnji žutih vrećica i kako se zapravo plaća odvoz otpada?",
+      "datum": "29. 12. 2026.",
+      "kratki_opis": "Sustav gospodarenja otpadom u Hrvatskoj temelji se na zakonskoj obvezi plaćanja fiksnog i varijabilnog dijela usluge, no način na koji gradovi oblikuju račune za građane značajno se razlikuje. Dok u većini hrvatskih gradova, poput Rijeke, Splita ili Varaždina, građani varijabilni dio plaćaju po svak",
+      "link": "https://www.slavonski-brod.hr/vijesti/17583-nove-korisnicke-kartice-komunalca-sto-se-mijenja-pri-kupnji-zutih-vrecica-i-kako-se-zapravo-placa-odvoz-otpada",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovnica_razvrstavanje_otpada_16x9.png"
+    },
+    {
+      "naslov": "Privremena regulacija prometa za doček Nove 2027. godine",
+      "datum": "29. 12. 2026.",
+      "kratki_opis": "Obavještavamo građane da će zbog programa dočeka Nove 2027. godine na Trgu Ivane Brlić-Mažuranić privremeno biti zatvorene pojedine prometnice u Slavonskom Brodu. Promet će biti zatvoren od 31. prosinca 2026. godine u 20:00 sati do 1. siječnja 2027. godine u 04:00 sata na sljedećim lokacijama: dio U",
+      "link": "https://www.slavonski-brod.hr/vijesti/17582-privremena-regulacija-prometa-za-docek-nove-2027-godine",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_3408_resize.jpg"
+    },
+    {
+      "naslov": "Obavijest o odvozu otpada i radnom vremenu reciklažnih dvorišta na Novu godinu",
+      "datum": "29. 12. 2026.",
+      "kratki_opis": "Obavještavaju se građani kako na blagdan Nove godine, u petak, 1. siječnja 2027. godine, neće biti organiziran odvoz komunalnog otpada. Odvoz otpada koji je prema redovitom rasporedu predviđen za petak obavljat će se u subotu, 2. siječnja 2027. godine. Također, na blagdan Nove godine neće raditi rec",
+      "link": "https://www.slavonski-brod.hr/vijesti/17581-obavijest-o-odvozu-otpada-i-radnom-vremenu-reciklaznih-dvorista-na-novu-godinu",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/DJI_20250603083714_0157_Da.jpg"
+    },
+    {
+      "naslov": "Potpisani ugovori o stipendiranju s 30 novih studenata",
+      "datum": "29. 12. 2026.",
+      "kratki_opis": "Grad Slavonski Brod nastavlja ulagati u obrazovanje i budućnost mladih. Nakon provedenog natječaja za dodjelu studentskih stipendija, na koji je pristiglo 97 prijava, danas su svečano potpisani ugovori s 30 novih gradskih stipendista. Studente je tom prigodom primila zamjenica gradonačelnika Marina ",
+      "link": "https://www.slavonski-brod.hr/vijesti/17580-potpisani-ugovori-o-stipendiranju-s-30-novih-studenata",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2995_resize.jpeg"
+    },
+    {
+      "naslov": "Blagdanski ukrasi donijeli priznanja obrtnicima i obiteljima",
+      "datum": "29. 12. 2026.",
+      "kratki_opis": "Slavonski Brod i okolna mjesta i ove su godine zasjali u božićnom ruhu. Iza svjetala, vijenaca i maštovito uređenih izloga stoje brojni sati rada naših sugrađana, obrtnika i poduzetnika, a Turistička zajednica područja Slavonski Brod – Posavina najuspješnijima je i ovaj put odala priznanje. Nagrađen",
+      "link": "https://www.slavonski-brod.hr/vijesti/17579-blagdanski-ukrasi-donijeli-priznanja-obrtnicima-i-obiteljima",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovnaturist.jpeg"
+    },
+    {
+      "naslov": "Slavonski Brod u novu godinu ulazi uz dva dočeka i puno pjesme",
+      "datum": "28. 12. 2026.",
+      "kratki_opis": "Blagdansko ozračje u Slavonskom Brodu bliži se svom vrhuncu, a posljednji tjedan 2026. godine donosi i završne pripreme za ispraćaj stare i doček Nove godine. Ovogodišnje slavlje obilježit će dva dočeka – jedan namijenjen najmlađima, a drugi svim građanima i posjetiteljima koji će ulazak u novu godi",
+      "link": "https://www.slavonski-brod.hr/vijesti/17577-slavonski-brod-u-novu-godinu-ulazi-uz-dva-doceka-i-puno-pjesme",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Tomislav_Bralic_i_klapa_Intrade_-_2026_Danijela_Pedisic_1_resize.jpg"
+    },
     {
       "naslov": "Božićna čestitka gradonačelnika Mirka Duspare",
       "datum": "24. 12. 2026.",
@@ -45,48 +87,6 @@ export const scrapedContent = {
       "kratki_opis": "Nakon provedenog postupka Natječaja za dodjelu potpore studentima sa područja grada Slavonskoga Broda za akademsku 2026./2027. godinu, Grad Slavonski Brod objavljuje konačnu listu prvenstva i čestita svim studentima i studenticama dobitnicima gradske stipendije. Popis studenata se nalazi u prilogu: ",
       "link": "https://www.slavonski-brod.hr/vijesti/17573-konacna-lista-prvenstva-za-dodjelu-potpore-studentima-grada-slavonskog-broda-za-akademsku-godinu-2026-2028",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/vizaul.png"
-    },
-    {
-      "naslov": "Pred mnogobrojnom publikom održan Božićni koncert brodskih udruga",
-      "datum": "22. 12. 2026.",
-      "kratki_opis": "Ples, zborska pjesma, tambure, harmonike i limena glazba ispunili su sinoć dvoranu Glazbene škole u Slavonskom Brodu, gdje je pred mnogobrojnom publikom održan tradicionalni Božićni koncert brodskih udruga. Koncert su organizirali Grad Slavonski Brod i Kazališno-koncertna dvorana „Ivana Brlić-Mažura",
-      "link": "https://www.slavonski-brod.hr/vijesti/17570-pred-mnogobrojnom-publikom-odrzan-bozicni-koncert-brodskih-udruga",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovna_resize.jpeg"
-    },
-    {
-      "naslov": "Tradicionalni blagdanski doručak za sve Brođanke i Brođane",
-      "datum": "22. 12. 2026.",
-      "kratki_opis": "Drage Brođanke i dragi Brođani, Badnjak je dan kada zastanemo, okupimo se i podsjetimo koliko nam znači biti zajedno. Zato vas Gradska uprava Grada Slavonskog Broda i ove godine od srca poziva na tradicionalni blagdanski doručak u četvrtak, 24. prosinca 2026., s početkom u 10:00 sati na Gradskoj trž",
-      "link": "https://www.slavonski-brod.hr/vijesti/17569-tradicionalni-blagdanski-dorucak-za-sve-brodanke-i-brodane",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/DORUCAK.png"
-    },
-    {
-      "naslov": "Večeras tradicionalni Božićni koncert brodskih udruga",
-      "datum": "21. 12. 2026.",
-      "kratki_opis": "U Glazbenoj školi u Slavonskom Brodu danas s početkom u 19.30 sati održava se tradicionalni Božićni koncert brodskih udruga. Organizatori su Grad Slavonski Brod i Kazališno-koncertna dvorana „Ivana Brlić-Mažuranić“. Pred publikom će se predstaviti pet sastava: Studio za moderni i klasični ples Brods",
-      "link": "https://www.slavonski-brod.hr/vijesti/17568-veceras-tradicionalni-bozicni-koncert-brodskih-udruga",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/balerina.jpeg"
-    },
-    {
-      "naslov": "Radno vrijeme TD Komunalac za blagdane",
-      "datum": "21. 12. 2026.",
-      "kratki_opis": "TD Komunalac obavještava svoje korisnike da RJ Higijena u petak, 25. prosinca 2026. godine, na blagdan Božića, neće obavljati odvoz otpada. Otpad koji se prema rasporedu trebao odvoziti toga dana odvozit će se dan kasnije, u subotu, 26. prosinca 2026. godine. Na blagdan Svetog Stjepana (Štefanje), u",
-      "link": "https://www.slavonski-brod.hr/vijesti/17567-radno-vrijeme-td-komunalac-za-blagdane",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/komunalac_resize.jpg"
-    },
-    {
-      "naslov": "Otkazana nedjeljna predstava „Kako je vilenjakinja spasila Božić”",
-      "datum": "18. 12. 2026.",
-      "kratki_opis": "Obavještavamo građane kako se najavljena predstava za djecu „Kako je vilenjakinja spasila Božić” , u izvedbi Kazališne družine Ivana Brlić-Mažuranić, koja se trebala održati u nedjelju, 20. prosinca, u 17 sati na Trgu Ivane Brlić-Mažuranić, nažalost otkazuje zbog bolesti članova kazališne družine. A",
-      "link": "https://www.slavonski-brod.hr/vijesti/17566-otkazana-nedjeljna-predstava-kako-je-vilenjakinja-spasila-bozic",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Naslovnica_otkazana_predstava.jpg"
-    },
-    {
-      "naslov": "Ne propustite zadnji vikend Adventa prije Božića",
-      "datum": "18. 12. 2026.",
-      "kratki_opis": "Posljednji vikend prije Božića Slavonski Brod dočekuje u punom adventskom ritmu. Od petka do nedjelje Trg Ivane Brlić-Mažuranić, Tvrđava Brod i Snježna kupola nude tradicijsko kolo, božićnu poeziju, klapsku pjesmu, tamburu i predstavu za najmlađe. Kome program nije dovoljan, može se zagrijati na kli",
-      "link": "https://www.slavonski-brod.hr/vijesti/17565-ne-propustite-zadnji-vikend-adventa-prije-bozica",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/obitelj_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
