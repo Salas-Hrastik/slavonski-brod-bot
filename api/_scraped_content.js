@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-30 07:56 UTC
+// Zadnje skrapanje: 2026-12-30 07:58 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (WordPress API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-30T07:56:23.285Z",
+    "zadnje_azuriranje": "2026-12-30T07:58:06.049Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://tzgsb.hr/restorani/",
@@ -422,18 +422,7 @@ export const scrapedContent = {
     },
     {
       "objekt": "Gradska knjižnica Slavonski Brod",
-      "dvorana": "",
-      "kapacitet": 50,
-      "adresa": "Trg Stjepana Miletića 2, 35 000 Slavonski Brod",
-      "telefon": "+385 91 613 77 44",
-      "email": "ravnatelj@gksb.hr",
-      "web": "https://gksb.hr/",
-      "slika": "https://tzgsb.hr/wp-content/uploads/2026/11/Gradskaknjiznica-multimedijalna-dvorana-640x424.jpg",
-      "karta": "https://www.google.com/maps/search/?api=1&query=Gradska%20knji%C5%BEnica%20Slavonski%20Brod%20Trg%20Stjepana%20Mileti%C4%87a%202%2035%20000%20Slavonski%20Brod"
-    },
-    {
-      "objekt": "Gradska knjižnica Slavonski Brod",
-      "dvorana": "",
+      "dvorana": "Mala dvorana",
       "kapacitet": 20,
       "adresa": "Trg Stjepana Miletića 2, 35 000 Slavonski Brod",
       "telefon": "+385 91 613 77 44",
@@ -444,7 +433,18 @@ export const scrapedContent = {
     },
     {
       "objekt": "Gradska knjižnica Slavonski Brod",
-      "dvorana": "",
+      "dvorana": "Multimedijalna dvorana",
+      "kapacitet": 50,
+      "adresa": "Trg Stjepana Miletića 2, 35 000 Slavonski Brod",
+      "telefon": "+385 91 613 77 44",
+      "email": "ravnatelj@gksb.hr",
+      "web": "https://gksb.hr/",
+      "slika": "https://tzgsb.hr/wp-content/uploads/2026/11/Gradskaknjiznica-multimedijalna-dvorana-640x424.jpg",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Gradska%20knji%C5%BEnica%20Slavonski%20Brod%20Trg%20Stjepana%20Mileti%C4%87a%202%2035%20000%20Slavonski%20Brod"
+    },
+    {
+      "objekt": "Gradska knjižnica Slavonski Brod",
+      "dvorana": "Velika dvorana",
       "kapacitet": 100,
       "adresa": "Trg Stjepana Miletića 2, 35 000 Slavonski Brod",
       "telefon": "+385 91 613 77 44",
@@ -499,18 +499,7 @@ export const scrapedContent = {
     },
     {
       "objekt": "Hrvatska gospodarska komora - Županijska komora Slavonski Brod",
-      "dvorana": "",
-      "kapacitet": 90,
-      "adresa": "Matije Mesića 9, 35 000 Slavonski Brod",
-      "telefon": "+385 35 448 583",
-      "email": "hgksb@hgk.hr",
-      "web": "https://hgk.hr/zupanijska-komora-slavonski-brod",
-      "slika": "https://tzgsb.hr/wp-content/uploads/2026/11/Zupanijska-komora-velika-dvorana-640x480.jpg",
-      "karta": "https://www.google.com/maps/search/?api=1&query=Hrvatska%20gospodarska%20komora%20-%20%C5%BDupanijska%20komora%20Slavonski%20Brod%20Matije%20Mesi%C4%87a%209%2035%20000%20Slavonski%20Brod"
-    },
-    {
-      "objekt": "Hrvatska gospodarska komora - Županijska komora Slavonski Brod",
-      "dvorana": "",
+      "dvorana": "Mala dvorana",
       "kapacitet": 20,
       "adresa": "Matije Mesića 9, 35 000 Slavonski Brod",
       "telefon": "+385 35 448 583",
@@ -521,13 +510,24 @@ export const scrapedContent = {
     },
     {
       "objekt": "Hrvatska gospodarska komora - Županijska komora Slavonski Brod",
-      "dvorana": "",
+      "dvorana": "Mala dvorana",
       "kapacitet": 40,
       "adresa": "Matije Mesića 9, 35 000 Slavonski Brod",
       "telefon": "+385 35 448 583",
       "email": "hgksb@hgk.hr",
       "web": "https://hgk.hr/zupanijska-komora-slavonski-brod",
       "slika": "https://tzgsb.hr/wp-content/uploads/2026/11/Zupanijska-komora-mala-dvorana-1-640x241.jpg",
+      "karta": "https://www.google.com/maps/search/?api=1&query=Hrvatska%20gospodarska%20komora%20-%20%C5%BDupanijska%20komora%20Slavonski%20Brod%20Matije%20Mesi%C4%87a%209%2035%20000%20Slavonski%20Brod"
+    },
+    {
+      "objekt": "Hrvatska gospodarska komora - Županijska komora Slavonski Brod",
+      "dvorana": "Velika dvorana",
+      "kapacitet": 90,
+      "adresa": "Matije Mesića 9, 35 000 Slavonski Brod",
+      "telefon": "+385 35 448 583",
+      "email": "hgksb@hgk.hr",
+      "web": "https://hgk.hr/zupanijska-komora-slavonski-brod",
+      "slika": "https://tzgsb.hr/wp-content/uploads/2026/11/Zupanijska-komora-velika-dvorana-640x480.jpg",
       "karta": "https://www.google.com/maps/search/?api=1&query=Hrvatska%20gospodarska%20komora%20-%20%C5%BDupanijska%20komora%20Slavonski%20Brod%20Matije%20Mesi%C4%87a%209%2035%20000%20Slavonski%20Brod"
     },
     {
@@ -2417,27 +2417,27 @@ export const scrapedContent = {
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/240930_Smjernice_upravljanje_dest.pdf"
     },
     {
-      "naslov": "Strategija razvoja održivog turizma do 2030. godine donesena na 14. izvanrednoj sjednici 16. prosinca 2022. (Više)",
+      "naslov": "Strategija razvoja održivog turizma do 2030. godine donesena na 14. izvanrednoj sjednici 16. prosinca 2022.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/STRATEGIJA_RAZVOJA_ODRZIVOG_TURIZMA_2030.pdf"
     },
     {
-      "naslov": "Strateški marketinški plan turizma Slavonije s planom brendiranja za razdoblje 2019.-2025. (Više)",
+      "naslov": "Strateški marketinški plan turizma Slavonije s planom brendiranja za razdoblje 2019.-2025.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Strateski_master_plan_SLAVONIJA.pdf"
     },
     {
-      "naslov": "Strategija razvoja turizma i marketinški plan za Brodsko-posavsku županiju do 2030. (Više)",
+      "naslov": "Strategija razvoja turizma i marketinški plan za Brodsko-posavsku županiju do 2030.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Strategija-razvoja-turizma-i-marketinski-plan-za-Brodsko-posavsku-zupaniju-do-2030.god_.pdf"
     },
     {
-      "naslov": "Marketinški plan turizma Brodsko-posavske županije 2019.-2025. (Više)",
+      "naslov": "Marketinški plan turizma Brodsko-posavske županije 2019.-2025.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Strateski_marketinski_plan_Brodsko_posavska.pdf"
     },
     {
-      "naslov": "Smart City Strategija Slavonskog Broda 2021.-2027. (Više)",
+      "naslov": "Smart City Strategija Slavonskog Broda 2021.-2027.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Smart_city_strategija_Grada_SB_2021-2027pdf.pdf"
     },
     {
-      "naslov": "Strateške smjernice turističkog razvoja turističke destinacije \"Slavonski Brod-Posavina\" do 2030. (Više)",
+      "naslov": "Strateške smjernice turističkog razvoja turističke destinacije \"Slavonski Brod-Posavina\" do 2030.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Strateske_smjerice_turistickog_razvoja.pdf"
     },
     {
@@ -2445,35 +2445,35 @@ export const scrapedContent = {
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Plan-upravljanja-turizmom-Slavonski-Brod-Posavina.pdf"
     },
     {
-      "naslov": "Akcijski plan razvoja eno-gastro turizma na području turističke destinacije \"Slavonski Brod-Posavina\" (Više)",
+      "naslov": "Akcijski plan razvoja eno-gastro turizma na području turističke destinacije \"Slavonski Brod-Posavina\"",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Institut_za_turizam_akcijski_plan_Enogastronomija_2023_finalno_PDF.pdf"
     },
     {
-      "naslov": "Akcijski plan razvoja kulturnog turizma na području turističke destinacije \"Slavonski Brod-Posavina\" (Više)",
+      "naslov": "Akcijski plan razvoja kulturnog turizma na području turističke destinacije \"Slavonski Brod-Posavina\"",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Institut_za_turizam_akcijski_plan_kulturnog_turizma_finalno_PDF.pdf"
     },
     {
-      "naslov": "Turistički master plan za grad Slavonski Brod (Više)",
+      "naslov": "Turistički master plan za grad Slavonski Brod",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/TMP_Slavonski_Brod_finalni_dokument.pdf"
     },
     {
-      "naslov": "Akcijski plan razvoja turizma Slavonskog Broda (Više)",
+      "naslov": "Akcijski plan razvoja turizma Slavonskog Broda",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Akcijski_plan_SB_rujan_2011_finalni.pdf"
     },
     {
-      "naslov": "Akcijski plan prilagodbe turističkog upravljanja u kriznoj situaciji izazvanoj pandemijom C19 (Više)",
+      "naslov": "Akcijski plan prilagodbe turističkog upravljanja u kriznoj situaciji izazvanoj pandemijom C19",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Akcijski_plan_korona_finalni_15_12_2020.pdf"
     },
     {
-      "naslov": "Analiza i procjena potencijala i uloge obiteljskog smještaja u razvoju turizma Ekonomskog fakulteta (Više)",
+      "naslov": "Analiza i procjena potencijala i uloge obiteljskog smještaja u razvoju turizma Ekonomskog fakulteta",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Analiza-Ekonomskog-fakulteta.pdf"
     },
     {
-      "naslov": "Analiza stanja u turističkoj destinaciji \"Slavonski Brod-Posavina\" Instituta za turizam (Više)",
+      "naslov": "Analiza stanja u turističkoj destinaciji \"Slavonski Brod-Posavina\" Instituta za turizam",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Analiza-Instituta-za-turizam.pdf"
     },
     {
-      "naslov": "Priručnik o pristupačnosti u turizmu (Više)",
+      "naslov": "Priručnik o pristupačnosti u turizmu",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Prirucnik-o-pristupacnosti-u-turizmu.pdf"
     }
   ],
@@ -2511,11 +2511,11 @@ export const scrapedContent = {
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Odluka-o-visini-turisticke-pristojbe-na-podrucju-Brodsko-posavske-zupanije-za-2022.-godinu.pdf"
     },
     {
-      "naslov": "Izvješće o provedenom javnom savjetovanju o Nacrtu Prijedloga plana upravljanja destinacijom \"Slavonski Brod-Posavina\" za razdoblje 2025.-2029. (Više)",
+      "naslov": "Izvješće o provedenom javnom savjetovanju o Nacrtu Prijedloga plana upravljanja destinacijom \"Slavonski Brod-Posavina\" za razdoblje 2025.-2029.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/izvjesce_o_provedenom_javnom_savjetovanju_o_nacrtu_prijedloga_plana_upravljanja_destinacijom_slavonski_brod_posavina_za_razdoblje_2025_2029.pdf"
     },
     {
-      "naslov": "Statut Turističke zajednice područja \"Slavonski Brod-Posavina\", Donesen na Osnivačkoj skupštini Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 9. ožujka 2023. godine (Više)",
+      "naslov": "Statut Turističke zajednice područja \"Slavonski Brod-Posavina\", Donesen na Osnivačkoj skupštini Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 9. ožujka 2023. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/TZPSBP-Statut-20230309.pdf"
     },
     {
@@ -2523,7 +2523,7 @@ export const scrapedContent = {
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/TZPSBP-Poslovnik-20230309.pdf"
     },
     {
-      "naslov": "Poslovnik o radu Turističkog vijeća Turističke zajednice područja \"Slavonski Brod-Posavina\", Donesen na 1.sjednici Turističkog vijeća održanoj 3. travnja 2023. godine (Više)",
+      "naslov": "Poslovnik o radu Turističkog vijeća Turističke zajednice područja \"Slavonski Brod-Posavina\", Donesen na 1.sjednici Turističkog vijeća održanoj 3. travnja 2023. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Poslovnik-o-radu-Turistickog-vijeca-TZP-Slavonski-Brod-Posavina.pdf"
     },
     {
@@ -2531,31 +2531,31 @@ export const scrapedContent = {
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Pravilnik.-javna-nabava.pdf"
     },
     {
-      "naslov": "Pravilnik o označavanju kvalitete \"Dobar gazda\" za objekte obiteljskog smještaja (Više)",
+      "naslov": "Pravilnik o označavanju kvalitete \"Dobar gazda\" za objekte obiteljskog smještaja",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Pravilnik_o_oznacavanju_projekta_dobar_gazda.pdf"
     },
     {
-      "naslov": "Izvješće o radu za 2025., doneseno na 9. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2026. (Više)",
+      "naslov": "Izvješće o radu za 2025., doneseno na 9. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2026.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce-o-radu-TZP-2025.pdf"
     },
     {
-      "naslov": "Izvješće o radu za 2024., doneseno na 7. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 12. ožujka 2025. (Više)",
+      "naslov": "Izvješće o radu za 2024., doneseno na 7. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 12. ožujka 2025.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce-o-radu-TZP-2024.-doneseno-na-Skupstini.pdf"
     },
     {
-      "naslov": "Izvješće o radu za 2023., doneseno na 4. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2024. (Više)",
+      "naslov": "Izvješće o radu za 2023., doneseno na 4. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2024.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/izvjesce-o-radu-TZP-2023.-za-Skupstinu-veljaca-2024_.pdf"
     },
     {
-      "naslov": "Izvješće o radu za 2022., doneseno na 7. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 2.ožujka 2023.(Više)",
+      "naslov": "Izvješće o radu za 2022., doneseno na 7. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 2.ožujka 2023.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce-o-radu-TZ-2022.god_.pdf"
     },
     {
-      "naslov": "Izvješće o radu za 2021., doneseno na 5. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 23. ožujka 2022. (Više)",
+      "naslov": "Izvješće o radu za 2021., doneseno na 5. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 23. ožujka 2022.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/IZVJESCE_O_IZVRSENJU_PROGRAMA_RADA_TURISTICKE_ZAJEDNICE_GRADA_SLAVONSKOG_BRODA_U_RAZDOBLJU_1-1-31-12-2021.pdf"
     },
     {
-      "naslov": "Izvješće o radu za 2020., doneseno na 3. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 26. ožujka 2021. (Više)",
+      "naslov": "Izvješće o radu za 2020., doneseno na 3. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 26. ožujka 2021.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce_o_radu_1.1.-31.12.2020.pdf"
     },
     {
@@ -2563,47 +2563,47 @@ export const scrapedContent = {
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zakljucak-Skupstine-25.03.2026.pdf"
     },
     {
-      "naslov": "Izvješće o nadzoru za 2024., doneseno na 7. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 12. ožujka 2025. (Više)",
+      "naslov": "Izvješće o nadzoru za 2024., doneseno na 7. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 12. ožujka 2025.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce-o-nadzoru-na-radom-TZ-2025.pdf"
     },
     {
-      "naslov": "Izvješće o nadzoru za 2023., doneseno na 4. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2024. (Više)",
+      "naslov": "Izvješće o nadzoru za 2023., doneseno na 4. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2024.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Nadzor-nad-radom-TZ-2023.pdf"
     },
     {
-      "naslov": "Izvješće o nadzoru za 2022., doneseno na 7. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 2.ožujka 2023. (Više)",
+      "naslov": "Izvješće o nadzoru za 2022., doneseno na 7. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 2.ožujka 2023.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Nadzor-nad-radom-TZ-u-2022.-od-strane-Skupstine-ozujak-2023.pdf"
     },
     {
-      "naslov": "Izvješće o nadzoru za 2021., doneseno na 5. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 23. ožujka 2022. (Više)",
+      "naslov": "Izvješće o nadzoru za 2021., doneseno na 5. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 23. ožujka 2022.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/IZVJESCE_O_NADZORU_NAD_RADOM_TURISTICKE_ZAJEDNICE_GRADA_SLAVONSKOG_BRODA_ZA_RAZDOBLJE_1-1-31-12-2021.pdf"
     },
     {
-      "naslov": "Izvješće o nadzoru za 2020., doneseno na 3. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 26. ožujka 2021. (Više)",
+      "naslov": "Izvješće o nadzoru za 2020., doneseno na 3. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 26. ožujka 2021.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Nadzor_nad_radom_TZ_u_2020_od_strane_Skupstine_ozujak_2021.pdf"
     },
     {
-      "naslov": "Izvješće o radu Turističkog vijeća za 2025., doneseno na 9. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2026. (Više)",
+      "naslov": "Izvješće o radu Turističkog vijeća za 2025., doneseno na 9. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2026.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Turisticko-vijece-Izvjesce-o-radu-u-2025.pdf"
     },
     {
-      "naslov": "Izvješće o radu Turističkog vijeća za 2024., doneseno na 7. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 12. ožujka 2025. (Više)",
+      "naslov": "Izvješće o radu Turističkog vijeća za 2024., doneseno na 7. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 12. ožujka 2025.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce-o-radu-Turistickog-vijeca-za-2024.god_.pdf"
     },
     {
-      "naslov": "Izvješće o radu Turističkog vijeća za 2023., doneseno na 4. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2024. (Više)",
+      "naslov": "Izvješće o radu Turističkog vijeća za 2023., doneseno na 4. sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 25. ožujka 2024.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Turisticko-vijece-Izvjesce-o-radu-u-2023.pdf"
     },
     {
-      "naslov": "Izvješće o radu Turističkog vijeća za 2022., doneseno na 7. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 2.ožujka 2023. (Više)",
+      "naslov": "Izvješće o radu Turističkog vijeća za 2022., doneseno na 7. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 2.ožujka 2023.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce-o-radu-Turistickog-vijeca.pdf"
     },
     {
-      "naslov": "Izvješće o radu Turističkog vijeća za 2021., doneseno na 5. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 23. ožujka 2022. (Više)",
+      "naslov": "Izvješće o radu Turističkog vijeća za 2021., doneseno na 5. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 23. ožujka 2022.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/IZVJESCE_O_RADU_TURISTICKOG_VIJECA_TURISTICKE_ZAJEDNICE_GRADA_SLAVONSKOG_BRODA_ZA_2021.pdf"
     },
     {
-      "naslov": "Izvješće o radu Turističkog vijeća za 2020., doneseno na 3. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 26. ožujka 2021. (Više)",
+      "naslov": "Izvješće o radu Turističkog vijeća za 2020., doneseno na 3. sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj 26. ožujka 2021.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Turisticko_vijece_Izvjesce_o_radu_U_2020.pdf"
     },
     {
@@ -2615,112 +2615,112 @@ export const scrapedContent = {
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Revizija-uvid-u-fin.izvjestaje.pdf"
     },
     {
-      "naslov": "Izvješće o obavljenoj financijskoj reviziji Turističke zajednice grada Slavonskog Broda za 2019. (Više)",
+      "naslov": "Izvješće o obavljenoj financijskoj reviziji Turističke zajednice grada Slavonskog Broda za 2019.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Izvjesce_o_obavljenoj_financijskoj_reviziji_Turisticke_zajednice_grada_Slavonskog_Broda_za_2019.pdf"
     },
     {
-      "naslov": "Program rada za 2027., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 28. prosinca 2026. godine (Više)",
+      "naslov": "Program rada za 2027., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 28. prosinca 2026. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/12/Program-rada-TZ-za-2027-za-skupstinu.pdf"
     },
     {
-      "naslov": "Program rada za 2026., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 29. prosinca 2025. godine (Više)",
+      "naslov": "Program rada za 2026., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 29. prosinca 2025. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/program_rada_tz_za_2026.pdf"
     },
     {
-      "naslov": "Program rada za 2025., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 30. prosinca 2024. godine (Više)",
+      "naslov": "Program rada za 2025., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 30. prosinca 2024. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Program-rada-TZ-za-2025.god_.pdf"
     },
     {
-      "naslov": "Program rada za 2024., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 27. prosinca 2023. godine (Više)",
+      "naslov": "Program rada za 2024., donesen na sjednici Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 27. prosinca 2023. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Tz_podrucja_Program_rada_TZ_za_2024_dopunjen_i_usvojen_na_Skupstini_prosinac_2023.pdf"
     },
     {
-      "naslov": "Program rada za 2023., donesen na sjednici Skupštine turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 24. travnja 2023. godine (Više)",
+      "naslov": "Program rada za 2023., donesen na sjednici Skupštine turističke zajednice područja \"Slavonski Brod-Posavina\" održanoj 24. travnja 2023. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Tz-podrucja-Program-rada-TZ-konacno.pdf"
     },
     {
-      "naslov": "Program rada za 2023., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 28. prosinca 2022. godine. (Više)",
+      "naslov": "Program rada za 2023., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 28. prosinca 2022. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Program-rada-TZ-prijedlog-za-Skupstinu-1.-prosinac-2022.-konacni.pdf"
     },
     {
-      "naslov": "Program rada za 2022., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 28. prosinca 2021. godine. (Više)",
+      "naslov": "Program rada za 2022., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 28. prosinca 2021. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Program_rada_TZ_za_2022.pdf"
     },
     {
-      "naslov": "Program rada za 2021., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 28. prosinca 2020. godine. (Više)",
+      "naslov": "Program rada za 2021., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 28. prosinca 2020. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Program_rada_TZ_prosinac_2020.pdf"
     },
     {
-      "naslov": "Program rada za 2020., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 27. prosinca 2019. godine. (Više)",
+      "naslov": "Program rada za 2020., donesen na sjednici Skupštine Turističke zajednice grada Slavonskog Broda održanoj dana 27. prosinca 2019. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Program_rada_2020_TZGSB.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 25. ožujka 2026. godine (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 25. ožujka 2026. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_sa_skupstine_25.03.2026.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 29. prosinca 2025. godine (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 29. prosinca 2025. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_sa_8_sjednice_Skupstine.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 12. ožujka 2025. godine (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 12. ožujka 2025. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik-sa-Skupstine-2025.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 27. siječnja 2025. godine (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 27. siječnja 2025. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_27_sijecnja_2025.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 30. prosinca 2024. godine (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 30. prosinca 2024. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik-sa-5.sjednice-Skupstine-Turisticke-zajednice.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 25. ožujka 2024. godine (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 25. ožujka 2024. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik-sa-Skupstine-25.-ozujka-2024.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 27. prosinca 2023. godine (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 27. prosinca 2023. godine",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_sa_3._Skupstine.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 24. travnja 2023. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 24. travnja 2023. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_TZPSBP_24_04_2023.pdf"
     },
     {
-      "naslov": "Zapisnik s Osnivačke skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 9. ožujka 2023. godine. (Više)",
+      "naslov": "Zapisnik s Osnivačke skupštine Turističke zajednice područja \"Slavonski Brod-Posavina\" održane 9. ožujka 2023. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik-s-osnivacke-Skupstine-20230309.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 2. ožujka 2023. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 2. ožujka 2023. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zaspisnik-sa-7-Skupstine-TZGSB.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 28. prosinca 2022. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 28. prosinca 2022. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik-sa-Skupstine-prosinac-2022.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 23. ožujka 2022. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 23. ožujka 2022. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik-sa-Skupstine-ozujak-2022.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 28. prosinca 2021. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 28. prosinca 2021. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_sa_sjednice_Skupstine_TZ_odrzane_28_prosinca_2021.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 26. ožujka 2021. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 26. ožujka 2021. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_sa_sjednice_Skupstine_TZ_odrzane_26_ozujka_2021.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 28. prosinca 2020. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 28. prosinca 2020. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_sa_sjednice_Skupstine_TZ_odrzane_28_prosinca_2020.pdf"
     },
     {
-      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 27. prosinca 2019. godine. (Više)",
+      "naslov": "Zapisnik sa sjednice Skupštine Turističke zajednice grada Slavonskog Broda održane dana 27. prosinca 2019. godine.",
       "url": "https://tzgsb.hr/wp-content/uploads/2026/11/Zapisnik_sa_sjednice_Skupstine_TZ_odrzane_27_prosinca_2019.pdf"
     }
   ],
   "o_nama": {
-    "grad_opis": "Grad Slavonski Brod, po veličini sedmi grad u Republici Hrvatskoj s 59.141 stanovnika, nalazi se na obali rijeka Save te proteže na blage padine Dilj-gore. Zauzima površinu od 54,45 kvadratnih kilometara. Izgrađen je na mjestu rimske Marsonie, na raskrižju najvažnijih međunarodnih pravaca koji povezuju zemlje Europe s Bliskim istokom, uz granicu sa Bosnom i Hercegovinom. Najveći je grad slavonske Posavine. Bukovlje Grad Slavonski Brod graniči s općinom Bukovlje na sjeveroistoku. Općina je smještena na kontaktnom području južnih obronaka Dilj gore i savske ravnice, uz auto-cestu Bregana - Lipovac. Na njezinom se području nalazi poznato izletište Ljeskove vode te Čardak, vrh na glavnom hrptu Dilj gore. Općina se prostire na površini od 31, 51 kvadratnih kilometara. Gornja Vrba Grad Slavonski Brod graniči s općinom Gornja Vrba na istoku. Na području općine se nalaze najstariji nalazi ljudske prisutnosti iz vremena starijeg neolitika, kao i jedna od najznačajnijih gospodarskih zona na području Brodsko-posavske županije. Općina se prostire na površini od 20,00 kvadratnih kilometara. Podcrkavlje Grad Slavonski Brod graniči s općinom Podcrkavlje na sjeveru. Općina se nalazi na obroncima Dilj gore, a obuhvaća i područje doline rijeke Glogovica. U općini se nalazi kanjon Pljuskara, crkva sv. Stjepana i crkva sv. Petra, obje izgrađene u 15. stoljeću te rodna kuća poznatog hrvatskog pjesnika Dragutina Tadijanovića. Općina se prostire na površini od 94,83 kvadratnih kilometara.",
+    "grad_opis": "Grad Slavonski Brod, po veličini sedmi grad u Republici Hrvatskoj, nalazi se na obali rijeka Save te proteže na blage padine Dilj-gore. Zauzima površinu od 54,45 kvadratnih kilometara. Izgrađen je na mjestu rimske Marsonie, na raskrižju najvažnijih međunarodnih pravaca koji povezuju zemlje Europe s Bliskim istokom, uz granicu sa Bosnom i Hercegovinom. Najveći je grad slavonske Posavine. Bukovlje Grad Slavonski Brod graniči s općinom Bukovlje na sjeveroistoku. Općina je smještena na kontaktnom području južnih obronaka Dilj gore i savske ravnice, uz auto-cestu Bregana - Lipovac. Na njezinom se području nalazi poznato izletište Ljeskove vode te Čardak, vrh na glavnom hrptu Dilj gore. Općina se prostire na površini od 31, 51 kvadratnih kilometara. Gornja Vrba Grad Slavonski Brod graniči s općinom Gornja Vrba na istoku. Na području općine se nalaze najstariji nalazi ljudske prisutnosti iz vremena starijeg neolitika, kao i jedna od najznačajnijih gospodarskih zona na području Brodsko-posavske županije. Općina se prostire na površini od 20,00 kvadratnih kilometara. Podcrkavlje Grad Slavonski Brod graniči s općinom Podcrkavlje na sjeveru. Općina se nalazi na obroncima Dilj gore, a obuhvaća i područje doline rijeke Glogovica. U općini se nalazi kanjon Pljuskara, crkva sv. Stjepana i crkva sv. Petra, obje izgrađene u 15. stoljeću te rodna kuća poznatog hrvatskog pjesnika Dragutina Tadijanovića. Općina se prostire na površini od 94,83 kvadratnih kilometara.",
     "zupanija": "Brodsko-posavska županija nalazi se na istoku Hrvatske, u regiji Slavoniji, u južnom dijelu Panonske nizine. Grad Slavonski Brod središte je županije. Više informacija: Hrvatska gospodarska komora, Županijska komora Slavonski Brod, tel./fax:+385 35 448 583, e-mail: hgksb@hgk.hr Obrtnička komora Brodsko-posavske županije Slavonski Brod, tel/fax:+385 35 447 017, e-mail: ok-sl.brod@sb.htnet.hr",
     "rijec_gradonacelnika": "Poštovani i dragi prijatelji! Za razvoj grada Slavonskog Broda koji obuhvaća naselja Slavonski Brod, Brodski Varoš i Podvinje od presudnog je značaja uvijek bio strateški zemljopisni položaj uz autocestu i željezničku prugu - poveznice Europe s Istokom. O dugoj povijesti i bogatoj tradiciji grada svjedoči originalna rimska diploma iz 71. godine s prvim zapisom antičkog imena Broda, a iz vremena Vojne krajine na granici austrijskog i turskog carstva - srednjovjekovna tvrđava Brod koju Austrija gradi 1715. Ukinućem Vojne granice 1871. Brod dobiva status grada srednjovjekovne arhitekture s palačama bogatih trgovaca i industrijalaca u stilu historicizma i secesije i Trgom Ivane Brlić-Mažuranić koji je površinom najveći gradski trg u Hrvatskoj. Iako prvenstveno industrijski grad, Slavonski Brod je i poslovno središte te mjesto održavanja brojnih poslovnih skupova. Turistima su na raspolaganju i brojne uslužne djelatnosti, dok, kad je o ugostiteljsko-turističkom sektoru riječ, treba izdvojiti četiri hotela te veći broj pansiona, hostela, prenoćišta i ostalih vrsta smještajnih objekata, kao i veliki broj restorana. Izuzetno je razvijena i trgovačka djelatnost pa gradski trgovački centri u kontinuitetu prihvaćaju organizirane skupine tzv. shopping turista iz bliže i dalje okolice. U grad Slavonski Brod u velikom broju dolaze i sportaši te rekreativaci, i to u sportsko-rekreacijsku zonu Vijuš, u kojoj se nalazi Sportska dvorana \"Vijuš\", Gradski bazeni te biciklističke i trim staze pre",
     "kontakti": "Turistička zajednica područja Slavonski Brod-Posavina Trg pobjede 28/I, HR-35000 Slavonski Brod, Tel.: +385 35 447 721, E-mail: info@tzgsb.hr Turistička zajednica Brodsko-posavske županije Petra Krešimira IV br. 2, HR-35000 Slavonski Brod, Tel.: +385 35 408 393, Web: tzbpz.hr, E-mail: info@tzbpz.hr, Turističko informativni centar Radno vrijeme: svaki dan od 10:00 do 17:00, (srpanj i kolovoz: od 10,00 do 19,00 sati), Trg Ivane Brlić-Mažuranić 7a, HR-35000 Slavonski Brod, Tel.: +385 35 203 696, E-mail: tic@tzgsb.hr, Služba turističkih vodiča grada Slavonskog Broda Trg pobjede 28/1, HR-35000 Slavonski Brod, Tel: +385 35 447 721, E-mail: info@tzgsb.hr, Važne adrese i telefoni Bolnica, Opća bolnica \"Dr. Josip Benčević\", A. Štampara 42, Centrala: +385 35 201 201 Hitna medicinska pomoć, Plavo polje, Borovska 7, Tel.: 194 Državna uprava za zaštitu i spašavanje, Tel.: 112 Dežurne bolnice i ljekarne, (u cijeloj Hrvatskoj), Tel.: +385 60 334 334 Policija, Dežurna služba: 192 Policijska uprava, Slavonski Brod, Ivana Mažuranića 7, Centrala: +385 35 211 111, Prometna policija: +385 35 211 500 Autobusni kolodvor, Slavonski Brod, Trg hrvatskog proljeća, Informacije: +385 60 810 810 Željeznički kolodvor, Slavonski Brod, Trg hrvatskog proljeća, Informacije: +385 35 444 787 Terzić bus, Vozni red za autobusne linije u destinaciji (prijevoz na svim linijama je besplatan), https://terzic-bus.hr Autobusni kolodvor Zagreb, Tel.: +385 1 600 8600 Željeznički kolodvor Zagreb, Tel.: +385 60 333 444, Tel",
