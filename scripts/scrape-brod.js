@@ -215,13 +215,15 @@ const NAZIVI_DVORANA = {
 
 async function scrapeKonferencijskeDvorane() {
   const stavke = await dohvatiVrstu('dvorane', fetchHtml);
+  let vrste = [];
+  try { vrste = JSON.parse(await fetchHtml(`${TZ}/wp-json/wp/v2/kategorija_dvorana?per_page=100`)) || []; } catch { /* bez vrsta */ }
   const istih = n => stavke.filter(x => tekst(x.title.rendered) === n).length;
   const result = stavke.map(x => {
     const naslov = tekst(x.title.rendered);
     // "Hotel Park - Anex dvorana" → objekt + dvorana; inače vrsta dvorane kad ih objekt ima više
     const [, hotel, dv] = naslov.match(/^(Hotel [^-]+) - (.+)$/) || [];
     const objekt = hotel || naslov;
-    const vrsta = (x._embedded?.['wp:term'] || []).flat().map(t => tekst(t.name))[0] || '';
+    const vrsta = tekst(vrste.find(v => x.kategorija_dvorana?.includes(v.id))?.name);
     const t = tablica(x.content.rendered);
     return {
       objekt,
@@ -340,7 +342,9 @@ async function sadrzajStranice(slug) {
 
 async function scrapeONama() {
   const parovi = await Promise.all(Object.entries(O_NAMA_PAGES).map(async ([kljuc, slug]) =>
-    [kljuc, tekst(await sadrzajStranice(slug)).substring(0, 1500)]));
+    [kljuc, tekst(await sadrzajStranice(slug))
+      .replace(/ s \d+\.\d+ stanovnika/, '')   // broj s popisa 2011.; chatbot navodi noviji
+      .substring(0, 1500)]));
   const result = Object.fromEntries(parovi);
   console.log(`✅ O nama: ${Object.values(result).filter(Boolean).length} sekcija`);
   return result;
@@ -472,6 +476,7 @@ async function scrapeDokumenti() {
     // Cijela rečenica oko poveznice kad je sam tekst poveznice neodređen ("neslužbeno pročišćeni tekst")
     let naslov = tekst(a.innerHTML);
     if (!kategorizirajDokument(naslov)) naslov = tekst(a.parentNode?.innerHTML).substring(0, 200) || naslov;
+    naslov = naslov.replace(/\s*\(više\)$/i, '');
     const kategorija = kategorizirajDokument(naslov);
     if (kategorija) (kategorija === 'strategije' ? strategije : ostali).push({ naslov, url });
   }

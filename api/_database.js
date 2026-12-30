@@ -463,7 +463,7 @@ export const db = {
         }
       }
     },
-    "booking_info": "Za puni popis svih 162 smještajnih kapaciteta (apartmani, sobe, vile, kuće za odmor) posjetite: https://tzgsb.hr/smjestaj/ ili kontaktirajte TZ: +385 35 447 721"
+    "booking_info": "Za puni popis smještajnih kapaciteta (apartmani, sobe, vile, kuće za odmor) posjetite: https://tzgsb.hr/smjestaj/ ili kontaktirajte TZ: +385 35 447 721"
   },
   "dogadanja": [
     {
