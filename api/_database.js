@@ -463,7 +463,7 @@ export const db = {
         }
       }
     },
-    "booking_info": "Za puni popis svih 162 smještajnih kapaciteta (apartmani, sobe, vile, kuće za odmor) posjetite: https://www.tzgsb.hr/index.php?page=smjestaj ili kontaktirajte TZ: +385 35 447 721"
+    "booking_info": "Za puni popis svih 162 smještajnih kapaciteta (apartmani, sobe, vile, kuće za odmor) posjetite: https://tzgsb.hr/smjestaj/ ili kontaktirajte TZ: +385 35 447 721"
   },
   "dogadanja": [
     {
@@ -970,7 +970,7 @@ export const db = {
         "naziv": "Slavonski Kobaš — Malena i Klepetan",
         "udaljenost": "15 km",
         "opis": "Svjetski poznata priča o rodi Maleni i njenom partneru Klepetanu koji se svake godine vraćao iz Afrike — simbol odanosti koji je obišao cijeli svijet.",
-        "web": "https://www.tzgsb.hr/index.php?page=malena-klepetan",
+        "web": "https://tzgsb.hr/",
         "karta": "https://www.google.com/maps/search/?api=1&query=Slavonski+Kobaš+Hrvatska"
       }
     ]

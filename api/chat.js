@@ -14,16 +14,6 @@ const anthropic = new Anthropic({
   apiKey: process.env.ANTHROPIC_API_KEY?.trim()
 });
 
-// ===== DOPUNSKE SLIKE za atrakcije/sport (nije u scrapedContent) =====
-const ATRAKCIJE_SLIKE = {
-  'Sportsko-rekreacijska zona Vijuš':  'https://www.tzgsb.hr/static/images/srz_vijus.png',
-  'Rekreacijski centar Poloj':         'https://www.tzgsb.hr/static/images/poloj170x120-2.jpg',
-  'Dilj gora — rekreacija i priroda':  'https://www.tzgsb.hr/static/images/obronci_dilj_gore_170.png',
-  'Lov u Brodsko-posavskoj županiji':  'https://www.tzgsb.hr/static/images/lov170-1.jpg',
-  'Ribolov na rijeci Savi':            'https://www.tzgsb.hr/static/images/ribic170-2.jpg',
-  'Posavska biciklistička ruta':       'https://www.tzgsb.hr/static/images/brodici_1.png',
-};
-
 // ===== RECENZIJE — prikupljene s Google Maps, TripAdvisor i Booking.com =====
 const RECENZIJE = {
   // Restorani
@@ -104,10 +94,7 @@ function getCategoryItems(category) {
     return [...tz, ...dodatne];
   }
   if (category === 'priroda' || category === 'sport') {
-    return (s.atrakcije_tz || []).map(a => item(
-      { ...a, slika: a.slika || ATRAKCIJE_SLIKE[a.naziv] || '' },
-      { opis: a.opis || '' }
-    ));
+    return (s.atrakcije_tz || []).map(a => item(a, { opis: a.opis || '' }));
   }
   // okolica — strukturirani izleti iz db.okolica.izleti s web + karta linkovima
   if (category === 'okolica') {
@@ -154,7 +141,6 @@ function getItemsForCategory(category, limit = 8) {
   }
   if (category === 'priroda' || category === 'sport') {
     return (s.atrakcije_tz || [])
-      .map(o => ({ ...o, slika: o.slika || ATRAKCIJE_SLIKE[o.naziv] || '' }))
       .filter(o => o.slika)
       .slice(0, limit)
       .map(item);
@@ -367,7 +353,7 @@ function buildScrapedSection(category, message = '') {
         lines.push(`• **${a.naziv}** [${a.tip}] — ${a.adresa}${tel}${web}`);
       });
       if (s.smjestaj_apartmani.length > 30)
-        lines.push(`  ... i jos ${s.smjestaj_apartmani.length - 30} objekata: https://www.tzgsb.hr/index.php?page=smjestaj`);
+        lines.push(`  ... i jos ${s.smjestaj_apartmani.length - 30} objekata: https://tzgsb.hr/smjestaj/`);
     }
   }
 
@@ -391,7 +377,7 @@ function buildScrapedSection(category, message = '') {
     const uGradu = d => /35 000 Slavonski Brod|35000 Slavonski Brod/.test(d.adresa || '');
     const opisDv = d => `${d.dvorana ? d.dvorana + ': ' : ''}do ${d.kapacitet} osoba${d.napomena ? ` (${d.napomena})` : ''}`;
     const kontakt = d => `${d.adresa}${d.telefon ? ` | Tel: ${d.telefon}` : ''}${d.email ? ` | ${d.email}` : ''}${d.web ? ` | ${d.web}` : ''}`;
-    lines.push(`\nKONFERENCIJSKE DVORANE I PROSTORI ZA DOGAĐANJA — službeni popis TZ (tzgsb.hr/index.php?page=konferencijske_dvorane), ${dv.length} dvorana:`);
+    lines.push(`\nKONFERENCIJSKE DVORANE I PROSTORI ZA DOGAĐANJA — službeni popis TZ (tzgsb.hr/konferencijske-dvorane), ${dv.length} dvorana:`);
     const poObjektu = new Map();
     dv.forEach(d => { if (!poObjektu.has(d.objekt)) poObjektu.set(d.objekt, []); poObjektu.get(d.objekt).push(d); });
     for (const [objekt, ds] of poObjektu) {
@@ -518,7 +504,7 @@ function buildScrapedSection(category, message = '') {
       lines.push(`\nOstali dokumenti TZ (${s.dokumenti_ostali.length}):`);
       s.dokumenti_ostali.slice(0, 15).forEach(d => { lines.push(`• ${d.naslov}`); lines.push(`  ${d.url}`); });
       if (s.dokumenti_ostali.length > 15)
-        lines.push(`  ... i jos ${s.dokumenti_ostali.length - 15}: https://www.tzgsb.hr/index.php?page=opceinformacije`);
+        lines.push(`  ... i jos ${s.dokumenti_ostali.length - 15}: https://tzgsb.hr/informacije-i-zastita-podataka/`);
     }
   }
 

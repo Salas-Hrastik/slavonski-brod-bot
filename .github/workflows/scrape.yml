@@ -5,6 +5,11 @@ on:
     # Svaki dan u 06:00 UTC (vijesti, događanja i manifestacije mijenjaju se često)
     - cron: '0 6 * * *'
   workflow_dispatch:   # Ručno pokretanje iz GitHub UI
+    inputs:
+      cjenici:
+        description: Osvježi i cjenike restorana i hotela
+        type: boolean
+        default: true
 
 jobs:
   scrape:
@@ -33,7 +38,7 @@ jobs:
       - name: Run menu price scraper
         if: github.event_name == 'workflow_dispatch' || github.event.schedule == '0 6 * * *'
         run: |
-          if [ "${{ github.event_name }}" = "workflow_dispatch" ] || [ "$(date -u +%u)" = "1" ]; then
+          if [ "${{ inputs.cjenici }}" = "true" ] || [ "$(date -u +%u)" = "1" ]; then
             node scripts/scrape-cjenici.js
             node scripts/scrape-hoteli.js
           else
@@ -50,4 +55,12 @@ jobs:
           else
             git commit -m "chore: auto-update scraped content"
             git push
+          fi
+
+      # Kad neki izvor zakaže, prethodni podaci ostaju, a neuspjeli posao šalje upozorenje e-mailom
+      - name: Warn if a source failed
+        run: |
+          if [ -f scrape-zakazalo.txt ]; then
+            echo "::error::Izvori bez novih podataka: $(paste -sd, scrape-zakazalo.txt)"
+            exit 1
           fi

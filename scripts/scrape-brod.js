@@ -1,19 +1,21 @@
 /**
  * scrape-brod.js
- * Scraper za slavonski-brod.hr (RSS) i tzgsb.hr (JSON + HTML)
+ * Scraper za slavonski-brod.hr (RSS) i tzgsb.hr (WordPress API + HTML)
  * Output: api/_scraped_content.js
  *
  * Što se skrapa:
  *   - Vijesti s Grada Slavonski Brod (RSS feed)
- *   - Manifestacije s TZ (HTML po mjesecima)
- *   - Restorani iz TZ JSON API-ja (tzgsb.hr/static/json/restorani.json)
- *   - Smještaj iz TZ JSON API-ja (tzgsb.hr/static/json/smjestaj.json)
- *   - Konferencijske dvorane iz TZ JSON API-ja (tzgsb.hr/static/json/konferencijske_dvorane.json)
+ *   - S nove stranice TZ (WordPress, vidi _tzgsb.js): manifestacije, restorani, smještaj,
+ *     konferencijske dvorane, dokumenti, tekstovi "O nama" te slike baštine i atrakcija
  */
 
 import { writeFileSync, readFileSync } from 'fs';
 import { pathToFileURL } from 'url';
 import { resolve } from 'path';
+import { parse } from 'node-html-parser';
+import {
+  TZ, tekst, kljucNaziva, dohvatiVrstu, slikaStavke, kontaktIzPopisa, tablica, dohvatiSmjestaj, uskladiSPrethodnim,
+} from './_tzgsb.js';
 
 const HEADERS = {
   'User-Agent': 'SlavBrodChatbotScraper/1.0 (tourist-info-bot)',
@@ -104,157 +106,37 @@ async function scrapeVijesti() {
 
 // ─── Manifestacije s TZ (po mjesecima) ─────────────────────────────────────
 
-const MONTH_SLUGS = {
-  1:  'sijecanj',
-  2:  'veljaca',
-  3:  'ozujak',
-  4:  'travanj',
-  5:  'svibanj',
-  6:  'lipanj',
-  7:  'srpanj',
-  8:  'kolovoz',
-  9:  'rujan',
-  10: 'listopad',
-  11: 'studeni',
-  12: 'prosinac',
-};
-
 const MONTH_HR = {
   1:'Siječanj', 2:'Veljača', 3:'Ožujak', 4:'Travanj', 5:'Svibanj', 6:'Lipanj',
   7:'Srpanj', 8:'Kolovoz', 9:'Rujan', 10:'Listopad', 11:'Studeni', 12:'Prosinac',
 };
 
-function stripHtml(html) {
-  return html
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/\s+/g, ' ')
-    .trim();
-}
-
-function extractMonthContent(html, monthNum) {
-  const text = stripHtml(html);
-  const monthName = MONTH_HR[monthNum];
-  const footerMarker = '© Copyright Tourist Board';
-
-  // TZ stranica sadrži linkove na SLJEDEĆE mjesece na vrhu, a zatim "Gradski vodič..." marker
-  // iza kojeg slijedi ime TRENUTNOG mjeseca i eventi.
-  // Marker koji odvaja navigaciju od sadržaja:
-  const contentMarker = 'Gradski vodič';
-  let start = text.indexOf(contentMarker);
-  if (start < 0) {
-    // Fallback: nađi drugi pojav naziva mjeseca (prvi je u navigaciji)
-    let pos = text.indexOf(monthName);
-    if (pos >= 0) pos = text.indexOf(monthName, pos + monthName.length);
-    start = pos >= 0 ? pos : 0;
-  } else {
-    // Preskočimo "Gradski vodič..." pa nađemo naziv tog mjeseca
-    const afterMarker = text.indexOf(monthName, start);
-    start = afterMarker >= 0 ? afterMarker + monthName.length : start + contentMarker.length;
-  }
-
-  const end = text.indexOf(footerMarker);
-  const raw = (end > start ? text.substring(start, end) : text.substring(start, start + 3000)).trim();
-
-  // Čišćenje: ukloni kontaktne podatke, gallery, www, e-mail
-  const cleaned = raw
-    .replace(/Galerija\s+[\s\S]{0,200}?(?=\n|$)/g, '')
-    .replace(/\+385\s*\d[\d\s\-\/]+/g, '')
-    .replace(/www\.\S+/g, '')
-    .replace(/[\w.+-]+@[\w-]+\.[a-z]{2,}/g, '')
-    .replace(/Radnički trg[\s\S]{0,100}?(?=\d{5})/g, '')
-    .replace(/\b\d{5}\s+Slavonski Brod\b/g, '')
-    .replace(/\s{3,}/g, '  ')
-    .trim();
-
-  if (!cleaned || cleaned.length < 20) return [];
-
-  // Razdvoji na blokove po dvostrukim razmacima
-  const blocks = cleaned.split(/\s{2,}/).map(b => b.trim()).filter(b => b.length > 15);
-
-  const manifestacije = [];
-  let i = 0;
-  while (i < blocks.length && manifestacije.length < 5) {
-    const block = blocks[i];
-
-    // Preskočimo kontaktne/adresne blokove
-    const isContact = /^Adresa:|^Telefon:|^E-mail:|^\+385|^www\.|^Tel:/.test(block);
-    // Preskočimo navigacijske blokove (samo nazivi mjesta/mjeseci)
-    const isNavOnly = /^[A-ZČŠŽĆĐ][a-zčšžćđ]+(\s+[A-ZČŠŽĆĐ][a-zčšžćđ]+)*$/.test(block) && block.split(' ').length <= 3;
-
-    if (!isContact && !isNavOnly && block.length > 20) {
-      // Naziv: uzimamo sve dok ne naletimo na duži opisni tekst
-      // Tražimo prvu točku koja NIJE dio kratice (prethodne slovo je malo)
-      let nazBound = -1;
-      for (let j = 10; j < Math.min(block.length, 120); j++) {
-        if (block[j] === '.' && block[j-1] && /[a-zčšžćđ]/.test(block[j-1]) && block[j+1] === ' ') {
-          nazBound = j;
-          break;
-        }
-      }
-      const naziv = nazBound > 10
-        ? block.substring(0, nazBound).trim()
-        : block.substring(0, 100).trim();
-
-      // Opis: ostatak bloka + eventualno sljedeći blok, bez kontakt info
-      const rest = block.substring(naziv.length).replace(/^[.\s]+/, '');
-      const nextBlock = (blocks[i+1] && !blocks[i+1].startsWith('Adresa') && !blocks[i+1].startsWith('+385'))
-        ? ' ' + blocks[i+1] : '';
-      const opis = (rest + nextBlock)
-        .replace(/Galerija[\s\S]{0,50}/, '')
-        .substring(0, 300)
-        .trim();
-
-      if (naziv.length > 8 && /[a-zčšžćđ]/.test(naziv)) {
-        manifestacije.push({
-          naziv: naziv.substring(0, 100),
-          datum: monthName,
-          opis: opis || naziv,
-          link: `https://www.tzgsb.hr/index.php?page=${MONTH_SLUGS[monthNum]}`,
-        });
-        if (nextBlock) i++; // preskočimo opis blok
-      }
-    }
-    i++;
-  }
-
-  return manifestacije;
-}
-
 async function scrapeManifestacije() {
-  const now = new Date();
-  const thisMonth = now.getMonth() + 1;
-  // Skrapaj ovaj i sljedeća 3 mjeseca (ciklički)
-  const monthsToFetch = [0, 1, 2, 3].map(offset => ((thisMonth - 1 + offset) % 12) + 1);
-
+  const stavke = await dohvatiVrstu('dogadanje', fetchHtml);
+  const mjeseci = x => (x._embedded?.['wp:term'] || []).flat().map(t => tekst(t.name));
+  const thisMonth = new Date().getMonth() + 1;
+  // Ovaj i sljedeća 3 mjeseca (ciklički)
   const allEvents = [];
   const seen = new Set();
-
-  for (const monthNum of monthsToFetch) {
-    const slug = MONTH_SLUGS[monthNum];
-    const url = `https://www.tzgsb.hr/index.php?page=${slug}`;
-    const html = await fetchHtml(url);
-    if (!html) continue;
-
-    const events = extractMonthContent(html, monthNum);
-    for (const ev of events) {
-      if (!seen.has(ev.naziv)) {
-        seen.add(ev.naziv);
-        allEvents.push(ev);
-      }
+  for (const offset of [0, 1, 2, 3]) {
+    const mjesec = MONTH_HR[((thisMonth - 1 + offset) % 12) + 1];
+    for (const x of stavke) {
+      if (seen.has(x.id) || !mjeseci(x).includes(mjesec)) continue;
+      seen.add(x.id);
+      allEvents.push({
+        naziv: tekst(x.title.rendered),
+        datum: mjesec,
+        opis: tekst(x.content.rendered).substring(0, 400),
+        link: x.link,
+        slika: slikaStavke(x),
+      });
     }
-    console.log(`  📅 ${MONTH_HR[monthNum]}: ${events.length} manifestacija`);
   }
-
   console.log(`✅ Manifestacije TZ: ${allEvents.length} stavki`);
   return allEvents;
 }
 
-// ─── Restorani iz TZ JSON API-ja ────────────────────────────────────────────
+// ─── Restorani (TZ) ────────────────────────────────────────────
 
 // Neispravne web adrese iz TZ popisa (provjereno 9.11.2026.) — ne nudimo ih korisnicima:
 // krcma-eden.com preusmjerava na kockarsku stranicu; onyx/uno/gurman domene ne postoje
@@ -277,7 +159,7 @@ const cistiWeb = url => {
 // 3 kongresne dvorane (100, 50, 30 mjesta, s informatičkom opremom) i restoran
 // Vidikovac na 5. katu za događanja do 150 osoba.
 const ISPRAVCI_DVORANA = {
-  'HOTEL ART': {
+  'Art Hotel': {
     izvor: 'https://www.art-hotel.eu',
     email: 'info@art-hotel.eu',
     web: 'https://www.art-hotel.eu',
@@ -302,102 +184,74 @@ function primijeniIspravkeDvorana(lista) {
   return out;
 }
 
-async function scrapeRestorani() {
-  const text = await fetchHtml('https://www.tzgsb.hr/static/json/restorani.json');
-  if (!text) return [];
+const kartaZa = upit => `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(upit)}`;
 
-  let data;
-  try { data = JSON.parse(text); } catch { return []; }
-
-  const records = data.records || [];
-  const result = records.map(r => {
-    const web = r.web?.[0];
-    const webUrl = typeof web === 'object' ? (web.https ? 'https://' : 'http://') + web.url : (web ? 'https://' + web : '');
-    const name = r.name || '';
-    const addr = (r.address || []).join(', ');
-    const phone = r.phone?.[0] || r.mobile?.[0] || '';
+async function scrapeRestorani(stari) {
+  const nove = (await dohvatiVrstu('restorani', fetchHtml)).map(x => {
+    const naziv = tekst(x.title.rendered);
+    const k = kontaktIzPopisa(parse(x.content.rendered));
     return {
-      naziv: name,
-      adresa: addr,
-      telefon: phone,
-      web: cistiWeb(webUrl),
-      slika: r.image ? `https://www.tzgsb.hr/static/images/${r.image}` : '',
-      karta: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' Slavonski Brod')}`,
+      naziv, adresa: k.adresa, telefon: k.telefon, web: cistiWeb(k.web),
+      slika: slikaStavke(x), karta: kartaZa(naziv + ' Slavonski Brod'),
     };
-  }).filter(r => r.naziv);
-
+  });
+  const result = uskladiSPrethodnim(nove, stari);
   console.log(`✅ Restorani TZ: ${result.length} stavki`);
   return result;
 }
 
-// ─── Konferencijske dvorane iz TZ JSON API-ja ───────────────────────────────
+// ─── Konferencijske dvorane (TZ) ───────────────────────────────
+
+// Više dvorana istog objekta na novoj stranici ima isti naslov — nazivi po oznaci stavke (slug).
+const NAZIVI_DVORANA = {
+  'tvrdava-brod-zapadni-dio-kavalira':     'Kuća tambure',
+  'tvrdava-brod-zapadni-dio-kavalira-2':   'Tradicijska kuhinja s vinotekom',
+  'tvrdava-brod-sjeverni-dio-kavalira':    'Edukacijsko-multimedijalni centar - Dvorana 1',
+  'tvrdava-brod-sjeverni-dio-kavalira-2':  'Edukacijsko-multimedijalni centar - Dvorana 2',
+  'tvrdava-brod-sjeverni-dio-kavalira-3':  'Edukacijsko-multimedijalni centar - Dvorana 3',
+  'tvrdava-brod-sjeverni-dio-kavalira-4':  'Edukacijsko-multimedijalni centar - Dvorana 4',
+  'kazalisno-koncertna-dvorana-ivana-brlic-mazuranic': 'Amfiteatar',
+};
 
 async function scrapeKonferencijskeDvorane() {
-  const text = await fetchHtml('https://www.tzgsb.hr/static/json/konferencijske_dvorane.json');
-  if (!text) return [];
-
-  let data;
-  try { data = JSON.parse(text); } catch { return []; }
-
-  const result = (data.records || []).map(r => {
-    const objekt = r.name?.hr || r.name?.en || '';
-    const dvorana = r.location?.hr || '';
-    const telefoni = (r.phone || []).map(p => p.number + (p.comment?.hr ? ` (${p.comment.hr})` : '')).filter(Boolean);
+  const stavke = await dohvatiVrstu('dvorane', fetchHtml);
+  const istih = n => stavke.filter(x => tekst(x.title.rendered) === n).length;
+  const result = stavke.map(x => {
+    const naslov = tekst(x.title.rendered);
+    // "Hotel Park - Anex dvorana" → objekt + dvorana; inače vrsta dvorane kad ih objekt ima više
+    const [, hotel, dv] = naslov.match(/^(Hotel [^-]+) - (.+)$/) || [];
+    const objekt = hotel || naslov;
+    const vrsta = (x._embedded?.['wp:term'] || []).flat().map(t => tekst(t.name))[0] || '';
+    const t = tablica(x.content.rendered);
     return {
       objekt,
-      dvorana,                                      // naziv konkretne dvorane (ako objekt ima više)
-      naziv_en: [r.name?.en, r.location?.en].filter(Boolean).join(' — '),
-      kapacitet: r.capacity ?? null,                // broj osoba
-      adresa: (r.address || []).join(', '),
-      telefon: telefoni.join(', '),
-      email: (r.email || []).join(', '),
-      web: cistiWeb((r.web || [])[0] || ''),
-      slika: r.image ? `https://www.tzgsb.hr/static/images/${encodeURI(r.image)}` : '',
-      karta: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(objekt + ' ' + (r.address || []).join(' '))}`,
+      dvorana: dv || NAZIVI_DVORANA[x.slug] || (istih(naslov) > 1 ? vrsta : ''),
+      kapacitet: parseInt(t.kapacitet?.[0], 10) || null,   // broj sjedećih mjesta
+      adresa: (t.adresa || []).join(', '),
+      telefon: (t.telefon || []).join(', '),
+      email: (t.email || []).join(', '),
+      web: cistiWeb(t.web?.[0] || ''),
+      slika: slikaStavke(x),
+      karta: kartaZa(`${objekt} ${(t.adresa || []).join(' ')}`),
     };
-  }).filter(d => d.objekt);
+  }).filter(d => d.kapacitet)
+    .sort((a, b) => a.objekt.localeCompare(b.objekt, 'hr') || a.dvorana.localeCompare(b.dvorana, 'hr'));
 
   const ispravljeno = primijeniIspravkeDvorana(result);
   console.log(`✅ Konferencijske dvorane TZ: ${result.length} stavki (nakon ispravaka: ${ispravljeno.length})`);
   return ispravljeno;
 }
 
-// ─── Smještaj iz TZ JSON API-ja ─────────────────────────────────────────────
+// ─── Smještaj (TZ) ─────────────────────────────────────────────
 
-async function scrapeSmjestaj() {
-  const text = await fetchHtml('https://www.tzgsb.hr/static/json/smjestaj.json');
-  if (!text) return { hoteli: [], ostalo: [] };
-
-  let data;
-  try { data = JSON.parse(text); } catch { return { hoteli: [], ostalo: [] }; }
-
-  const records = data.records || [];
-
-  // Grupiramo po tipu
+async function scrapeSmjestaj(prev) {
   const hotelTypes = new Set(['HOTEL', 'HOSTEL', 'HOSTERLY', 'PANSION']);
-  const apartTypes = new Set(['APARTMENT', 'APARTMENTS', 'STUDIO_APARTMENT', 'ROOMS', 'VILLA', 'HOLIDAY_HOME']);
-
-  function mapRecord(r) {
-    const web = r.web?.[0];
-    const webUrl = typeof web === 'object' ? (web.https ? 'https://' : 'http://') + web.url : (web ? 'https://' + web : '');
-    const name = r.name || '';
-    const addr = (r.address || []).join(', ');
-    const phone = r.phone?.[0] || r.mobile?.[0] || '';
-    const rank = r.rank ? '★'.repeat(Math.min(r.rank, 5)) : '';
-    return {
-      naziv: name + (rank ? ` ${rank}` : ''),
-      tip: r.type || 'OSTALO',
-      adresa: addr,
-      telefon: phone,
-      web: cistiWeb(webUrl),
-      slika: r.image ? `https://www.tzgsb.hr/static/images/${r.image}` : '',
-      karta: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(name + ' Slavonski Brod')}`,
-    };
-  }
-
-  const hoteli = records.filter(r => hotelTypes.has(r.type)).map(mapRecord);
-  const apartmani = records.filter(r => apartTypes.has(r.type)).map(mapRecord);
-
+  const sve = (await dohvatiSmjestaj(fetchHtml)).map(({ naziv, tip, adresa, telefon, web, slika }) => ({
+    naziv, tip, adresa, telefon, web: cistiWeb(web), slika,
+    karta: kartaZa(naziv.replace(/\s*★+$/, '') + ' Slavonski Brod'),
+  }));
+  const hoteli = uskladiSPrethodnim(sve.filter(r => hotelTypes.has(r.tip)), prev?.smjestaj_hoteli);
+  const apartmani = uskladiSPrethodnim(sve.filter(r => !hotelTypes.has(r.tip)), prev?.smjestaj_apartmani);
   console.log(`✅ Smještaj TZ: ${hoteli.length} hoteli/hosteli/pansioni + ${apartmani.length} apartmani/sobe/vile`);
   return { hoteli, apartmani };
 }
@@ -408,148 +262,87 @@ async function scrapeSmjestaj() {
 // podstranici "kulturna baština". NE vraćati: Living History (program, ne
 // znamenitost), Gajnu i Petnju (nisu u destinaciji), etno-selo Crljen
 // (zatvoreno), Katarinski sajam (sajam — pripada Događanjima, vidi _database.js).
-// Stavke sa statičnim `opis` ne scrapaju se (opis je uredništvo, ne HTML).
+// Opisi su uređeni ovdje; sa stranice TZ dolazi samo slika, prema `link`.
 const BASTINA_PAGES = [
   {
     naziv: 'Tvrđava Brod',
     tip: 'Povijesna tvrđava',
-    link: 'https://www.tzgsb.hr/index.php?page=tvrdjava',
+    link: 'https://tzgsb.hr/bastina/tvrdava-brod/',
     adresa: 'Trg Ivane Brlić-Mažuranić, 35000 Slavonski Brod',
-    slika: 'https://www.tzgsb.hr/static/images/r_husari170x120.jpg',
     karta: 'https://www.google.com/maps/search/?api=1&query=Tvrdava+Brod+Slavonski+Brod',
     opis: 'Impresivna barokna tvrđava iz 18. stoljeća, jedna od najvećih i najočuvanijih u jugoistočnoj Europi. Gradila se od 1715. do 1780. po nalogu Habsburga; tlocrt je zvjezdastog oblika s opkopima i bastionima. Danas je kulturno središte grada — prostor festivala, koncerata i izložbi. Vanjski prostori dostupni su besplatno cijele godine.',
   },
   {
     naziv: 'Kuća Brlićevih — Interpretacijski centar Ivane Brlić-Mažuranić',
     tip: 'Spomen-kuća / Interpretacijski centar',
-    link: 'https://www.tzgsb.hr/index.php?page=kuca_brlicevih',
-    slika: 'https://www.tzgsb.hr/static/images/bajkeibm170x120-1.jpg',
+    link: 'https://tzgsb.hr/bastina/kuca-brlicevih/',
     karta: 'https://www.google.com/maps/search/?api=1&query=Kuca+Brlicevih+Slavonski+Brod',
     opis: 'Obiteljska kuća Brlić na glavnom gradskom trgu — neoklasicistička jednokatnica iz 1885., podignuta na mjestu starije kuće stradale u požaru 1882. Dom obitelji Brlić u kojem je stvarala Ivana Brlić-Mažuranić; danas spomenik kulture i interpretacijski centar posvećen slavnoj spisateljici.',
   },
   {
     naziv: 'Muzej tambura',
     tip: 'Muzej',
-    link: 'https://www.tzgsb.hr/index.php?page=muzejtambura',
+    link: 'https://tzgsb.hr/turisticke-atrakcije/muzej-tambura/',
     adresa: 'Vukovarska 1, 35000 Slavonski Brod (zapadna kurtina Tvrđave Brod)',
     telefon: '+385 98 226 707',
     email: 'but@but.hr',
     web: 'https://www.but.hr',
-    slika: 'https://www.tzgsb.hr/static/images/svi170-1.jpg',
     karta: 'https://www.google.com/maps/search/?api=1&query=Muzej+tambura+Slavonski+Brod',
     opis: 'Prvi svjetski muzej tambura, smješten u obnovljenom kazamatu zapadne kurtine Tvrđave Brod. Više od 60 ručno izrađenih eksponata, kreativne radionice izrade žičanih instrumenata i multimedijske prezentacije. Vodi ga Brodska udruga tamburaša.',
   },
   {
     naziv: 'Franjevački samostan i crkva sv. Trojstva',
     tip: 'Sakralni objekt',
-    link: 'https://www.tzgsb.hr/index.php?page=povijesne_znamenitosti',
+    link: 'https://tzgsb.hr/bastina/franjevacki-samostan/',
     adresa: 'Franjevačka ul. 12, 35000 Slavonski Brod',
-    slika: 'https://www.tzgsb.hr/static/images/sam170-2.jpg',
     karta: 'https://www.google.com/maps/search/?api=1&query=Franjevacki+samostan+Slavonski+Brod',
     opis: 'Franjevački samostan osnovan 1727. godine, smješten neposredno uz Tvrđavu Brod. Barokna crkva sv. Trojstva s bogatim unutarnjim uređenjem. Jedan od najstarijih i najvažnijih samostana u Slavoniji.',
   },
   {
     naziv: 'Crkve u općini Podcrkavlje',
     tip: 'Sakralna baština',
-    link: 'https://www.tzgsb.hr/index.php?page=povijesne_znamenitosti',
-    slika: 'https://www.tzgsb.hr/static/images/crkva_sv_petra_170.png',
+    link: 'https://tzgsb.hr/bastina/crkve-u-opcini-podcrkavlje/',
     karta: 'https://www.google.com/maps/search/?api=1&query=Podcrkavlje',
     opis: 'Sakralna baština općine Podcrkavlje na obroncima Dilj gore, sjeverno od Slavonskog Broda — povijesne crkve među kojima se ističe crkva sv. Petra. Dio kulturne baštine destinacije Slavonski Brod-Posavina.',
   },
 ];
 
-function extractBastrinaContent(html) {
-  const text = stripHtml(html);
-  const footerMarker = '© Copyright Tourist Board';
-
-  // Pokušaj naći specifičan sadržaj stranice u bloku iza navigacije
-  // TZ stranice s konkretnim sadržajem imaju ga iza "Preporučujemo!" ili "Living History" ili naziva sekcije
-  const contentMarkers = [
-    'Preporučujemo!', 'Kuća Brlićevih', 'Gradski vodič',
-  ];
-  let start = -1;
-  for (const marker of contentMarkers) {
-    const idx = text.indexOf(marker);
-    if (idx >= 0) { start = idx; break; }
-  }
-  if (start < 0) return ''; // nema prepoznatljivog sadržaja
-
-  const end = text.indexOf(footerMarker);
-  const raw = (end > start ? text.substring(start, end) : text.substring(start, start + 2000)).trim();
-
-  const cleaned = raw
-    .replace(/^-?\s*\w+\/\w+\s+\d{4}\.?\s*/i, '')  // ukloni "- siječanj/veljača 2012."
-    .replace(/\+385\s*\d[\d\s\-\/]+/g, '')
-    .replace(/[\w.+-]+@[\w-]+\.[a-z]{2,}/g, '')
-    .replace(/www\.\S+/g, '')
-    .replace(/\s{3,}/g, '  ')
-    .trim();
-
-  // Odbaci ako počinje s navigacijskim tekstom
-  if (/^Turistička zajednica|^O nama|^Kulturna baština/.test(cleaned)) return '';
-
-  return cleaned.substring(0, 600);
+/** Naslovne slike stavki TZ-a: adresa stranice → slika. */
+async function dohvatiSlikeTz() {
+  const sve = (await Promise.all(['bastina', 'turisticke-atrakcije', 'aktivnosti'].map(v => dohvatiVrstu(v, fetchHtml)))).flat();
+  return new Map(sve.map(x => [x.link, slikaStavke(x)]));
 }
 
-async function scrapeBastina() {
-  const result = [];
-
-  for (const page of BASTINA_PAGES) {
-    // Statični (uređivani) opis ima prednost — ne prepisuj ga scrapanim HTML-om.
-    // Scrapamo samo TZ stranice stavki bez statičnog opisa.
-    const isTzPage = page.link.includes('tzgsb.hr/index.php');
-    let opis = '';
-    if (isTzPage && !page.opis) {
-      const html = await fetchHtml(page.link);
-      opis = html ? extractBastrinaContent(html) : '';
-    }
-    const entry = { ...page };
-    if (opis) entry.opis = opis;
-    result.push(entry);
-    console.log(`  🏛️  ${page.naziv}: ${(entry.opis || '').length} znakova opisa${page.opis ? ' (statično)' : ''}`);
-  }
-
-  console.log(`✅ Kulturna baština: ${result.length} stavki`);
-  return result;
+/** Dodaje slike uređenim popisima; ako dohvat zakaže, zadržava prethodnu sliku. */
+function sSlikama(popis, slike, prethodni = []) {
+  const s = popis.map(o => ({ ...o, slika: slike.get(o.link) || prethodni.find(p => p.naziv === o.naziv)?.slika || '' }));
+  const bez = s.filter(o => !o.slika).map(o => o.naziv);
+  if (bez.length) console.log(`  🖼️  Bez slike: ${bez.join(', ')}`);
+  return s;
 }
 
 // ─── O nama (TZ "O nama" sekcija) ────────────────────────────────────────────
 
-const O_NAMA_PAGES = [
-  { kljuc: 'grad_opis',        page: 'slavonski_brod',      marker: 'Slavonski Brod Grad' },
-  { kljuc: 'zupanija',         page: 'zupanija',            marker: 'Brodsko-posavska županija' },
-  { kljuc: 'rijec_gradonacelnika', page: 'rijec_gradonacelnika', marker: 'Riječ gradonačelnika' },
-  { kljuc: 'kontakti',         page: 'kontakti',            marker: 'Turističke zajednice' },
-  { kljuc: 'tic',              page: 'centar_za_posjetitelje', marker: 'Turističko-informativni centar' },
-  { kljuc: 'turisticke_agencije', page: 'tipa',             marker: 'Turističke agencije' },
-];
+const O_NAMA_PAGES = {
+  grad_opis: 'slavonski-brod-i-okolica',
+  zupanija: 'zupanija',
+  rijec_gradonacelnika: 'rijec-gradonacelnika',
+  kontakti: 'kontakti',
+  tic: 'centar-za-posjetitelje',
+  turisticke_agencije: 'turisticke-agencije',
+};
+
+/** Sadržaj WordPress stranice (HTML) ili '' ako dohvat zakaže. */
+async function sadrzajStranice(slug) {
+  const t = await fetchHtml(`${TZ}/wp-json/wp/v2/pages?slug=${slug}`);
+  try { return JSON.parse(t)?.[0]?.content?.rendered || ''; } catch { return ''; }
+}
 
 async function scrapeONama() {
-  const result = {};
-
-  for (const { kljuc, page, marker } of O_NAMA_PAGES) {
-    const html = await fetchHtml(`https://www.tzgsb.hr/index.php?page=${page}`);
-    if (!html) { result[kljuc] = ''; continue; }
-
-    const text = stripHtml(html);
-    const footerMarker = '© Copyright Tourist Board';
-
-    const start = text.indexOf(marker);
-    if (start < 0) { result[kljuc] = ''; continue; }
-
-    const end = text.indexOf(footerMarker);
-    const raw = (end > start ? text.substring(start, end) : text.substring(start, start + 4000)).trim();
-
-    const cleaned = raw
-      .replace(/Gradski vodič\s*-?\s*\w+\/?\w*\s*\d{4}\.?\s*/g, '')
-      .replace(/\s{3,}/g, '  ')
-      .trim();
-
-    result[kljuc] = cleaned.substring(0, 1500);
-    console.log(`  ℹ️  ${kljuc}: ${cleaned.length} znakova`);
-  }
-
-  console.log(`✅ O nama: ${Object.keys(result).length} sekcija`);
+  const parovi = await Promise.all(Object.entries(O_NAMA_PAGES).map(async ([kljuc, slug]) =>
+    [kljuc, tekst(await sadrzajStranice(slug)).substring(0, 1500)]));
+  const result = Object.fromEntries(parovi);
+  console.log(`✅ O nama: ${Object.values(result).filter(Boolean).length} sekcija`);
   return result;
 }
 
@@ -669,76 +462,46 @@ function kategorizirajDokument(naziv) {
 }
 
 async function scrapeDokumenti() {
-  const html = await fetchHtml('https://www.tzgsb.hr/index.php?page=opceinformacije');
-  if (!html) return { strategije: [], ostali: [] };
-
   const strategije = [];
   const ostali = [];
   const seen = new Set();
-
-  // Izvuci sve href+tekst parove
-  const linkRe = /href=["']([^"']+\.(?:pdf|PDF))["'][^>]*>\s*([^<]{3,120})/gi;
-  let m;
-  while ((m = linkRe.exec(html)) !== null) {
-    let href = m[1].trim();
-    const naslov = m[2].trim().replace(/\s+/g, ' ');
-
-    if (seen.has(href) || naslov === 'Više') continue;
-    seen.add(href);
-
-    // Normalizacija URL-a
-    const url = href.startsWith('http') ? href
-      : `https://www.tzgsb.hr/${href.replace(/^\//, '')}`;
-
+  for (const a of parse(await sadrzajStranice('informacije-i-zastita-podataka')).querySelectorAll('a')) {
+    const url = a.getAttribute('href') || '';
+    if (!/\.pdf$/i.test(url) || seen.has(url)) continue;
+    seen.add(url);
+    // Cijela rečenica oko poveznice kad je sam tekst poveznice neodređen ("neslužbeno pročišćeni tekst")
+    let naslov = tekst(a.innerHTML);
+    if (!kategorizirajDokument(naslov)) naslov = tekst(a.parentNode?.innerHTML).substring(0, 200) || naslov;
     const kategorija = kategorizirajDokument(naslov);
-    if (kategorija === 'strategije') strategije.push({ naslov, url });
-    else if (kategorija === 'ostali') ostali.push({ naslov, url });
+    if (kategorija) (kategorija === 'strategije' ? strategije : ostali).push({ naslov, url });
   }
-
-  // Fallback: linkovi gdje tekst = "Više" — izvuci naslov iz URL-a
-  const hrefOnlyRe = /href=["'](static\/pdf\/[^"']+\.(?:pdf|PDF))["']/gi;
-  while ((m = hrefOnlyRe.exec(html)) !== null) {
-    const href = m[1].trim();
-    if (seen.has(href)) continue;
-    seen.add(href);
-
-    const url = `https://www.tzgsb.hr/${href}`;
-    // Naslov iz naziva datoteke
-    const filename = decodeURIComponent(href.split('/').pop().replace(/\.pdf$/i, ''))
-      .replace(/[_-]+/g, ' ').trim();
-
-    const kategorija = kategorizirajDokument(filename);
-    if (kategorija === 'strategije') strategije.push({ naslov: filename, url });
-    else if (kategorija === 'ostali') ostali.push({ naslov: filename, url });
-  }
-
   console.log(`✅ Dokumenti TZ: ${strategije.length} strategija + ${ostali.length} ostalih`);
   return { strategije, ostali };
 }
 
 // ─── Turističke atrakcije ────────────────────────────────────────────────────
 
-// Kurirane atrakcije s poznatim podacima (TZ HTML nema specifičnih stranica za svaku)
+// Uređene atrakcije; sa stranice TZ dolazi slika, prema `link`
 const ATRAKCIJE_STATIC = [
   {
     naziv: 'Sportsko-rekreacijska zona Vijuš',
     tip: 'Rekreacija',
     opis: 'Sportska dvorana kapaciteta 2.200 mjesta, kuglana, bazeni, nogometni stadion, 3D mural (1.300 m²) — jedan od najvećih u regiji, fitness park i biciklističke staze.',
-    link: 'https://www.tzgsb.hr/index.php?page=rekreacija',
+    link: 'https://tzgsb.hr/aktivnosti/sportsko-rekreacijska-zona-vijus/',
     karta: 'https://www.google.com/maps/search/?api=1&query=Vijus+Slavonski+Brod',
   },
   {
     naziv: 'Rekreacijski centar Poloj',
     tip: 'Rekreacija / Plaža',
     opis: '3 km nizvodno od centra grada uz Savu. Pješčana riječna plaža, sportski tereni, piknik prostori i parking. Omiljeno ljetno odredište Broðana.',
-    link: 'https://www.tzgsb.hr/index.php?page=rekreacija',
+    link: 'https://tzgsb.hr/aktivnosti/sportsko-rekreacijski-centar-poloj/',
     karta: 'https://www.google.com/maps/search/?api=1&query=Poloj+Slavonski+Brod',
   },
   {
     naziv: 'Dilj gora — rekreacija i priroda',
     tip: 'Priroda / Planinarenje',
     opis: 'Geološki lokalitet Pljuskara, jezero Ljeskove vode, Planinski dom Đuro Pilar i rekreacijska šuma Striborova u podnožju Dilj gore sjeverno od grada.',
-    link: 'https://www.tzgsb.hr/index.php?page=rekreacija',
+    link: 'https://tzgsb.hr/aktivnosti/obronci-dilj-gore/',
     karta: 'https://www.google.com/maps/search/?api=1&query=Dilj+gora+Slavonski+Brod',
   },
   {
@@ -747,7 +510,7 @@ const ATRAKCIJE_STATIC = [
     opis: 'Svjetski poznata priča o rodi Maleni koja zbog oštećenih krila ne može letjeti, te njezinom partneru Klepetanu koji se svake godine vraća iz Afrike u Brodsku Posavinu. Priča je obišla cijeli svijet i postala simbol odanosti.',
     lokacija: 'Slavonski Kobaš (15 km od Slavonskog Broda)',
     karta: 'https://www.google.com/maps/search/?api=1&query=Slavonski+Kobas+rode',
-    link: 'https://www.tzgsb.hr/index.php?page=malena-klepetan',
+    link: 'https://tzgsb.hr/',
   },
   {
     naziv: 'Spomen dom Dragutina Tadijanovića',
@@ -755,7 +518,7 @@ const ATRAKCIJE_STATIC = [
     opis: 'Spomen dom posvećen Dragutinu Tadijanoviću (1905.–2007.), jednom od najznačajnijih hrvatskih pjesnika 20. st. Rodio se u Rastušju kraj Slavonskog Broda. Dom čuva osobne predmete, rukopise i fotografije. TZ organizira susrete s "likom" pjesnika u okviru Living History programa.',
     lokacija: 'Rastušje, okolica Slavonskog Broda',
     karta: 'https://www.google.com/maps/search/?api=1&query=Spomen+dom+Tadijanovic+Slavonski+Brod',
-    link: 'https://www.tzgsb.hr/index.php?page=tada-tadijanovic',
+    link: 'https://tzgsb.hr/turisticke-atrakcije/spomen-dom-dragutina-tadijanovica/',
   },
   {
     naziv: 'Turističko-industrijski park "Đuro Đaković"',
@@ -763,7 +526,7 @@ const ATRAKCIJE_STATIC = [
     opis: 'Park s izloženim željezničkim vagonima, cisternama i industrijskim strojevima slavne brodske tvornice Đuro Đaković. Jedinstven industrijski muzej na otvorenom koji prikazuje 100+ godina slavonske industrije.',
     adresa: 'Slavonski Brod',
     karta: 'https://www.google.com/maps/search/?api=1&query=Djuro+Djakovic+Slavonski+Brod',
-    link: 'https://www.tzgsb.hr/index.php?page=gdjdj',
+    link: 'https://tzgsb.hr/turisticke-atrakcije/turisticko-industrijski-park-duro-dakovic/',
   },
   {
     naziv: 'Lovački muzej',
@@ -771,45 +534,30 @@ const ATRAKCIJE_STATIC = [
     opis: 'Muzej s bogatom zbirkom lovačkih trofeja, oružja i opreme karakteristične za Brodsko-posavsku županiju i posavske lovišta.',
     adresa: 'Slavonski Brod',
     karta: 'https://www.google.com/maps/search/?api=1&query=Lovacki+muzej+Slavonski+Brod',
-    link: 'https://www.tzgsb.hr',
+    link: 'https://tzgsb.hr/turisticke-atrakcije/lovacki-muzej/',
   },
   {
     naziv: 'Posavska biciklistička ruta',
     tip: 'Aktivni turizam / Biciklizam',
     opis: 'Ravninska biciklistička ruta koja prolazi uz Savu kroz Brodsko-posavsku županiju. Dio međunarodne EuroVelo mreže. Lako vozna, prolazi uz rijeku i kroz posavska sela.',
-    link: 'https://www.tzgsb.hr',
+    link: 'https://tzgsb.hr/aktivnosti/',
     karta: 'https://www.google.com/maps/search/?api=1&query=Posavska+biciklisticka+ruta',
   },
   {
     naziv: 'Ribolov na rijeci Savi',
     tip: 'Ribolov',
     opis: 'Sava je jedno od najbogatijih ribolovnih područja u Hrvatskoj. Ulovite šarana, soma, štuku, smuđa, linjaka i klena. Ribolovna dozvola nabavlja se kod lokalnih ribolovačkih udruga (Ribolovna udruga "Sava" Slavonski Brod). Sezona: cijela godina, uz godišnju dozvolu. Ribolov uz lijevu obalu Save i na mrtvajama oko Slavonskog Broda.',
-    link: 'https://www.tzgsb.hr/index.php?page=lovribolov',
+    link: 'https://tzgsb.hr/aktivnosti/ribolov/',
     karta: 'https://www.google.com/maps/search/?api=1&query=ribolov+Sava+Slavonski+Brod',
   },
   {
     naziv: 'Lov u Brodsko-posavskoj županiji',
     tip: 'Lov',
     opis: 'Brodsko-posavska županija ima bogata lovišta s jelenima, srnama, divljim svinjama, fazanima i zejevima. Lov je organiziran putem lovačkih udruga i Lovačkog saveza Brodsko-posavske županije. Za strane lovce potrebna je lovačka dozvola i privremena dozvola za lov u RH. Lovišta su u posavskim šumama i na obroncima Dilj gore.',
-    link: 'https://www.tzgsb.hr/index.php?page=lovribolov',
+    link: 'https://tzgsb.hr/aktivnosti/lov/',
     karta: 'https://www.google.com/maps/search/?api=1&query=loviste+Brodsko+posavska+zupanija',
   },
 ];
-
-async function scrapeAtrakcije() {
-  // Provjeri ima li stranica rekreacija ažurnijeg sadržaja od statičkih podataka
-  const html = await fetchHtml('https://www.tzgsb.hr/index.php?page=rekreacija');
-  if (html) {
-    const text = stripHtml(html);
-    // Provjeri prisutnost očekivanog sadržaja
-    const hasVijus = /Vijuš/i.test(text);
-    const hasPoloj = /Poloj/i.test(text);
-    console.log(`  🏃 Rekreacija: Vijuš=${hasVijus}, Poloj=${hasPoloj}`);
-  }
-
-  console.log(`✅ Turističke atrakcije: ${ATRAKCIJE_STATIC.length} stavki`);
-  return ATRAKCIJE_STATIC;
-}
 
 // ─── Zapis rezultata ─────────────────────────────────────────────────────────
 
@@ -817,7 +565,7 @@ function writeOutput(data) {
   const ts = new Date().toISOString().replace('T', ' ').substring(0, 16);
   const output = `// AUTO-GENERATED — ne editiraj ručno!
 // Zadnje skrapanje: ${ts} UTC
-// Izvor: slavonski-brod.hr (RSS), tzgsb.hr (JSON API + HTML)
+// Izvor: slavonski-brod.hr (RSS), tzgsb.hr (WordPress API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = ${JSON.stringify(data, null, 2)};
@@ -831,31 +579,28 @@ export const scrapedContent = ${JSON.stringify(data, null, 2)};
 async function main() {
   console.log('🔍 Pokrećem scraping za Slavonski Brod...\n');
 
-  const [vijesti, manifestacije, restorani, smjestajData, bastina, atrakcije, dokumenti, onama, poi, dvorane] = await Promise.all([
+  const prev = await loadPreviousContent();
+  const [vijesti, manifestacije, restorani, smjestajData, slike, dokumenti, onama, poi, dvorane] = await Promise.all([
     scrapeVijesti(),
     scrapeManifestacije(),
-    scrapeRestorani(),
-    scrapeSmjestaj(),
-    scrapeBastina(),
-    scrapeAtrakcije(),
+    scrapeRestorani(prev?.restorani_tz),
+    scrapeSmjestaj(prev),
+    dohvatiSlikeTz(),
     scrapeDokumenti(),
     scrapeONama(),
     scrapePOI(),
     scrapeKonferencijskeDvorane(),
   ]);
+  const bastina = sSlikama(BASTINA_PAGES, slike, prev?.kulturna_bastina);
+  const atrakcije = sSlikama(ATRAKCIJE_STATIC, slike, prev?.atrakcije_tz);
 
   const data = {
     meta: {
       zadnje_azuriranje: new Date().toISOString(),
       izvori: [
         'https://www.slavonski-brod.hr/vijesti?format=feed&type=rss',
-        'https://www.tzgsb.hr/static/json/restorani.json',
-        'https://www.tzgsb.hr/static/json/smjestaj.json',
-        'https://www.tzgsb.hr/static/json/konferencijske_dvorane.json',
-        'https://www.tzgsb.hr/index.php?page=manifestacije',
-        'https://www.tzgsb.hr/index.php?page=kulturna-bastina',
-        'https://www.tzgsb.hr/index.php?page=rekreacija',
-        'https://www.tzgsb.hr/index.php?page=opceinformacije',
+        ...['restorani', 'smjestaj', 'konferencijske-dvorane', 'dogadanja', 'bastina', 'turisticke-atrakcije', 'aktivnosti',
+          'informacije-i-zastita-podataka'].map(s => `${TZ}/${s}/`),
       ],
     },
     novosti_grad: vijesti,
@@ -887,7 +632,7 @@ async function main() {
   // dođe PRAZNA. Prazna sekcija NE SMIJE pregaziti postojeće dobre podatke —
   // zadržavamo prethodni sadržaj te sekcije (7.7.2026. su tako izbrisani svi
   // restorani, smještaj i novosti kad je tzgsb.hr uveo bot-provjeru).
-  const prev = await loadPreviousContent();
+  const zakazalo = slike.size ? [] : ['slike baštine i atrakcija'];
   if (prev) {
     const LIST_KEYS = [
       'novosti_grad', 'manifestacije_aktualne', 'restorani_tz',
@@ -897,9 +642,12 @@ async function main() {
     for (const key of LIST_KEYS) {
       const novo = data[key];
       const staro = prev[key];
-      if (Array.isArray(novo) && novo.length === 0 && Array.isArray(staro) && staro.length > 0) {
-        console.warn(`⚠️  ${key}: novi dohvat prazan — zadržavam ${staro.length} postojećih stavki`);
+      // Velik popis koji se naglo prepolovi znak je promjene stranice, a ne stvarnog stanja
+      const sumnjivo = staro?.length >= 20 && novo?.length < staro.length / 2;
+      if (Array.isArray(novo) && Array.isArray(staro) && staro.length > 0 && (novo.length === 0 || sumnjivo)) {
+        console.warn(`⚠️  ${key}: novi dohvat ${novo.length || 'prazan'} — zadržavam ${staro.length} postojećih stavki`);
         data[key] = staro;
+        zakazalo.push(key);
       }
     }
     // Objektne sekcije: o_nama (tekstovi) i poi (OSM točke po kategorijama)
@@ -907,6 +655,7 @@ async function main() {
     if (onamaEmpty && prev.o_nama && Object.values(prev.o_nama).some(v => v)) {
       console.warn('⚠️  o_nama: novi dohvat prazan — zadržavam postojeći sadržaj');
       data.o_nama = prev.o_nama;
+      zakazalo.push('o_nama');
     }
     const poiCount = obj => Object.values(obj || {}).reduce((s, v) => s + (v?.length || 0), 0);
     if (poiCount(data.poi) === 0 && poiCount(prev.poi) > 0) {
@@ -916,6 +665,8 @@ async function main() {
   }
 
   writeOutput(data);
+  // Radni tijek nakon spremanja javlja grešku (GitHub šalje e-mail), da zastarjeli podaci ne prođu nezapaženo
+  if (zakazalo.length) writeFileSync('scrape-zakazalo.txt', zakazalo.join('\n') + '\n', 'utf8');
   console.log(`\n✅ Ukupno scraped:`);
   console.log('  📰 Vijesti:', vijesti.length);
   console.log('  📅 Manifestacije:', manifestacije.length);

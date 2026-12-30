@@ -1076,6 +1076,7 @@ function addMessage(text, type, suggestions, images, items){
         const thumb = document.createElement("div");
         thumb.className = "item-card-thumb";
         const img = document.createElement("img");
+        img.onerror = () => thumb.remove(); // izvor uklonio sliku → kartica bez minijature, ne prazan okvir
         img.src = it.slika;
         img.alt = it.naziv;
         img.title = it.naziv;
