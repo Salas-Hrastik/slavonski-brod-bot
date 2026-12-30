@@ -432,7 +432,9 @@ button.send-btn:hover{ transform:translateY(-2px); filter:brightness(1.04); box-
 button.send-btn:active{ transform:translateY(0); }
 
 /* ===== WELCOME (hero) ===== */
+/* Snimka Tvrđave (dron); mobiteli dobivaju manju datoteku */
 .welcome{
+  --naslovna:url('/assets/tvrdava-naslovna.webp');
   text-align:center;
   padding:0 0 16px;
   flex:1;
@@ -443,7 +445,7 @@ button.send-btn:active{ transform:translateY(0); }
   border-radius:0 0 var(--radius) var(--radius);
   background:
     linear-gradient(180deg, rgba(0,0,0,0) 45%, rgba(10,28,24,.42) 100%),
-    url('https://www.tzgsb.hr/static/images/nslovna_tzgsb.jpg') center/cover no-repeat;
+    var(--naslovna) center 34%/cover no-repeat;
   min-height:200px;
   position:relative;
   overflow:hidden;
@@ -695,8 +697,15 @@ a:hover{ text-decoration:underline; }
   .main{ padding:12px 12px 12px; }
   .chat-box{ border-radius:16px; }
   .user-message, .bot-message{ max-width:90%; font-size:16.5px; }
-  .welcome strong{ font-size:24px; }
-  .welcome-text{ padding:18px 20px; }
+  /* Uvećana i podignuta snimka, uz niži okvir teksta: Tvrđava ostaje vidljiva iznad pozdrava */
+  .welcome{
+    --naslovna:url('/assets/tvrdava-naslovna-mobitel.webp');
+    background-size:auto, auto 128%;
+    background-position:0 0, 48% 75%;
+  }
+  .welcome strong{ font-size:21px; }
+  .welcome p{ font-size:15.5px; }
+  .welcome-text{ padding:10px 12px 12px; max-width:94%; }
   .welcome-chips button{ padding:9px 13px; font-size:12.5px; }
   .item-card-thumb{ width:88px; }
   input{ font-size:16px; padding:14px 16px; }
@@ -705,10 +714,18 @@ a:hover{ text-decoration:underline; }
   .modal-box{ width:94vw; height:82vh; }
 }
 
+/* Niski mobiteli: samo pozdrav i gumbi, da se Tvrđava vidi */
+@media (max-width:480px) and (max-height:720px){
+  .welcome strong{ font-size:19px; }
+  .welcome-text p[data-i18n="welcomeText"]{ display:none; }
+  .welcome-text .welcome-chips{ gap:6px; }
+  .welcome-text .welcome-chips button{ padding:8px 9px; font-size:12px; }
+}
+
 /* ===== MOBITEL < 480 px: niže zaglavlje (logotipi manji, naslov u jednom redu, bez podnaslova) ===== */
 @media (max-width:480px){
   header{ padding:8px 12px; gap:8px; }
-  header .logo-img, #fallback-icon{ width:34px !important; height:34px !important; }
+  header .logo-img{ width:34px; height:34px; }
   header .logo-hrturizam{ height:34px; max-width:72px; padding:3px 5px; }
   .header-title{ min-width:0; flex:1; }
   header h1{ font-size:15px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin:0; letter-spacing:-.2px; }
@@ -818,10 +835,8 @@ a:hover{ text-decoration:underline; }
 <!-- HEADER -->
 <header>
   <img class="logo-img"
-    src="https://www.tzgsb.hr/static/images/tzgsb_logo_120x120.png"
-    alt="TZ Slavonski Brod"
-    onerror="this.style.display='none';document.getElementById('fallback-icon').style.display='flex'">
-  <span id="fallback-icon" style="display:none;width:50px;height:50px;border-radius:13px;background:linear-gradient(135deg,#d9743f,#e8a82c);align-items:center;justify-content:center;font-size:26px;flex-shrink:0">🏰</span>
+    src="/assets/logo-slavonski-brod.png"
+    alt="Slavonski Brod">
   <!-- Logotip hrvatskog turizma (hrvatska.hr). Ostaje skriven dok se ne postavi ispravan URL slike u src; ako se ne učita, sam se sakrije. -->
   <img id="hr-turizam-logo" class="logo-hrturizam"
     src="/assets/hrvatski-turizam-logo.jpeg"
