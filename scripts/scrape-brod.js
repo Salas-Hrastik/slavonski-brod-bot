@@ -652,7 +652,7 @@ async function main() {
       if (Array.isArray(novo) && Array.isArray(staro) && staro.length > 0 && (novo.length === 0 || sumnjivo)) {
         console.warn(`⚠️  ${key}: novi dohvat ${novo.length || 'prazan'} — zadržavam ${staro.length} postojećih stavki`);
         data[key] = staro;
-        zakazalo.push(key);
+        if (key !== 'novosti_grad') zakazalo.push(key);   // gradski RSS povremeno kasni i sam se oporavi
       }
     }
     // Objektne sekcije: o_nama (tekstovi) i poi (OSM točke po kategorijama)
