@@ -528,10 +528,13 @@ button.send-btn:active{ transform:translateY(0); }
 }
 .item-card-thumb{
   width:104px;
+  min-height:88px;
   flex-shrink:0;
   overflow:hidden;
+  position:relative;
 }
 .item-card-thumb img{
+  position:absolute; inset:0; /* visinu kartice određuje tekst, ne oblik fotografije */
   width:100%; height:100%;
   object-fit:cover;
   cursor:pointer;
