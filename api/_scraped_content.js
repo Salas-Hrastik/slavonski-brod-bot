@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-30 08:04 UTC
+// Zadnje skrapanje: 2026-12-30 13:14 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (WordPress API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-30T08:04:15.367Z",
+    "zadnje_azuriranje": "2026-12-30T13:14:02.462Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://tzgsb.hr/restorani/",
@@ -19,6 +19,13 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Najmlađi Brođani Novu godinu dočekuju u Tvrđavi Brod",
+      "datum": "30. 12. 2026.",
+      "kratki_opis": "Posljednji dan u godini mnogima je rezerviran za slavlje do kasno u noć, no u Slavonskom Brodu na svoj doček ne moraju čekati ponoć ni oni najmlađi. Za njih je i ove godine pripremljeno posebno slavlje, u vrijeme prilagođeno djeci. Dječji doček Nove godine održat će se sutra, 31. prosinca, s početko",
+      "link": "https://www.slavonski-brod.hr/vijesti/17584-najmladi-brodani-novu-godinu-docekuju-u-tvrdavi-brod",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Djecji_docek_naslovnica_resize.png"
+    },
     {
       "naslov": "Nove korisničke kartice Komunalca: Što se mijenja pri kupnji žutih vrećica i kako se zapravo plaća odvoz otpada?",
       "datum": "29. 12. 2026.",
@@ -81,13 +88,6 @@ export const scrapedContent = {
       "kratki_opis": "Advent u Slavonskom Brodu danas donosi koncert Alana Hržice, a sutra, na Badnjak, druženje uz blagdanski doručak na Gradskoj tržnici. Danas je ujedno posljednja prilika za posjet Snježnoj kupoli, Kući Djeda Božićnjaka i božićnim sadržajima u Tvrđavi Brod. Koncert Alana Hržice počinje večeras u 20 sa",
       "link": "https://www.slavonski-brod.hr/vijesti/17574-veceras-alan-hrzica-na-glavnom-trgu-a-na-badnjak-blagdanski-dorucak-na-trznici",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/curica_resize.jpg"
-    },
-    {
-      "naslov": "Konačna lista prvenstva za dodjelu potpore studentima Grada Slavonskog Broda za akademsku godinu 2026./2027.",
-      "datum": "23. 12. 2026.",
-      "kratki_opis": "Nakon provedenog postupka Natječaja za dodjelu potpore studentima sa područja grada Slavonskoga Broda za akademsku 2026./2027. godinu, Grad Slavonski Brod objavljuje konačnu listu prvenstva i čestita svim studentima i studenticama dobitnicima gradske stipendije. Popis studenata se nalazi u prilogu: ",
-      "link": "https://www.slavonski-brod.hr/vijesti/17573-konacna-lista-prvenstva-za-dodjelu-potpore-studentima-grada-slavonskog-broda-za-akademsku-godinu-2026-2028",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/vizaul.png"
     }
   ],
   "manifestacije_aktualne": [
