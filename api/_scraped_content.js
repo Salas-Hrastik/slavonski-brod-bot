@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-30 13:14 UTC
+// Zadnje skrapanje: 2026-12-31 13:31 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (WordPress API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-30T13:14:02.462Z",
+    "zadnje_azuriranje": "2026-12-31T13:31:27.973Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://tzgsb.hr/restorani/",
@@ -19,6 +19,27 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Novogodišnja čestitka gradonačelnika Mirka Duspare",
+      "datum": "31. 12. 2026.",
+      "kratki_opis": "Drage Brođanke i Brođani, još jedna godina polako se oprašta od nas, a pred nama je nova, 2027. godina. Ovo je vrijeme kada se s ponosom osvrćemo na sve što smo zajedno postigli i s nadom gledamo prema onome što nas čeka. Hvala vam na povjerenju i na svemu čime ste u godini za nama pridonijeli našem",
+      "link": "https://www.slavonski-brod.hr/vijesti/17587-novogodisnja-cestitka-gradonacelnika-mirka-duspare-3",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Novogodisnja_cestitka_naslovnica.jpg"
+    },
+    {
+      "naslov": "Večeras svi na Korzo: Novu godinu dočekujemo uz Tomislava Bralića i klapu Intrade",
+      "datum": "31. 12. 2026.",
+      "kratki_opis": "Nakon prosinca ispunjenog blagdanskim događanjima, Slavonski Brod priprema se za ispraćaj 2026. godine i doček nove 2027. uz dva programa na otvorenom – jedan namijenjen najmlađima, a drugi svim ljubiteljima dobre glazbe i zajedničkog slavlja. Dječji doček Nove godine počinje u 17 sati u Tvrđavi Bro",
+      "link": "https://www.slavonski-brod.hr/vijesti/17586-najava-doceka",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NOVO_Plakat_polozeni_resize.jpg"
+    },
+    {
+      "naslov": "Godina velikih koraka: pregled 2026. u Slavonskom Brodu",
+      "datum": "31. 12. 2026.",
+      "kratki_opis": "Kraj godine prilika je za osvrt na projekte i mjere koji su obilježili 2026. godinu u Slavonskom Brodu. Tijekom godine dovršeni su brojni projekti, a ulaganja su bila usmjerena ponajprije na djecu, mlade obitelji i poboljšanje kvalitete života građana. Rekordna godina za obitelji s novorođenom djeco",
+      "link": "https://www.slavonski-brod.hr/vijesti/17585-paketi-opreme",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Pregled_2026_naslovnica_16x9.jpg"
+    },
     {
       "naslov": "Najmlađi Brođani Novu godinu dočekuju u Tvrđavi Brod",
       "datum": "30. 12. 2026.",
@@ -67,27 +88,6 @@ export const scrapedContent = {
       "kratki_opis": "Blagdansko ozračje u Slavonskom Brodu bliži se svom vrhuncu, a posljednji tjedan 2026. godine donosi i završne pripreme za ispraćaj stare i doček Nove godine. Ovogodišnje slavlje obilježit će dva dočeka – jedan namijenjen najmlađima, a drugi svim građanima i posjetiteljima koji će ulazak u novu godi",
       "link": "https://www.slavonski-brod.hr/vijesti/17577-slavonski-brod-u-novu-godinu-ulazi-uz-dva-doceka-i-puno-pjesme",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Tomislav_Bralic_i_klapa_Intrade_-_2026_Danijela_Pedisic_1_resize.jpg"
-    },
-    {
-      "naslov": "Božićna čestitka gradonačelnika Mirka Duspare",
-      "datum": "24. 12. 2026.",
-      "kratki_opis": "Drage Brođanke i Brođani, blagdansko vrijeme poziva nas da zastanemo i s više pažnje pogledamo ono što nam svakodnevica često zakloni: zdravlje, toplinu obitelji, dobre susjede, siguran povratak kući i mir grada u kojem živimo. O tim vrijednostima rijetko govorimo, a upravo one našem životu daju smi",
-      "link": "https://www.slavonski-brod.hr/vijesti/17572-bozicna-cestitka-gradonacelnika-mirka-duspare",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Gradonacelnik_cestitka1.jpg"
-    },
-    {
-      "naslov": "Blagdanski doručak i ove godine okupio građane na Gradskoj tržnici",
-      "datum": "24. 12. 2026.",
-      "kratki_opis": "Danas je, na Badnjak, na Gradskoj tržnici održan tradicionalni blagdanski doručak, koji je i ove godine okupio Brođanke i Brođane za zajedničkim stolom u organizaciji Gradske uprave Grada Slavonskog Broda. Druženje je počelo u 10 sati, uz topao razgovor i iskrene čestitke među obiteljima, prijatelji",
-      "link": "https://www.slavonski-brod.hr/vijesti/17576-blagdanski-dorucak-i-ove-godine-okupio-gradane-na-gradskoj-trznici",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/NASLOVNARIBICE_resize.jpeg"
-    },
-    {
-      "naslov": "Večeras Alan Hržica na glavnom trgu, a na Badnjak blagdanski doručak na tržnici",
-      "datum": "23. 12. 2026.",
-      "kratki_opis": "Advent u Slavonskom Brodu danas donosi koncert Alana Hržice, a sutra, na Badnjak, druženje uz blagdanski doručak na Gradskoj tržnici. Danas je ujedno posljednja prilika za posjet Snježnoj kupoli, Kući Djeda Božićnjaka i božićnim sadržajima u Tvrđavi Brod. Koncert Alana Hržice počinje večeras u 20 sa",
-      "link": "https://www.slavonski-brod.hr/vijesti/17574-veceras-alan-hrzica-na-glavnom-trgu-a-na-badnjak-blagdanski-dorucak-na-trznici",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/curica_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
@@ -2253,9 +2253,9 @@ export const scrapedContent = {
       "naziv": "JELLYHOME ★★★★",
       "tip": "HOLIDAY_HOME",
       "adresa": "Krivača II 15, 35000 Slavonski Brod",
-      "telefon": "091 933 0461",
+      "telefon": "097 616 2921",
       "web": "",
-      "slika": "https://tzgsb.hr/wp-content/uploads/2026/10/tzgsb-640x419.jpg",
+      "slika": "https://tzgsb.hr/wp-content/uploads/2026/12/jellyhouse-640x480.jpg",
       "karta": "https://www.google.com/maps/search/?api=1&query=JELLYHOME%20Slavonski%20Brod"
     },
     {
