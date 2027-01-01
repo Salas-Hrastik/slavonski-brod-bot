@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2026-12-31 13:31 UTC
+// Zadnje skrapanje: 2027-01-01 13:59 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (WordPress API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2026-12-31T13:31:27.973Z",
+    "zadnje_azuriranje": "2027-01-01T13:59:28.438Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://tzgsb.hr/restorani/",
@@ -19,6 +19,20 @@ export const scrapedContent = {
     ]
   },
   "novosti_grad": [
+    {
+      "naslov": "Mali Maro prvi je novorođeni Brođanin 2027. godine",
+      "datum": "01. 01. 2027.",
+      "kratki_opis": "Dok je Slavonski Brod slavio dolazak nove, 2027. godine, u rodilištu Opće bolnice „Dr. Josip Benčević” stigao je najljepši novogodišnji dar. Točno u 00.15 sati na svijet je došao dječak Maro, prva beba rođena u Slavonskom Brodu u novoj godini. Njegovu dolasku s neizmjernom radošću dočekali su ponosn",
+      "link": "https://www.slavonski-brod.hr/vijesti/17590-prve-bebe-rodene-u-slavonskom-brodu-u-2027-godini",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/beba44_resize.jpg"
+    },
+    {
+      "naslov": "Zamjenica gradonačelnika s dežurnim službama u prvim satima 2027. godine",
+      "datum": "01. 01. 2027.",
+      "kratki_opis": "Dok je većina građana ulazak u novu godinu slavila s obitelji i prijateljima, brojni su djelatnici žurnih i drugih službi i ove novogodišnje noći bili na svojim radnim mjestima. Zamjenica gradonačelnika Marina Martić Puača zato ih je posjetila i osobno im čestitala Novu godinu. Posjet je obuhvatio p",
+      "link": "https://www.slavonski-brod.hr/vijesti/17589-zamjenica-gradonacelnika-s-dezurnim-sluzbama-u-prvim-satima-2027-godine",
+      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_3041.jpeg"
+    },
     {
       "naslov": "Novogodišnja čestitka gradonačelnika Mirka Duspare",
       "datum": "31. 12. 2026.",
@@ -74,30 +88,9 @@ export const scrapedContent = {
       "kratki_opis": "Grad Slavonski Brod nastavlja ulagati u obrazovanje i budućnost mladih. Nakon provedenog natječaja za dodjelu studentskih stipendija, na koji je pristiglo 97 prijava, danas su svečano potpisani ugovori s 30 novih gradskih stipendista. Studente je tom prigodom primila zamjenica gradonačelnika Marina ",
       "link": "https://www.slavonski-brod.hr/vijesti/17580-potpisani-ugovori-o-stipendiranju-s-30-novih-studenata",
       "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/IMG_2995_resize.jpeg"
-    },
-    {
-      "naslov": "Blagdanski ukrasi donijeli priznanja obrtnicima i obiteljima",
-      "datum": "29. 12. 2026.",
-      "kratki_opis": "Slavonski Brod i okolna mjesta i ove su godine zasjali u božićnom ruhu. Iza svjetala, vijenaca i maštovito uređenih izloga stoje brojni sati rada naših sugrađana, obrtnika i poduzetnika, a Turistička zajednica područja Slavonski Brod – Posavina najuspješnijima je i ovaj put odala priznanje. Nagrađen",
-      "link": "https://www.slavonski-brod.hr/vijesti/17579-blagdanski-ukrasi-donijeli-priznanja-obrtnicima-i-obiteljima",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/naslovnaturist.jpeg"
-    },
-    {
-      "naslov": "Slavonski Brod u novu godinu ulazi uz dva dočeka i puno pjesme",
-      "datum": "28. 12. 2026.",
-      "kratki_opis": "Blagdansko ozračje u Slavonskom Brodu bliži se svom vrhuncu, a posljednji tjedan 2026. godine donosi i završne pripreme za ispraćaj stare i doček Nove godine. Ovogodišnje slavlje obilježit će dva dočeka – jedan namijenjen najmlađima, a drugi svim građanima i posjetiteljima koji će ulazak u novu godi",
-      "link": "https://www.slavonski-brod.hr/vijesti/17577-slavonski-brod-u-novu-godinu-ulazi-uz-dva-doceka-i-puno-pjesme",
-      "IMAGE_URL": "https://www.slavonski-brod.hr/images/2026_Prosinac/Tomislav_Bralic_i_klapa_Intrade_-_2026_Danijela_Pedisic_1_resize.jpg"
     }
   ],
   "manifestacije_aktualne": [
-    {
-      "naziv": "Advent u Slavonskom Brodu",
-      "datum": "Prosinac",
-      "opis": "Manifestacija se odvija na dvije lokacije. Na središnjem gradskom trgu se održava adventski sajam, uz bogatu gastro ponudu te popratni zabavni program na središnjoj pozornici u večernjim satima i interaktivne sadržaje za djecu u Snježnoj Kupoli. Posebna atrakcija u tvrđavi Brod u vrijeme Adventa su Kuća Djeda Božićnjaka i klizalište.",
-      "link": "https://tzgsb.hr/dogadanje/advent-u-slavonskom-brodu/",
-      "slika": "https://tzgsb.hr/wp-content/uploads/2026/11/advent-u-slavonskom-brodu-8-640x480.jpg"
-    },
     {
       "naziv": "Vinkovo",
       "datum": "Siječanj",
@@ -125,6 +118,13 @@ export const scrapedContent = {
       "opis": "Turnir se održava na gradskim bazenima u Sportsko-rekreacijskoj zoni Vijuš, uz sudjelovanje nekoliko stotina vaterpolista iz svih hrvatskih klubova.",
       "link": "https://tzgsb.hr/dogadanje/vaterpolo-turnir-broadway/",
       "slika": "https://tzgsb.hr/wp-content/uploads/2026/10/Vaterpolo-turnir-3-640x480.jpg"
+    },
+    {
+      "naziv": "U svijetu bajki Ivane Brlić-Mažuranić",
+      "datum": "Travanj",
+      "opis": "Dječja manifestacija koja nastavlja tradiciju susreta koji traju od 1970. u spomen na veliku hrvatsku spisateljicu koja je svoj djeci svijeta podarila prekrasne priče. Obuhvaća obilje programa namijenjenih djeci poput dramskih, likovnih i kompjutorskih radionica, kazališnih predstava, igraonica, pričaonica, susreta s književnicima, izložbi, glazbeno-scenskih programa i sl.",
+      "link": "https://tzgsb.hr/dogadanje/u-svijetu-bajki-ivane-brlic-mazuranic/",
+      "slika": "https://tzgsb.hr/wp-content/uploads/2026/10/U-svijetu-IBM-2-640x480.jpg"
     }
   ],
   "restorani_tz": [
