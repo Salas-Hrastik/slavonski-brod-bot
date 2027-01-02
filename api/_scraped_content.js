@@ -1,11 +1,11 @@
 // AUTO-GENERATED — ne editiraj ručno!
-// Zadnje skrapanje: 2027-01-01 13:59 UTC
+// Zadnje skrapanje: 2027-01-02 12:41 UTC
 // Izvor: slavonski-brod.hr (RSS), tzgsb.hr (WordPress API + HTML)
 // GitHub Actions job: scrape-brod (dnevno u 06:00 UTC)
 
 export const scrapedContent = {
   "meta": {
-    "zadnje_azuriranje": "2027-01-01T13:59:28.438Z",
+    "zadnje_azuriranje": "2027-01-02T12:41:04.121Z",
     "izvori": [
       "https://www.slavonski-brod.hr/vijesti?format=feed&type=rss",
       "https://tzgsb.hr/restorani/",
